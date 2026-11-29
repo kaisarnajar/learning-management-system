@@ -55,6 +55,12 @@ deploy:
    through the `pg` driver adapter; `utils/prisma-client.ts` turns
    `connection_limit`, `pool_timeout`, `connect_timeout` and `schema` into pg
    pool settings, so the Prisma client itself has no pool configuration.
+   The same file closes idle connections after 5 s, turns on TCP keep-alive
+   and sends a read (`SELECT` outside a transaction) up to twice more when its
+   pooled connection turns out to be dead: pg-pool does not check a connection
+   before handing it out, and on Fluid compute an instance can be frozen with
+   idle connections that the Neon pooler, or a suspended Neon compute, has
+   closed by the time it wakes. Those events are logged as `[DB] ...` warnings.
    Because Prisma CLI commands use `DIRECT_URL` first, point **both**
    variables at the target when running one by hand (see §3).
 

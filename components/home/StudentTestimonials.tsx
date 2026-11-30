@@ -1,5 +1,6 @@
 import { StarRating } from "@/components/reviews/StarRating";
 import { SplitSectionTitle } from "@/components/site/SplitSectionTitle";
+import { TestimonialQuote } from "@/components/home/TestimonialQuote";
 import { WriteReviewLink } from "@/components/home/WriteReviewLink";
 import type { HomepageReview } from "@/services/student-reviews";
 import { getCachedFeaturedHomepageReviews as getFeaturedHomepageReviews } from "@/services/home-content";
@@ -11,15 +12,7 @@ function TestimonialCard({ item }: { item: HomepageReview }) {
         <div className="flex justify-center">
           <StarRating rating={item.rating} />
         </div>
-        <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-foreground">
-          <span className="text-gold" aria-hidden>
-            &ldquo;
-          </span>
-          {item.quote}
-          <span className="text-gold" aria-hidden>
-            &rdquo;
-          </span>
-        </blockquote>
+        <TestimonialQuote item={item} />
         <footer className="mt-6 flex flex-col items-center border-t border-border pt-5">
           <div
             className="flex h-12 w-12 items-center justify-center rounded-full bg-teal text-sm font-bold text-white"

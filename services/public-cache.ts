@@ -18,15 +18,27 @@ export const PUBLIC_CONTENT_TAG = "public-content";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
 
-/** unstable_cache stores JSON, so Date values come back as strings; restore them. */
-function reviveDates<T>(value: T): T {
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (!value || typeof value !== "object") return false;
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+}
+
+/**
+ * unstable_cache stores JSON, so Date values come back as strings; restore them.
+ * On a cache miss it returns the query's own result instead, so real Dates (and
+ * other class instances such as Prisma Decimal) must pass through untouched:
+ * rebuilding a Date from its (empty) own properties turned it into `{}` and the
+ * homepage crashed with "toLocaleDateString is not a function".
+ */
+export function reviveDates<T>(value: T): T {
   if (typeof value === "string") {
     return (ISO_DATE.test(value) ? new Date(value) : value) as T;
   }
   if (Array.isArray(value)) {
     return value.map(reviveDates) as T;
   }
-  if (value && typeof value === "object") {
+  if (isPlainObject(value)) {
     const out: Record<string, unknown> = {};
     for (const [key, inner] of Object.entries(value as Record<string, unknown>)) {
       out[key] = reviveDates(inner);

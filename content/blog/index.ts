@@ -1,3 +1,4 @@
+import { abdAlRahmanIbnAwfFiqh } from "./posts/abd-al-rahman-ibn-awf-fiqh";
 import { fivePillarsOfIslam } from "./posts/five-pillars-of-islam";
 import { hudhayfahIbnAlYaman } from "./posts/hudhayfah-ibn-al-yaman";
 import { memorizeTheQuranFast } from "./posts/memorize-the-quran-fast";
@@ -9,6 +10,7 @@ import type { BlogPost } from "./types";
 
 /** Every blog post published from the codebase, newest first. Add a new post's import here. */
 export const BLOG_POSTS: readonly BlogPost[] = [
+  abdAlRahmanIbnAwfFiqh,
   treatyOfHudaybiyyah,
   fivePillarsOfIslam,
   memorizeTheQuranFast,

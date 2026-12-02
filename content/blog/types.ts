@@ -18,7 +18,7 @@ export type StaticBlogPost = {
   /** Listed in the homepage "From our blog" section, newest featuredAt first. */
   featuredOnHomepage: boolean;
   featuredAt: string | null;
-  /** Served from public/blog/<slug>/. */
+  /** Served from public/blog/<post file name>/. */
   coverImage: { src: string; alt: string; width: number; height: number } | null;
   /** Markdown (CommonMark), formatted as described in content/blog/README.md. */
   body: string;

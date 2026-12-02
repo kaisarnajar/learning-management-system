@@ -13,7 +13,7 @@ export const treatyOfHudaybiyyah: StaticBlogPost = {
   updatedAt: "2026-12-01T14:25:55.999Z",
   featuredOnHomepage: false,
   featuredAt: null,
-  coverImage: { src: `/blog/${slug}/cover.webp`, alt: "", width: 1200, height: 675 },
+  coverImage: { src: "/blog/treaty-of-hudaybiyyah/cover.webp", alt: "", width: 1200, height: 675 },
   body: `
 *By [Darul Ifta](https://www.darsequranacademy.com/fatwa) — Department of Islamic Research & Fatwa, Darse Quran Academy*
 

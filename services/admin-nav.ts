@@ -40,8 +40,6 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   {
     title: "Content Management",
     links: [
-      { href: "/admin/blogs", label: "Blogs" },
-      { href: "/admin/blog-approvals", label: "Blog approvals" },
       { href: "/admin/fatwa", label: "Fatwa" },
       { href: "/admin/library", label: "Digital Library" },
       { href: "/admin/daily-inspiration", label: "Verse & Hadith" },

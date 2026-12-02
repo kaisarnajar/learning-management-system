@@ -10,8 +10,8 @@ const PARAGRAPH_SEPARATOR = String.fromCharCode(0x2029);
 /**
  * Serialises structured data for a JSON-LD script block.
  * `<`, `>` and `&` are escaped as unicode sequences so that a value such as
- * `</script><script>…` inside user-authored content (blog titles, fatwa
- * questions) can never terminate the script element.
+ * `</script><script>…` inside user-authored content (fatwa questions,
+ * course titles) can never terminate the script element.
  */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data)

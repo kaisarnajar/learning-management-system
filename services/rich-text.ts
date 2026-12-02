@@ -2,7 +2,8 @@ import sanitizeHtml from "sanitize-html";
 
 /**
  * Allow-list sanitiser for rich text authored in the in-app editor
- * (blog bodies, fatwa answers). Everything not listed here is stripped:
+ * (fatwa answers) and for blog bodies sent to the app as HTML
+ * (services/blog-api.ts). Everything not listed here is stripped:
  * script/style/iframe/svg/object, every `on*` handler, `javascript:` and
  * `data:` URLs, inline styles other than text colour.
  *

@@ -1,4 +1,3 @@
-import { getPendingBlogApprovalCount } from "@/services/blog-approval";
 import { getBookCount, getPendingBookOrderCount } from "@/services/bookstore";
 import { getPendingContactInquiryCount } from "@/services/contact-inquiries";
 import { getPendingEnrollmentApprovalCount } from "@/services/enrollments";
@@ -18,7 +17,6 @@ export type DashboardCount = { count: number; highlight?: boolean };
 export async function getAdminDashboardCounts(): Promise<Map<string, DashboardCount>> {
   const [
     announcementCount,
-    blogCount,
     dailyInspirationCount,
     courseCount,
     pendingEnrollmentCount,
@@ -29,7 +27,6 @@ export async function getAdminDashboardCounts(): Promise<Map<string, DashboardCo
     pendingBookOrderCount,
     pendingFatwaCount,
     pendingContactCount,
-    pendingBlogCount,
     pendingReviewCount,
     pendingPaymentCount,
     certificateCount,
@@ -39,7 +36,6 @@ export async function getAdminDashboardCounts(): Promise<Map<string, DashboardCo
     pendingWaiverCount,
   ] = await Promise.all([
     withDbErrorHandling(() => prisma.siteAnnouncement.count(), "Database operation failed"),
-    withDbErrorHandling(() => prisma.blogPost.count(), "Database operation failed"),
     withDbErrorHandling(() => prisma.dailyInspiration.count(), "Database operation failed"),
     withDbErrorHandling(() => prisma.course.count(), "Database operation failed"),
     getPendingEnrollmentApprovalCount(),
@@ -50,7 +46,6 @@ export async function getAdminDashboardCounts(): Promise<Map<string, DashboardCo
     getPendingBookOrderCount(),
     withDbErrorHandling(() => prisma.fatwaQuestion.count({ where: { answer: null } }), "Database operation failed"),
     getPendingContactInquiryCount(),
-    getPendingBlogApprovalCount(),
     getPendingStudentReviewCount(),
     getPendingPaymentCount(),
     withDbErrorHandling(() => prisma.enrollment.count({ where: { certificateGeneratedAt: { not: null } } }), "Database operation failed"),
@@ -62,7 +57,6 @@ export async function getAdminDashboardCounts(): Promise<Map<string, DashboardCo
 
   const countByHref = new Map<string, { count: number; highlight?: boolean }>([
     ["/admin/announcements", { count: announcementCount }],
-    ["/admin/blogs", { count: blogCount }],
     ["/admin/daily-inspiration", { count: dailyInspirationCount }],
     ["/admin/courses", { count: courseCount }],
     ["/admin/certificates", { count: certificateCount }],
@@ -86,7 +80,6 @@ export async function getAdminDashboardCounts(): Promise<Map<string, DashboardCo
       "/admin/contact-inquiries",
       { count: pendingContactCount, highlight: pendingContactCount > 0 },
     ],
-    ["/admin/blog-approvals", { count: pendingBlogCount, highlight: pendingBlogCount > 0 }],
     [
       "/admin/review-approvals",
       { count: pendingReviewCount, highlight: pendingReviewCount > 0 },

@@ -138,7 +138,7 @@ Perform these steps in order. Steps 1–4 are read-only.
    through `20261103002000_payment_label_index_ignores_voided`, nothing older.
    Re-run the drift diff from step 3;
    it must now be empty. Run the application against the branch and smoke
-   test coupons, cart, blog likes/comments and payment settings.
+   test coupons, cart and payment settings.
 6. **Production:** repeat step 4 (resolve any missing historical rows), then
    deploy. The production Vercel build runs `prisma migrate deploy`, which
    applies the same twenty migrations.
@@ -183,7 +183,7 @@ release ticket, and apply only after the finance owner has reviewed it.
 
 ## 6. Direct uploads to R2
 
-Announcement attachments, blog and site-announcement images, and library and
+Announcement attachments, site-announcement images, and library and
 book covers are uploaded by the browser straight to R2 with a presigned PUT
 (`/api/uploads`, `services/direct-upload.ts`), so they never pass through a
 Vercel function (4.5 MB body cap). The file lands under `staging/` in the
@@ -291,7 +291,7 @@ to `bom1` would make every request slower**. Move the database first.
 
 ### 8.3 Images: a custom domain, then the existing files
 
-New public images (blog, announcement, book and library covers, profile
+New public images (announcement images, book and library covers, profile
 photos) are stored as WebP, at most 1200 px on the long side, without
 metadata, with `Cache-Control: public, max-age=31536000, immutable`
 (`services/image-optimize.ts`). Older uploads are still full-size originals
@@ -326,7 +326,7 @@ Public GETs (`home`, `app-config`, `courses`, `teachers`, `blog`, `fatwa`,
 `daily-inspiration`) answer an anonymous request (no `Authorization` header)
 with `Cache-Control: public, s-maxage=60, stale-while-revalidate=300`
 (`publicJson` in `utils/api-response.ts`). Requests with a Bearer token get
-`private, no-store`, because `courses/{id}` and `blog/{id}` add the caller's own
+`private, no-store`, because `courses/{id}` adds the caller's own
 data. All responses carry `Vary: Authorization`. Everything else (auth,
 payments, enrollments, carts, orders, notifications, admin, teacher, every
 write) is untouched. Admin changes reach the apps within about a minute.

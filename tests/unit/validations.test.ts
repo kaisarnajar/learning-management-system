@@ -227,14 +227,6 @@ const CASES: Record<string, Cases> = {
     ],
   },
   announcementCategoryEnum: { valid: ["GENERAL_NOTICE"], invalid: ["OTHER"] },
-  blogPostSchema: {
-    valid: [{ title: "A title", body: text(30), published: true }],
-    invalid: [{ title: "ab", body: text(30), published: true }, { title: "A title", body: "short", published: true }, { title: "A title", body: text(50001), published: false }],
-  },
-  teacherBlogPostSchema: {
-    valid: [{ title: "A title", body: text(30) }],
-    invalid: [{ title: "A title", body: "short" }],
-  },
   studentReviewSchema: {
     valid: [{ quote: text(25), rating: 5 }, { quote: text(25), rating: "3", course: "Tajweed", location: "Delhi" }],
     invalid: [{ quote: "short", rating: 5 }, { quote: text(25), rating: 0 }, { quote: text(25), rating: 6 }, { quote: text(25), rating: 2.5 }],
@@ -287,7 +279,6 @@ const CASES: Record<string, Cases> = {
     valid: [book, { ...book, mrpInr: "", featuredOnHomepage: true }],
     invalid: [{ ...book, priceInr: "-1" }, { ...book, priceInr: "abc" }, { ...book, inventoryPurchased: "x" }, { ...book, status: "SOLD" }, { ...book, weightInGrams: "" }],
   },
-  blogCommentSchema: { valid: ["Nice post", "  trimmed  "], invalid: ["", "   ", text(2001)] },
   waiverRequestSchema: {
     valid: [{ courseId: "c1", feeType: "both", reason: text(12) }],
     invalid: [{ courseId: "c1", feeType: "all", reason: text(12) }, { courseId: "c1", feeType: "course", reason: "short" }, { courseId: "", feeType: "course", reason: text(12) }],

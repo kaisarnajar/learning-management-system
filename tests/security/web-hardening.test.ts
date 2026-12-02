@@ -37,7 +37,7 @@ describe("open redirect vectors", () => {
     expect(authContinueUrl(vector)).toBe("/auth/continue?callbackUrl=%2F");
   });
 
-  it.each(["/", "/profile", "/courses/abc?tab=1", "/blog/1#comments"])("keeps the same-site path %s", (path) => {
+  it.each(["/", "/profile", "/courses/abc?tab=1", "/blog/1#section"])("keeps the same-site path %s", (path) => {
     expect(safeInternalPath(path)).toBe(path);
   });
 
@@ -209,7 +209,7 @@ describe("page protection", () => {
 
   // Auth.js's `auth(handler)` form runs the handler and does not act on a falsy `authorized` result by
   // itself; proxy.ts enforces the decision explicitly (redirect for pages, 401 for API paths).
-  it.each(["/admin/courses", "/admin", "/developer", "/teacher", "/teacher/blogs", "/profile/payments"])(
+  it.each(["/admin/courses", "/admin", "/developer", "/teacher", "/teacher/fatwa", "/profile/payments"])(
     "redirects anonymous visitors from %s to /login at the edge",
     async (pathname) => {
       const proxy = (await import("@/proxy")).default as unknown as Proxy;

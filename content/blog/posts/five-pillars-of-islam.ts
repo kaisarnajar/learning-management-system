@@ -1,8 +1,8 @@
-import type { StaticBlogPost } from "../types";
+import type { BlogPost } from "../types";
 
 const slug = "the-divine-wisdom-behind-the-five-pillars-of-islam-how-worship-transforms-life";
 
-export const fivePillarsOfIslam: StaticBlogPost = {
+export const fivePillarsOfIslam: BlogPost = {
   slug,
   legacyId: "cmwwynkuv000007ld2tzqxdp9",
   title: "The Divine Wisdom Behind the Five Pillars of Islam: How Worship Transforms Life",

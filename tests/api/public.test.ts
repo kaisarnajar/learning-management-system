@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { prisma } from "@/utils/prisma";
 import { GET as announcements } from "@/app/api/v1/announcements/route";
 import { GET as blog } from "@/app/api/v1/blog/route";
+import { BLOG_POSTS } from "@/content/blog";
+import { getBlogPosts } from "@/services/blogs";
 import { GET as bookstore } from "@/app/api/v1/bookstore/route";
 import { GET as courses } from "@/app/api/v1/courses/route";
 import { GET as courseById } from "@/app/api/v1/courses/[id]/route";
@@ -22,7 +24,6 @@ describe.skipIf(SKIP_WITHOUT_DB)("public /api/v1 routes", () => {
   describe("paginated lists", () => {
     const LISTS: Array<[string, ListHandler, string]> = [
       ["announcements", announcements, "/api/v1/announcements"],
-      ["blog", blog, "/api/v1/blog"],
       ["bookstore", bookstore, "/api/v1/bookstore"],
       ["courses", courses, "/api/v1/courses"],
       ["fatwa", fatwa, "/api/v1/fatwa"],
@@ -37,7 +38,10 @@ describe.skipIf(SKIP_WITHOUT_DB)("public /api/v1 routes", () => {
       expect(await jsonOf(response)).toEqual({ success: true, data: [], totalCount: 0, page: 1, pageSize: 20 });
     });
 
-    it.each(LISTS)("%s clamps page and pageSize", async (_name, handler, path) => {
+    // Blog posts come from content/blog, so that list is never empty.
+    const ALL_LISTS: Array<[string, ListHandler, string]> = [...LISTS, ["blog", blog, "/api/v1/blog"]];
+
+    it.each(ALL_LISTS)("%s clamps page and pageSize", async (_name, handler, path) => {
       const huge = await jsonOf(await handler(apiRequest(`${path}?page=0&pageSize=100000`)));
       expect(huge).toMatchObject({ page: 1, pageSize: 50 });
 
@@ -107,14 +111,14 @@ describe.skipIf(SKIP_WITHOUT_DB)("public /api/v1 routes", () => {
       expect(data.data.map((a: { title: string }) => a.title)).toEqual(["Open day"]);
     });
 
-    it("lists only published and approved blog posts", async () => {
-      await prisma.blogPost.create({ data: { title: "Live post", body: "Body text here", published: true, approvalStatus: "APPROVED" } });
-      await prisma.blogPost.create({ data: { title: "Unpublished", body: "Body text here", published: false, approvalStatus: "APPROVED" } });
-      await prisma.blogPost.create({ data: { title: "Awaiting review", body: "Body text here", published: true, approvalStatus: "PENDING" } });
+    it("lists every blog post from content/blog, newest first, and searches them", async () => {
+      const data = await jsonOf(await blog(apiRequest("/api/v1/blog?pageSize=50")));
 
-      const data = await jsonOf(await blog(apiRequest("/api/v1/blog")));
+      expect(data.totalCount).toBe(BLOG_POSTS.length);
+      expect(data.data.map((p: { slug: string }) => p.slug)).toEqual(getBlogPosts().map((p) => p.slug));
 
-      expect(data.data.map((p: { title: string }) => p.title)).toEqual(["Live post"]);
+      const found = await jsonOf(await blog(apiRequest("/api/v1/blog?search=hudaybiyyah")));
+      expect(found.data.map((p: { title: string }) => p.title)).toEqual([expect.stringContaining("Hudaybiyyah")]);
     });
 
     it("lists only published library items", async () => {

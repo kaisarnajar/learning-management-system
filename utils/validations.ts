@@ -393,15 +393,6 @@ export const announcementCategoryEnum = z.enum([
   "GENERAL_NOTICE",
 ]);
 
-export const blogPostSchema = z.object({
-  title: z.string().trim().min(3, "Title must be at least 3 characters.").max(200),
-  excerpt: z.string().trim().max(400).optional().or(z.literal("")),
-  body: z.string().trim().min(20, "Blog content must be at least 20 characters.").max(50000),
-  published: z.coerce.boolean(),
-});
-
-export const teacherBlogPostSchema = blogPostSchema.omit({ published: true });
-
 export const studentReviewSchema = z.object({
   quote: z
     .string()
@@ -574,13 +565,6 @@ export const bookSchema = z.object({
   published: z.boolean(),
   featuredOnHomepage: z.boolean().optional(),
 });
-
-/** A blog comment body: trimmed, non-empty, capped so the page and notifications stay readable. */
-export const blogCommentSchema = z
-  .string()
-  .trim()
-  .min(1, "Comment content cannot be empty")
-  .max(2000, "Comments must be at most 2000 characters.");
 
 export const waiverRequestSchema = z.object({
   courseId: z.string().trim().min(1, "Please select a course."),

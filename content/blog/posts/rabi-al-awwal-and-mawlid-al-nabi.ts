@@ -1,8 +1,8 @@
-import type { StaticBlogPost } from "../types";
+import type { BlogPost } from "../types";
 
 const slug = "rabi-al-awwal-and-the-celebration-of-mawlid-al-nabi-ﷺ";
 
-export const rabiAlAwwalAndMawlidAlNabi: StaticBlogPost = {
+export const rabiAlAwwalAndMawlidAlNabi: BlogPost = {
   slug,
   legacyId: "cmrehc1il0001l404gwnqbd0r",
   title: "Rabi' al-Awwal and the Celebration of Mawlid al-Nabi ﷺ",

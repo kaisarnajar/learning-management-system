@@ -12,7 +12,6 @@ vi.mock("@aws-sdk/s3-request-presigner", () => ({
 
 const FILE_FOR: Record<UploadKind, { contentType: string; size: number }> = {
   "course-announcement-attachment": { contentType: "application/pdf", size: 6 * 1024 * 1024 },
-  "blog-image": { contentType: "image/png", size: 1024 },
   "site-announcement-image": { contentType: "image/jpeg", size: 1024 },
   "library-cover": { contentType: "image/webp", size: 1024 },
   "book-cover": { contentType: "image/png", size: 1024 },
@@ -35,7 +34,7 @@ describe.skipIf(SKIP_WITHOUT_DB)("presigned uploads (/api/uploads)", () => {
 
   it("refuses signed-out visitors", async () => {
     vi.mocked(auth).mockResolvedValue(null as never);
-    expect(await statusFor("blog-image")).toBe(401);
+    expect(await statusFor("site-announcement-image")).toBe(401);
   });
 
   it("refuses every kind to a student", async () => {
@@ -45,14 +44,13 @@ describe.skipIf(SKIP_WITHOUT_DB)("presigned uploads (/api/uploads)", () => {
     for (const kind of UPLOAD_KINDS) expect(await statusFor(kind, course.id), kind).toBe(403);
   });
 
-  it("lets a teacher upload blog images and attachments for their own course only", async () => {
+  it("lets a teacher upload attachments for their own course only", async () => {
     const user = await createUser({ email: "teacher-upload@example.test" });
     const teacher = await createTeacher({ email: user.email, userId: user.id });
     const own = await createCourse({ teacherId: teacher.id });
     const other = await createCourse();
     vi.mocked(auth).mockResolvedValue(sessionFor(user, "TEACHER") as never);
 
-    expect(await statusFor("blog-image")).toBe(200);
     expect(await statusFor("course-announcement-attachment", own.id)).toBe(200);
     expect(await statusFor("course-announcement-attachment", other.id)).toBe(403);
     expect(await statusFor("course-announcement-attachment")).toBe(403);
@@ -78,10 +76,10 @@ describe.skipIf(SKIP_WITHOUT_DB)("presigned uploads (/api/uploads)", () => {
     vi.mocked(auth).mockResolvedValue(sessionFor(admin, "ADMIN") as never);
 
     expect((await post({ kind: "avatar", contentType: "image/png", size: 10 })).status).toBe(400);
-    const wrongType = await post({ kind: "blog-image", contentType: "text/html", size: 10 });
+    const wrongType = await post({ kind: "site-announcement-image", contentType: "text/html", size: 10 });
     expect(wrongType.status).toBe(400);
     expect((await jsonOf(wrongType)).error).toMatch(/must be JPEG/);
-    expect((await post({ kind: "blog-image", contentType: "image/png", size: 50 * 1024 * 1024 })).status).toBe(400);
-    expect((await post({ kind: "blog-image", contentType: "image/png", size: 10 }, "text/plain")).status).toBe(415);
+    expect((await post({ kind: "site-announcement-image", contentType: "image/png", size: 50 * 1024 * 1024 })).status).toBe(400);
+    expect((await post({ kind: "site-announcement-image", contentType: "image/png", size: 10 }, "text/plain")).status).toBe(415);
   });
 });

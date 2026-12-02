@@ -1,4 +1,3 @@
-import { getFeaturedHomepageBlogPosts } from "@/services/blogs";
 import { getFeaturedHomepageBooks } from "@/services/bookstore";
 import { getFeaturedHomepageCourses } from "@/services/courses";
 import { getHomepageDailyInspiration } from "@/services/daily-inspiration";
@@ -16,7 +15,6 @@ import { getFeaturedHomepageReviews } from "@/services/student-reviews";
 export const getCachedFeaturedHomepageCourses = cachedPublic("featured-courses", getFeaturedHomepageCourses);
 export const getCachedHomepageDailyInspiration = cachedPublic("daily-inspiration", getHomepageDailyInspiration);
 export const getCachedHomepageSiteAnnouncements = cachedPublic("homepage-announcements", getHomepageSiteAnnouncements);
-export const getCachedFeaturedHomepageBlogPosts = cachedPublic("featured-blogs", getFeaturedHomepageBlogPosts);
 export const getCachedFeaturedHomepageLibraryItems = cachedPublic("featured-library", getFeaturedHomepageLibraryItems);
 export const getCachedFeaturedHomepageBooks = cachedPublic("featured-books", getFeaturedHomepageBooks);
 export const getCachedFeaturedHomepageFatwas = cachedPublic("featured-fatwas", getFeaturedHomepageFatwas);

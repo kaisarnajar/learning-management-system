@@ -14,16 +14,6 @@
       "count": 1
     }
   },
-  "app/admin/blog-approvals/actions.ts": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "app/admin/blogs/actions.ts": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "app/admin/bookstore/actions.ts": {
     "no-restricted-imports": {
       "count": 1
@@ -140,11 +130,6 @@
     }
   },
   "app/sitemap.ts": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "app/teacher/(portal)/blogs/actions.ts": {
     "no-restricted-imports": {
       "count": 1
     }

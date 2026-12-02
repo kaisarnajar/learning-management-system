@@ -71,7 +71,6 @@ async function assertDatabaseMigrated() {
         select: { receiptEmailSentAt: true, paymentType: true },
       }),
     () => prisma.expense.findFirst({ select: { category: true, teacherId: true } }),
-    () => prisma.blogImage.findFirst({ select: { id: true } }),
     () => prisma.fatwaQuestion.findFirst({ select: { featuredOnHomepage: true } }),
     () => prisma.studentReview.findFirst({ select: { rating: true, status: true } }),
     () =>
@@ -114,10 +113,6 @@ async function clearDatabase(prisma: PrismaClient) {
     db.libraryItem.deleteMany(),
     db.studentReview.deleteMany(),
     db.dailyInspiration.deleteMany(),
-    db.blogComment.deleteMany(),
-    db.blogLike.deleteMany(),
-    db.blogImage.deleteMany(),
-    db.blogPost.deleteMany(),
     db.siteAnnouncementImage.deleteMany(),
     db.siteAnnouncement.deleteMany(),
     db.courseAnnouncement.deleteMany(),
@@ -159,7 +154,6 @@ async function runSeedDemo(prismaClient: PrismaClient, credentials: DemoCredenti
     users: await prismaClient.user.count(),
     enrollments: await prismaClient.enrollment.count(),
     books: await prismaClient.book.count(),
-    blogPosts: await prismaClient.blogPost.count(),
     fatwas: await prismaClient.fatwaQuestion.count(),
     payments: await prismaClient.paymentRecord.count(),
     expenses: await prismaClient.expense.count(),
@@ -177,7 +171,7 @@ async function main() {
   });
 
   console.log(
-    "Seeded demo data: courses, teachers, library, testimonials, logins, students, finance, contact inquiries, announcements, blogs, verse/hadith, fatwa, notifications, and bulk QA datasets.",
+    "Seeded demo data: courses, teachers, library, testimonials, logins, students, finance, contact inquiries, announcements, verse/hadith, fatwa, notifications, and bulk QA datasets.",
   );
   await logDemoTableCounts(prisma);
   console.log(demoDataSummaryHint());

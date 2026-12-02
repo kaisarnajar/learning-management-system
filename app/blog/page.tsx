@@ -3,7 +3,7 @@ import { BRAND_CONFIG } from "@/config/brand";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { Pagination } from "@/components/shared/Pagination";
 import { ListSearchForm } from "@/components/shared/ListSearchForm";
-import { getPublishedBlogPostsPaginated } from "@/services/blogs";
+import { getBlogPostsPage } from "@/services/blogs";
 import { GRID_PAGE_SIZE, clampPage, parsePaginationParams } from "@/utils/pagination";
 import { parseSearchQuery } from "@/utils/text-search";
 import { PageHero } from "@/components/shared/PageHero";
@@ -47,11 +47,7 @@ export default async function BlogPage({
     pageSize: GRID_PAGE_SIZE,
   });
   const q = parseSearchQuery(params.q);
-  const { items: posts, totalCount } = await getPublishedBlogPostsPaginated(
-    requestedPage,
-    pageSize,
-    q,
-  );
+  const { items: posts, totalCount } = getBlogPostsPage(requestedPage, pageSize, q);
   const page = clampPage(requestedPage, totalCount, pageSize);
 
   return (
@@ -80,7 +76,7 @@ export default async function BlogPage({
                 const animationDelay = `${(index % GRID_PAGE_SIZE) * 100}ms`;
                 return (
                   <div 
-                    key={post.id}
+                    key={post.slug}
                     className="motion-safe:animate-fade-up h-full"
                     style={{ animationDelay, animationFillMode: 'both' }}
                   >

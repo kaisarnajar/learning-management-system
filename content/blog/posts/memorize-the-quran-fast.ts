@@ -1,8 +1,8 @@
-import type { StaticBlogPost } from "../types";
+import type { BlogPost } from "../types";
 
 const slug = "how-to-memorize-the-quran-fast-without-forgetting-a-step-by-step-method";
 
-export const memorizeTheQuranFast: StaticBlogPost = {
+export const memorizeTheQuranFast: BlogPost = {
   slug,
   legacyId: "cmwvvsf4j000008l231fdn67d",
   title: "How to Memorize the Quran Fast Without Forgetting: A Step-by-Step Method",

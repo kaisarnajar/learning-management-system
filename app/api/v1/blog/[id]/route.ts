@@ -1,33 +1,24 @@
 import { NextRequest } from "next/server";
-import { authenticateApiRequest } from "@/services/api-auth";
-import { BLOG_COMMENTS_PAGE_SIZE, getPublishedBlogPostById } from "@/services/blogs";
-import { sanitizeRichText } from "@/services/rich-text";
+import { blogPostForApp, getBlogPostByAppId } from "@/services/blog-api";
 import { apiError, apiServerError, publicJson } from "@/utils/api-response";
 
-/**
- * One published post with its images, like and comment counts and the first
- * page of comments (newest first; more via /api/v1/blog/{id}/comments?skip=).
- * With a Bearer token, `likedByMe` says whether the caller liked it.
- */
+/** The id as text; a segment that is still percent-encoded (a slug with ﷺ) is decoded. */
+function decodedSegment(raw: string): string {
+  try {
+    return decodeURIComponent(raw).normalize("NFC");
+  } catch {
+    return raw;
+  }
+}
+
+/** One published post, by its app id (old database id or slug). */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const { user } = request.headers.get("authorization") ? await authenticateApiRequest(request) : { user: null };
-    const post = await getPublishedBlogPostById(id, user?.id);
+    const post = getBlogPostByAppId(decodedSegment(id));
     if (!post) return apiError("Blog post not found.", 404);
 
-    const { likes, _count, body, ...rest } = post;
-    return publicJson(request, {
-      success: true,
-      post: {
-        ...rest,
-        body: sanitizeRichText(body),
-        likeCount: _count.likes,
-        commentCount: _count.comments,
-        likedByMe: Array.isArray(likes) && likes.length > 0,
-      },
-      commentsPageSize: BLOG_COMMENTS_PAGE_SIZE,
-    });
+    return publicJson(request, { success: true, post: blogPostForApp(post) });
   } catch (error) {
     return apiServerError("api/v1/blog/[id]", error, "Failed to fetch the blog post.");
   }

@@ -20,7 +20,7 @@ describe("ownedProfileImageKey", () => {
   it.each([
     ["another user's upload", "https://files.example.org/uploads/profiles/cmother999-1-a.jpg"],
     ["an id that only starts with the user's", `https://files.example.org/uploads/profiles/${userId}x-1-a.jpg`],
-    ["another prefix", `https://files.example.org/uploads/blogs/${userId}-1-a.jpg`],
+    ["another prefix", `https://files.example.org/uploads/books/${userId}-1-a.jpg`],
     ["another host", `https://evil.example.com/uploads/profiles/${userId}-1-a.jpg`],
     ["a lookalike host", `https://files.example.org.evil.com/uploads/profiles/${userId}-1-a.jpg`],
     ["a traversal", `https://files.example.org/uploads/profiles/${userId}-1/../cmother999-1-a.jpg`],

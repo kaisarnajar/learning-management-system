@@ -1,5 +1,4 @@
 import type { PrismaClient } from "@prisma/client";
-import { slugifyTitle } from "../utils/slug";
 import { getDemoAdminEmails } from './seed-demo-data';
 import {
   demoAdminUserId,
@@ -7,7 +6,6 @@ import {
   demoTeacherUserId,
 } from "./seed-helpers";
 import {
-  demoBlogPosts,
   demoContactInquiries,
   demoCourseAnnouncements,
   demoDailyInspirations,
@@ -110,7 +108,7 @@ async function seedDemoCoupons(prisma: PrismaClient) {
   }
 }
 
-/** Testimonials, coupons, site announcements, blogs, verse/hadith, fatwa, contact inquiries, and course announcements. */
+/** Testimonials, coupons, site announcements, verse/hadith, fatwa, contact inquiries, and course announcements. */
 export async function seedDemoContent(prisma: PrismaClient) {
   await seedDemoBooks(prisma);
   await seedDemoTestimonials(prisma);
@@ -140,42 +138,6 @@ export async function seedDemoContent(prisma: PrismaClient) {
         location: item.location ?? null,
         published: item.published,
         showOnHomepage: item.showOnHomepage,
-      },
-    });
-  }
-
-  for (const [index, item] of demoBlogPosts.entries()) {
-    const createdAt = staggeredDate(10 + index);
-    const createdById = item.teacherId ? demoTeacherUserId(item.teacherId) : null;
-    const isFeatured =
-      item.published && item.approvalStatus === "APPROVED" && index < 4;
-    const featuredAt = isFeatured ? staggeredDate(10 + index) : null;
-
-    await prisma.blogPost.upsert({
-      where: { id: item.id },
-      create: {
-        id: item.id,
-        title: item.title,
-        slug: slugifyTitle(item.title) || item.id,
-        excerpt: item.excerpt ?? null,
-        body: item.body,
-        published: item.published,
-        approvalStatus: item.approvalStatus,
-        featuredOnHomepage: isFeatured,
-        featuredAt,
-        createdById,
-        createdAt,
-        updatedAt: createdAt,
-      },
-      update: {
-        title: item.title,
-        excerpt: item.excerpt ?? null,
-        body: item.body,
-        published: item.published,
-        approvalStatus: item.approvalStatus,
-        featuredOnHomepage: isFeatured,
-        featuredAt,
-        createdById,
       },
     });
   }
@@ -332,7 +294,6 @@ export function demoContentLoginHint(): string {
   return [
     "Demo content seeded:",
     "  Announcements — 4 homepage + 1 published only + 1 draft",
-    "  Blogs — published, approved-unpublished, draft, pending, rejected",
     "  Verse/Hadith — 1 live on homepage (Qur'an 94:6), 1 published hadith, 2 drafts",
     "  Fatwa — 3 pending + 3 answered on /fatwa",
     "  Contact — 5 pending + 3 replied in /admin/contact-inquiries",

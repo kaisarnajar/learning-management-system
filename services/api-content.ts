@@ -1,15 +1,12 @@
 import { NextResponse } from "next/server";
-import type { BlogPost, FatwaQuestion, LibraryItem } from "@prisma/client";
+import type { FatwaQuestion, LibraryItem } from "@prisma/client";
 import { BRAND_CONFIG } from "@/config/brand";
 import { nextControlFlowOf } from "@/utils/next-control-flow";
 import { HOMEPAGE_FEATURED_RESOURCES_MAX } from "@/services/library";
 import { LIBRARY_LANGUAGES, LIBRARY_TOPICS } from "@/services/library-options";
 import { levelEnum } from "@/utils/validations";
-import { blogApprovalStatusLabel } from "@/services/blog-approval";
-import { isBlogPubliclyVisible } from "@/services/blogs";
 import { fatwaStatusLabel } from "@/services/fatwa";
 import { apiError } from "@/utils/api-response";
-import { getBlogPostPath } from "@/utils/blog-path";
 
 /**
  * Some content actions report a failure by redirecting with a short code
@@ -36,36 +33,9 @@ export async function withErrorCodes<T>(
 
 export const NOT_FOUND_CODE = (noun: string) => ({ notfound: { message: `${noun} not found.`, status: 404 } });
 
-/** Images attached to a post or announcement, as the app reads them. */
+/** Images attached to an announcement, as the app reads them. */
 export function imageRows(images: { id: string; imagePath: string; caption: string | null; sortOrder?: number }[]) {
   return images.map((img) => ({ id: img.id, imagePath: img.imagePath, caption: img.caption, sortOrder: img.sortOrder ?? null }));
-}
-
-type BlogForApp = BlogPost & {
-  images: { id: string; imagePath: string; caption: string | null; sortOrder: number }[];
-  createdBy?: { name: string | null; email?: string | null } | null;
-};
-
-/** A blog post in a list (admin blogs, blog approvals, the teacher's posts). */
-export function blogRow(post: BlogForApp) {
-  const visible = isBlogPubliclyVisible(post);
-  return {
-    id: post.id,
-    title: post.title,
-    excerpt: post.excerpt,
-    approvalStatus: post.approvalStatus,
-    published: post.published,
-    statusLabel: blogApprovalStatusLabel(post.approvalStatus, post.published),
-    featuredOnHomepage: post.featuredOnHomepage && visible,
-    imageCount: post.images.length,
-    thumbnail: post.images[0]?.imagePath ?? null,
-    authorName: post.createdBy?.name ?? null,
-    authorEmail: post.createdBy?.email ?? null,
-    createdAt: post.createdAt,
-    updatedAt: post.updatedAt,
-    slug: post.slug,
-    publicPath: visible ? getBlogPostPath(post) : null,
-  };
 }
 
 /**
@@ -128,9 +98,4 @@ export function libraryFormOptions(featuredCount: number) {
     featuredCount,
     featuredMax: HOMEPAGE_FEATURED_RESOURCES_MAX,
   };
-}
-
-/** A blog post with everything its edit form shows. [body] is the stored (already sanitised) HTML. */
-export function blogDetail(post: BlogForApp) {
-  return { ...blogRow(post), body: post.body, images: imageRows(post.images) };
 }

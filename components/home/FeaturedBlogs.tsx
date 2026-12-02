@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { SplitSectionTitle } from "@/components/site/SplitSectionTitle";
-import { getCachedFeaturedHomepageBlogPosts as getFeaturedHomepageBlogPosts } from "@/services/home-content";
+import { getFeaturedHomepageBlogPosts } from "@/services/blogs";
 
-export async function FeaturedBlogs() {
-  const posts = await getFeaturedHomepageBlogPosts();
+export function FeaturedBlogs() {
+  const posts = getFeaturedHomepageBlogPosts();
 
   if (posts.length === 0) {
     return null;
@@ -26,7 +26,7 @@ export async function FeaturedBlogs() {
         </div>
         <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
           {posts.map((post) => (
-            <li key={post.id}>
+            <li key={post.slug}>
               <BlogPostCard post={post} />
             </li>
           ))}

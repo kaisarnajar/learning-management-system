@@ -53,11 +53,6 @@ const COLUMNS: Column[] = [
     update: (id, value) => prisma.siteAnnouncementImage.update({ where: { id }, data: { imagePath: value } }),
   },
   {
-    name: "BlogImage.imagePath",
-    list: async () => (await prisma.blogImage.findMany({ select: { id: true, imagePath: true } })).map((r) => ({ id: r.id, value: r.imagePath })),
-    update: (id, value) => prisma.blogImage.update({ where: { id }, data: { imagePath: value } }),
-  },
-  {
     name: "LibraryItem.imagePath",
     list: async () => (await prisma.libraryItem.findMany({ where: { imagePath: { not: null } }, select: { id: true, imagePath: true } })).map((r) => ({ id: r.id, value: r.imagePath! })),
     update: (id, value) => prisma.libraryItem.update({ where: { id }, data: { imagePath: value } }),

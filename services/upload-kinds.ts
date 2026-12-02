@@ -1,7 +1,6 @@
 import type { UploadKind } from "@/config/constants/direct-upload";
 import { FILE_CONFIG } from "@/config/constants/file";
 import { ANNOUNCEMENT_MAX_UPLOAD_BYTES } from "@/services/announcements";
-import { MAX_BLOG_IMAGE_BYTES } from "@/services/blog-limits";
 import {
   ATTACHMENT_MIMES,
   IMAGE_MIMES,
@@ -23,7 +22,7 @@ import {
 export type StoredUploadKind = UploadKind | "profile-image" | "payment-screenshot";
 
 /** admin: admins only; staff: admins and teachers; course: admins and the course's teacher. */
-export type UploadKindAccess = "admin" | "staff" | "course";
+export type UploadKindAccess = "admin" | "course";
 
 export type UploadKindDefinition = {
   rules: UploadRules;
@@ -45,12 +44,6 @@ export const UPLOAD_KIND_DEFINITIONS: { [K in StoredUploadKind]: K extends Uploa
     visibility: "private",
     prefix: "announcements",
     access: "course",
-  },
-  "blog-image": {
-    rules: { allowed: IMAGE_MIMES, maxBytes: MAX_BLOG_IMAGE_BYTES, label: "Each image" },
-    visibility: "public",
-    prefix: "blogs",
-    access: "staff",
   },
   "site-announcement-image": {
     rules: { allowed: IMAGE_MIMES, maxBytes: FILE_CONFIG.MAX_IMAGE_SIZE_BYTES, label: "Each image" },

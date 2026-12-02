@@ -27,7 +27,6 @@ tags:
   - name: Auth
   - name: Account
   - name: Public
-  - name: Blog
   - name: Courses
   - name: Payments
   - name: Bookstore
@@ -41,7 +40,6 @@ tags:
     description: Courses and their tools (roster, announcements, attendance, grade cards, student cards)
   - name: "Admin: Announcements"
   - name: "Admin: Daily inspiration"
-  - name: "Admin: Blogs"
   - name: "Admin: Fatwa"
   - name: "Admin: Library"
   - name: "Admin: Reviews"
@@ -55,7 +53,6 @@ tags:
   - name: "Admin: Settings"
   - name: "Teacher: Courses"
     description: Teachers only, as are all /teacher endpoints; a course that is not assigned to the teacher is a 404
-  - name: "Teacher: Blogs"
   - name: "Teacher: Fatwa"
 
 components:
@@ -558,20 +555,6 @@ components:
       properties:
         bookId: { type: string }
         quantity: { type: integer, minimum: 1, maximum: 20 }
-    Comment:
-      type: object
-      properties:
-        id: { type: string }
-        content: { type: string }
-        createdAt: { type: string, format: date-time }
-        updatedAt: { type: string, format: date-time }
-        user:
-          type: object
-          properties:
-            id: { type: string }
-            name: { type: [string, "null"] }
-            image: { type: [string, "null"] }
-
     PaymentSubmission:
       type: object
       required: [courseId, paymentType]
@@ -884,42 +867,22 @@ components:
         showOnHomepage: { type: string, enum: ["on"] }
         images: { type: array, items: { type: string, format: binary } }
         removeImage: { type: array, items: { type: string }, description: Edit only; image ids to remove }
-    BlogRow:
+    BlogPost:
       type: object
+      description: A post published from the codebase (content/blog)
       properties:
-        id: { type: string }
-        title: { type: string }
-        excerpt: { type: [string, "null"] }
-        approvalStatus: { type: string, enum: [DRAFT, PENDING, APPROVED, REJECTED] }
-        published: { type: boolean }
-        statusLabel: { type: string }
-        featuredOnHomepage: { type: boolean }
-        imageCount: { type: integer }
-        thumbnail: { type: [string, "null"] }
-        authorName: { type: [string, "null"] }
-        authorEmail: { type: [string, "null"] }
-        createdAt: { type: string, format: date-time }
-        updatedAt: { type: string, format: date-time }
-        slug: { type: [string, "null"], description: "URL segment made from the title; the website page is /blog/{slug}. Null only for a post saved before slugs existed" }
-        publicPath: { type: [string, "null"], description: "Set while the post is public: /blog/{slug}, or /blog/{id} for a post without a slug" }
-    BlogDetail:
-      allOf:
-        - $ref: "#/components/schemas/BlogRow"
-        - type: object
-          properties:
-            body: { type: string, description: Sanitised HTML }
-            images: { type: array, items: { $ref: "#/components/schemas/ImageRow" } }
-    BlogForm:
-      type: object
-      required: [title, body]
-      properties:
+        id: { type: string, description: "The post's old database id when it had one, else its slug" }
+        slug: { type: string, description: "URL segment of the website page, /blog/{slug}" }
         title: { type: string }
         excerpt: { type: string }
-        body: { type: string, description: HTML; sanitised by the website }
-        published: { type: string, enum: ["on"], description: Admins only }
-        featuredOnHomepage: { type: string, enum: ["on"], description: Admins only }
-        images: { type: array, items: { type: string, format: binary } }
-        removeImage: { type: array, items: { type: string }, description: Edit only; image ids to remove }
+        body: { type: string, description: Sanitised HTML }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        featuredOnHomepage: { type: boolean }
+        featuredAt: { type: [string, "null"], format: date-time }
+        images: { type: array, items: { $ref: "#/components/schemas/ImageRow" } }
+        createdBy: { type: object, properties: { name: { type: string } } }
+        publicPath: { type: string }
     FatwaRow:
       type: object
       properties:
@@ -1530,12 +1493,12 @@ paths:
       security: []
       parameters: [{ $ref: "#/components/parameters/Page" }, { $ref: "#/components/parameters/PageSize" }, { $ref: "#/components/parameters/Search" }]
       responses:
-        "200": { description: Published posts, content: { application/json: { schema: { $ref: "#/components/schemas/Page" } } } }
+        "200": { description: "Posts from content/blog, newest first", content: { application/json: { schema: { allOf: [{ $ref: "#/components/schemas/Page" }, { properties: { data: { items: { $ref: "#/components/schemas/BlogPost" } } } }] } } } }
   /blog/{id}:
     get:
       tags: [Public]
-      security: [{}, { bearer: [] }]
-      parameters: [{ $ref: "#/components/parameters/Id" }]
+      security: []
+      parameters: [{ name: id, in: path, required: true, schema: { type: string }, description: "The post's id from /blog (its old database id, or its slug); a slug is also accepted" }]
       responses:
         "200":
           description: The post
@@ -1545,21 +1508,7 @@ paths:
                 type: object
                 properties:
                   success: { type: boolean }
-                  post:
-                    type: object
-                    properties:
-                      id: { type: string }
-                      slug: { type: [string, "null"], description: "URL segment of the website page, /blog/{slug}" }
-                      title: { type: string }
-                      excerpt: { type: [string, "null"] }
-                      body: { type: string, description: Sanitised HTML }
-                      images: { type: array, items: { type: object } }
-                      createdBy: { type: [object, "null"] }
-                      comments: { type: array, items: { $ref: "#/components/schemas/Comment" } }
-                      likeCount: { type: integer }
-                      commentCount: { type: integer }
-                      likedByMe: { type: boolean }
-                  commentsPageSize: { type: integer }
+                  post: { $ref: "#/components/schemas/BlogPost" }
         "404": { $ref: "#/components/responses/NotFound" }
   /fatwa:
     get:
@@ -1681,54 +1630,6 @@ paths:
         "201": { $ref: "#/components/responses/Ok" }
         "400": { $ref: "#/components/responses/Error" }
         "429": { $ref: "#/components/responses/TooManyRequests" }
-
-  # ---------------------------------------------------------------- Blog
-  /blog/{id}/comments:
-    get:
-      tags: [Blog]
-      security: []
-      parameters: [{ $ref: "#/components/parameters/Id" }, { name: skip, in: query, schema: { type: integer, minimum: 0 } }]
-      responses:
-        "200": { description: Comments, newest first, content: { application/json: { schema: { type: object, properties: { success: { type: boolean }, data: { type: array, items: { $ref: "#/components/schemas/Comment" } } } } } } }
-    post:
-      tags: [Blog]
-      parameters: [{ $ref: "#/components/parameters/Id" }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { type: object, required: [content], properties: { content: { type: string, maxLength: 2000 } } }
-      responses:
-        "201": { description: Added, content: { application/json: { schema: { type: object, properties: { success: { type: boolean }, comment: { $ref: "#/components/schemas/Comment" } } } } } }
-        "400": { $ref: "#/components/responses/Error" }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "429": { $ref: "#/components/responses/TooManyRequests" }
-  /blog/{id}/like:
-    post:
-      tags: [Blog]
-      parameters: [{ $ref: "#/components/parameters/Id" }]
-      responses:
-        "200": { description: New state, content: { application/json: { schema: { type: object, properties: { success: { type: boolean }, liked: { type: boolean }, likeCount: { type: integer } } } } } }
-        "404": { $ref: "#/components/responses/NotFound" }
-  /blog/comments/{commentId}:
-    parameters: [{ name: commentId, in: path, required: true, schema: { type: string } }]
-    patch:
-      tags: [Blog]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { type: object, required: [content], properties: { content: { type: string, maxLength: 2000 } } }
-      responses:
-        "200": { description: Edited, content: { application/json: { schema: { type: object, properties: { success: { type: boolean }, comment: { $ref: "#/components/schemas/Comment" } } } } } }
-        "403": { $ref: "#/components/responses/Error" }
-        "404": { $ref: "#/components/responses/NotFound" }
-    delete:
-      tags: [Blog]
-      responses:
-        "200": { $ref: "#/components/responses/Ok" }
-        "403": { $ref: "#/components/responses/Error" }
-        "404": { $ref: "#/components/responses/NotFound" }
 
   # ------------------------------------------------------------- Courses
   /enrollments:
@@ -2904,129 +2805,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-
-  # ---------------------------------------------------------- Admin: Blogs
-  /admin/blogs:
-    get:
-      tags: ["Admin: Blogs"]
-      summary: All blog posts (admins' and teachers')
-      parameters: [{ $ref: "#/components/parameters/Page" }, { $ref: "#/components/parameters/PageSize" }, { $ref: "#/components/parameters/Q" }]
-      responses:
-        "200":
-          description: Posts
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: "#/components/schemas/Page"
-                  - type: object
-                    properties:
-                      data: { items: { $ref: "#/components/schemas/BlogRow" } }
-                      featuredCount: { type: integer }
-                      featuredMax: { type: integer }
-                      maxImages: { type: integer }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-    post:
-      tags: ["Admin: Blogs"]
-      summary: Adds a post
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: "#/components/schemas/BlogForm" }
-          multipart/form-data:
-            schema: { $ref: "#/components/schemas/BlogForm" }
-      responses:
-        "200": { $ref: "#/components/responses/StaffWrite" }
-        "400": { $ref: "#/components/responses/Error" }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-  /admin/blogs/{id}:
-    parameters: [{ $ref: "#/components/parameters/Id" }]
-    get:
-      tags: ["Admin: Blogs"]
-      summary: One post with its images
-      responses:
-        "200":
-          description: The post. `contentReadOnly` marks a teacher's submission, of which only publishing and the homepage setting can change
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: "#/components/schemas/FeaturedSlots"
-                  - type: object
-                    properties:
-                      success: { type: boolean }
-                      maxImages: { type: integer }
-                      post: { allOf: [{ $ref: "#/components/schemas/BlogDetail" }, { properties: { contentReadOnly: { type: boolean } } }] }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-    patch:
-      tags: ["Admin: Blogs"]
-      summary: Edits a post
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: "#/components/schemas/BlogForm" }
-          multipart/form-data:
-            schema: { $ref: "#/components/schemas/BlogForm" }
-      responses:
-        "200": { $ref: "#/components/responses/StaffWrite" }
-        "400": { $ref: "#/components/responses/Error" }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-    delete:
-      tags: ["Admin: Blogs"]
-      summary: Deletes the post and its images
-      responses:
-        "200": { $ref: "#/components/responses/StaffWrite" }
-        "400": { $ref: "#/components/responses/Error" }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-  /admin/blog-approvals:
-    get:
-      tags: ["Admin: Blogs"]
-      summary: Teachers' posts awaiting approval, oldest first
-      parameters: [{ $ref: "#/components/parameters/Page" }, { $ref: "#/components/parameters/PageSize" }, { $ref: "#/components/parameters/Q" }]
-      responses:
-        "200": { description: Pending posts, content: { application/json: { schema: { allOf: [{ $ref: "#/components/schemas/Page" }, { properties: { data: { items: { $ref: "#/components/schemas/BlogRow" } } } }] } } } }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-  /admin/blog-approvals/{id}:
-    get:
-      tags: ["Admin: Blogs"]
-      summary: A pending submission (404 once it is no longer pending)
-      parameters: [{ $ref: "#/components/parameters/Id" }]
-      responses:
-        "200": { description: The post, content: { application/json: { schema: { type: object, properties: { success: { type: boolean }, post: { $ref: "#/components/schemas/BlogDetail" } } } } } }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-  /admin/blog-approvals/{id}/approve:
-    parameters: [{ $ref: "#/components/parameters/Id" }]
-    post:
-      tags: ["Admin: Blogs"]
-      summary: Approves a pending post and publishes it
-      responses:
-        "200": { $ref: "#/components/responses/StaffWrite" }
-        "400": { $ref: "#/components/responses/Error" }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-  /admin/blog-approvals/{id}/reject:
-    parameters: [{ $ref: "#/components/parameters/Id" }]
-    post:
-      tags: ["Admin: Blogs"]
-      summary: Rejects a pending post; the teacher can edit and resubmit it
-      responses:
-        "200": { $ref: "#/components/responses/StaffWrite" }
-        "400": { $ref: "#/components/responses/Error" }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
 
   # ---------------------------------------------------------- Admin: Fatwa
   /admin/fatwa:
@@ -4607,88 +4385,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-
-  # -------------------------------------------------------- Teacher: Blogs
-  /teacher/blogs:
-    get:
-      tags: ["Teacher: Blogs"]
-      summary: The teacher's own posts, newest first
-      parameters: [{ $ref: "#/components/parameters/Page" }, { $ref: "#/components/parameters/PageSize" }]
-      responses:
-        "200":
-          description: Posts
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: "#/components/schemas/Page"
-                  - type: object
-                    properties:
-                      maxImages: { type: integer }
-                      data: { items: { allOf: [{ $ref: "#/components/schemas/BlogRow" }, { properties: { canEdit: { type: boolean }, canDelete: { type: boolean } } }] } }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-    post:
-      tags: ["Teacher: Blogs"]
-      summary: Submits a new post for approval
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { type: object, required: [title, body], properties: { title: { type: string }, excerpt: { type: string }, body: { type: string, description: HTML }, images: { type: array, items: { type: string, format: binary } } } }
-          multipart/form-data:
-            schema: { type: object, required: [title, body], properties: { title: { type: string }, excerpt: { type: string }, body: { type: string, description: HTML }, images: { type: array, items: { type: string, format: binary } } } }
-      responses:
-        "200": { $ref: "#/components/responses/StaffWrite" }
-        "400": { $ref: "#/components/responses/Error" }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-  /teacher/blogs/{id}:
-    parameters: [{ $ref: "#/components/parameters/Id" }]
-    get:
-      tags: ["Teacher: Blogs"]
-      summary: One of the teacher's own posts (404 for anyone else's)
-      responses:
-        "200":
-          description: The post
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  success: { type: boolean }
-                  maxImages: { type: integer }
-                  post: { allOf: [{ $ref: "#/components/schemas/BlogDetail" }, { properties: { canEdit: { type: boolean }, canDelete: { type: boolean } } }] }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-    patch:
-      tags: ["Teacher: Blogs"]
-      summary: Edits the post and resubmits it for approval
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { type: object, required: [title, body], properties: { title: { type: string }, excerpt: { type: string }, body: { type: string, description: HTML }, removeImage: { type: array, items: { type: string }, description: Image ids to remove }, images: { type: array, items: { type: string, format: binary } } } }
-          multipart/form-data:
-            schema: { type: object, required: [title, body], properties: { title: { type: string }, excerpt: { type: string }, body: { type: string, description: HTML }, removeImage: { type: array, items: { type: string }, description: Image ids to remove }, images: { type: array, items: { type: string, format: binary } } } }
-      responses:
-        "200": { $ref: "#/components/responses/StaffWrite" }
-        "400": { $ref: "#/components/responses/Error" }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "409": { description: The post is approved or awaiting review and can no longer be edited, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
-    delete:
-      tags: ["Teacher: Blogs"]
-      summary: Deletes one of the teacher's own posts
-      responses:
-        "200": { $ref: "#/components/responses/StaffWrite" }
-        "400": { $ref: "#/components/responses/Error" }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "409": { description: The post can no longer be changed, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
 
   # -------------------------------------------------------- Teacher: Fatwa
   /teacher/fatwa:

@@ -1,4 +1,4 @@
-import type { AnnouncementCategory, BlogApprovalStatus, DailyInspirationKind, BookStatus } from "@prisma/client";
+import type { AnnouncementCategory, DailyInspirationKind, BookStatus } from "@prisma/client";
 import type { FatwaCategory } from '@/services/fatwa';
 
 export type DemoSiteAnnouncement = {
@@ -9,17 +9,6 @@ export type DemoSiteAnnouncement = {
   location?: string;
   published: boolean;
   showOnHomepage: boolean;
-};
-
-export type DemoBlogPost = {
-  id: string;
-  title: string;
-  excerpt?: string;
-  body: string;
-  published: boolean;
-  approvalStatus: BlogApprovalStatus;
-  /** Teacher id from `content/teachers` — omit for admin-authored posts. */
-  teacherId?: string;
 };
 
 export type DemoDailyInspiration = {
@@ -112,70 +101,6 @@ export const demoSiteAnnouncements: DemoSiteAnnouncement[] = [
     location: "TBD",
     published: false,
     showOnHomepage: false,
-  },
-];
-
-export const demoBlogPosts: DemoBlogPost[] = [
-  {
-    id: "seed-demo-blog-1",
-    title: "Why Consistency Matters in Quran Memorization",
-    excerpt: "Small daily portions beat irregular long sessions.",
-    body: "Memorization is a marathon, not a sprint. Students who revise daily retain more than those who cram before assessments. Start with a fixed portion after Fajr and protect that time.",
-    published: true,
-    approvalStatus: "APPROVED",
-  },
-  {
-    id: "seed-demo-blog-2",
-    title: "Approved Article — Not Yet Published",
-    excerpt: "This post is approved but kept off the public blog for QA.",
-    body: "Admins can approve content and choose whether it appears on the public blog page. Use this state to preview formatting before going live.",
-    published: false,
-    approvalStatus: "APPROVED",
-  },
-  {
-    id: "seed-demo-blog-3",
-    title: "Teacher Draft: Preparing for Your First Tajweed Class",
-    excerpt: "Notes for new students joining Tajweed Level 1.",
-    body: "Bring a mushaf, a notebook, and headphones if joining online. We will cover makharij al-huruf in the first two sessions.",
-    published: false,
-    approvalStatus: "DRAFT",
-    teacherId: "moulana-ibrahim-khan",
-  },
-  {
-    id: "seed-demo-blog-4",
-    title: "Teacher Submission: Benefits of Morning Revision",
-    excerpt: "Awaiting admin approval.",
-    body: "Morning revision anchors what you memorized the night before. Even ten minutes after Fajr makes a measurable difference over a term.",
-    published: false,
-    approvalStatus: "PENDING",
-    teacherId: "moulana-yusuf-ahmed",
-  },
-  {
-    id: "seed-demo-blog-5",
-    title: "Teacher Post: Understanding Madd in Practice",
-    excerpt: "Published teacher article for the public blog.",
-    body: "Madd is not only a theoretical rule — listen to qualified reciters and mimic their lengthening until your ear recognizes natural durations.",
-    published: true,
-    approvalStatus: "APPROVED",
-    teacherId: "moulana-farid-hassan",
-  },
-  {
-    id: "seed-demo-blog-6",
-    title: "Teacher Post: Rejected Topic Example",
-    excerpt: "This submission was rejected for QA testing.",
-    body: "Admins rejected this sample so you can verify the teacher portal shows the rejected status and allows resubmission.",
-    published: false,
-    approvalStatus: "REJECTED",
-    teacherId: "moulana-abdul-rahman",
-  },
-  {
-    id: "seed-demo-blog-7",
-    title: "Seerah Reflections for Teen Students",
-    excerpt: "Youth program blog — live on the public page.",
-    body: "Studying the Seerah helps students see prophetic patience in adversity. Our youth circle uses one incident per week for discussion and journaling.",
-    published: true,
-    approvalStatus: "APPROVED",
-    teacherId: "moulana-hamza-malik",
   },
 ];
 

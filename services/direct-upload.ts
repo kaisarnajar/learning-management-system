@@ -61,7 +61,6 @@ export async function mayUploadKind(kind: UploadKind, session: Session | null, c
 
   const teacher = await getTeacherForSession(session);
   if (!teacher) return false;
-  if (access === "staff") return true;
 
   if (!courseId) return false;
   const course = await prisma.course.findUnique({ where: { id: courseId }, select: { teacherId: true } });

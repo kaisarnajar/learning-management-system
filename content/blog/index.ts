@@ -5,10 +5,10 @@ import { propheticTeachingsAndSpiritualWisdom } from "./posts/prophetic-teaching
 import { rabiAlAwwalAndMawlidAlNabi } from "./posts/rabi-al-awwal-and-mawlid-al-nabi";
 import { treatyOfHudaybiyyah } from "./posts/treaty-of-hudaybiyyah";
 import { virtuesOfMemorizingTheQuran } from "./posts/virtues-of-memorizing-the-quran";
-import type { StaticBlogPost } from "./types";
+import type { BlogPost } from "./types";
 
 /** Every blog post published from the codebase, newest first. Add a new post's import here. */
-export const STATIC_BLOG_POSTS: readonly StaticBlogPost[] = [
+export const BLOG_POSTS: readonly BlogPost[] = [
   treatyOfHudaybiyyah,
   fivePillarsOfIslam,
   memorizeTheQuranFast,

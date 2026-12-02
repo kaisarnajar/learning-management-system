@@ -2,7 +2,7 @@
  * A blog post published from the codebase (content/blog/posts/*.ts).
  * See content/blog/README.md for how a post is written and formatted.
  */
-export type StaticBlogPost = {
+export type BlogPost = {
   /** URL segment: the post is served at /blog/<slug>. Never change it once published. */
   slug: string;
   /** The id the post had in the database, so old /blog/<id> links redirect to /blog/<slug>. */

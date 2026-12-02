@@ -3,7 +3,7 @@ import { prepareDirectUploads, type DirectUploadField } from "@/utils/direct-upl
 import { FORM_UPLOAD_FALLBACK_MAX_BYTES } from "@/config/constants/direct-upload";
 import { corsOrigins, directUploadCorsConfiguration } from "@/scripts/lib/r2-cors";
 
-const IMAGES: DirectUploadField[] = [{ field: "images", kind: "blog-image" }];
+const IMAGES: DirectUploadField[] = [{ field: "images", kind: "site-announcement-image" }];
 const file = (name: string, size: number, type = "image/png") => new File([new Uint8Array(size)], name, { type });
 
 function formWith(...files: File[]) {
@@ -21,7 +21,7 @@ function fakeFetch(put: () => Promise<Response>, ticketStatus = 200) {
       if (ticketStatus !== 200) return Response.json({ success: false, error: "Each image must be 5 MB or smaller." }, { status: ticketStatus });
       const { contentType } = JSON.parse(String(init?.body));
       issued += 1;
-      return Response.json({ success: true, key: `staging/blog-image/u1/key-${issued}`, uploadUrl: `https://r2.example.test/put-${issued}`, headers: { "Content-Type": contentType } });
+      return Response.json({ success: true, key: `staging/site-announcement-image/u1/key-${issued}`, uploadUrl: `https://r2.example.test/put-${issued}`, headers: { "Content-Type": contentType } });
     }
     return put();
   });
@@ -40,7 +40,7 @@ describe("prepareDirectUploads", () => {
     expect(await prepareDirectUploads(form, IMAGES, fetchImpl)).toEqual({ ok: true, mode: "direct" });
 
     expect(form.getAll("images")).toEqual([]);
-    expect(form.getAll("imagesKey")).toEqual(["staging/blog-image/u1/key-1", "staging/blog-image/u1/key-2"]);
+    expect(form.getAll("imagesKey")).toEqual(["staging/site-announcement-image/u1/key-1", "staging/site-announcement-image/u1/key-2"]);
     expect(form.getAll("imagesKeyName")).toEqual(["a.png", "b.png"]);
     expect(form.get("title")).toBe("Hello");
     const put = fetchImpl.mock.calls.find(([url]) => String(url) === "https://r2.example.test/put-1");

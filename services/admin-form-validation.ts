@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { formatInputDateValue } from "@/utils/form-date";
 import { zodResultToFormValidation, type FormValidationResult } from "@/utils/form-validation";
 import {
-  blogPostSchema,
   bookSchema,
   courseAnnouncementSchema,
   courseSchema,
@@ -10,7 +9,6 @@ import {
   libraryItemSchema,
   paymentSettingsSchema,
   teacherAdminSchema,
-  teacherBlogPostSchema,
   adminStudentSchema,
   siteAnnouncementSchema,
 } from "@/utils/validations";
@@ -115,20 +113,6 @@ export function validateTeacherForm(values: TeacherFormValues): FormValidationRe
   );
 }
 
-export type BlogPostFormValues = z.infer<typeof blogPostSchema>;
-
-export function validateBlogPostForm(values: BlogPostFormValues, mode: "admin" | "teacher"): FormValidationResult {
-  const schema = mode === "teacher" ? teacherBlogPostSchema : blogPostSchema;
-  return zodResultToFormValidation(
-    schema.safeParse({
-      title: values.title,
-      excerpt: values.excerpt,
-      body: values.body,
-      ...(mode === "admin" ? { published: values.published } : {}),
-    }),
-  );
-}
-
 export type DailyInspirationFormValues = z.infer<typeof dailyInspirationSchema>;
 
 export function validateDailyInspirationForm(values: DailyInspirationFormValues): FormValidationResult {
@@ -164,7 +148,6 @@ export type PaymentSettingsFormValues = z.infer<typeof paymentSettingsSchema>;
 export function validatePaymentSettingsForm(values: PaymentSettingsFormValues): FormValidationResult {
   return zodResultToFormValidation(paymentSettingsSchema.safeParse(values));
 }
-
 
 
 export type BookFormValues = z.infer<typeof bookSchema>;

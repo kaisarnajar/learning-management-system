@@ -12,7 +12,12 @@ export const abdAlRahmanIbnAwfFiqh: BlogPost = {
   updatedAt: "2026-12-02T12:00:00.000Z",
   featuredOnHomepage: false,
   featuredAt: null,
-  coverImage: null,
+  coverImage: {
+    src: "/blog/abd-al-rahman-ibn-awf-fiqh/cover.webp",
+    alt: "The Jurisprudential Standing of ʿAbd al-Raḥmān ibn ʿAwf — Darse Quran Academy",
+    width: 1200,
+    height: 675,
+  },
   body: `
 *By [Darul Ifta](https://www.darsequranacademy.com/fatwa) — Department of Islamic Research & Fatwa, Darse Quran Academy*
 

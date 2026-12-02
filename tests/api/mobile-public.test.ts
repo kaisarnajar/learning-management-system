@@ -4,9 +4,8 @@ import { GET as appConfig } from "@/app/api/v1/app-config/route";
 import { GET as home } from "@/app/api/v1/home/route";
 import { POST as contact } from "@/app/api/v1/contact/route";
 import { GET as blogById } from "@/app/api/v1/blog/[id]/route";
-import { GET as blogComments, POST as addComment } from "@/app/api/v1/blog/[id]/comments/route";
-import { POST as toggleLike } from "@/app/api/v1/blog/[id]/like/route";
-import { DELETE as deleteComment, PATCH as editComment } from "@/app/api/v1/blog/comments/[commentId]/route";
+import { BLOG_POSTS } from "@/content/blog";
+import { getBlogPost, getFeaturedHomepageBlogPosts } from "@/services/blogs";
 import { GET as fatwaById } from "@/app/api/v1/fatwa/[id]/route";
 import { GET as fatwaList } from "@/app/api/v1/fatwa/route";
 import { GET as libraryById } from "@/app/api/v1/library/[id]/route";
@@ -16,23 +15,8 @@ import { GET as teacherById } from "@/app/api/v1/teachers/[id]/route";
 import { GET as teacherList } from "@/app/api/v1/teachers/route";
 import { GET as courseById } from "@/app/api/v1/courses/[id]/route";
 import { GET as announcementById } from "@/app/api/v1/announcements/[id]/route";
-import { createBook, createCourse, createEnrollment, createTeacher, createUser, resetDb, setPaymentSettings, SKIP_WITHOUT_DB } from "../helpers/db";
+import { createBook, createCourse, createEnrollment, createTeacher, resetDb, setPaymentSettings, SKIP_WITHOUT_DB } from "../helpers/db";
 import { apiRequest, jsonOf, routeParams, signedInStudent } from "../helpers/api";
-
-async function createPublishedPost(overrides: Record<string, unknown> = {}) {
-  const author = await createUser({ name: "Author" });
-  return prisma.blogPost.create({
-    data: {
-      title: "On patience",
-      excerpt: "Short",
-      body: '<p>Body</p><script>alert(1)</script><img src=x onerror="alert(1)">',
-      published: true,
-      approvalStatus: "APPROVED",
-      createdById: author.id,
-      ...overrides,
-    },
-  });
-}
 
 describe.skipIf(SKIP_WITHOUT_DB)("mobile API: public content", () => {
   beforeEach(async () => {
@@ -144,75 +128,50 @@ describe.skipIf(SKIP_WITHOUT_DB)("mobile API: public content", () => {
     });
   });
 
-  describe("blog post, likes and comments", () => {
-    it("returns a published post with sanitised body and counts; drafts are 404", async () => {
-      const post = await createPublishedPost();
-      const draft = await createPublishedPost({ published: false, approvalStatus: "DRAFT" });
+  describe("blog posts (content/blog)", () => {
+    const treaty = getBlogPost("the-treaty-of-hudaybiyyah-bayaat-rizwan-maqam-of-syedina-uthman-may-allah-be-ple")!;
 
-      const data = await jsonOf(await blogById(apiRequest(`/api/v1/blog/${post.id}`), routeParams({ id: post.id })));
-      expect(data.post.body).toBe('<p>Body</p>');
-      expect(data.post).toMatchObject({ likeCount: 0, commentCount: 0, likedByMe: false });
-      expect((await blogById(apiRequest("/x"), routeParams({ id: draft.id }))).status).toBe(404);
-    });
-
-    it("toggles a like and reports it on the post", async () => {
-      const post = await createPublishedPost();
-      const me = await signedInStudent();
-
-      const liked = await jsonOf(await toggleLike(apiRequest("/x", { method: "POST", headers: me.headers }), routeParams({ id: post.id })));
-      expect(liked).toEqual({ success: true, liked: true, likeCount: 1 });
-      const view = await jsonOf(await blogById(apiRequest("/x", { headers: me.headers }), routeParams({ id: post.id })));
-      expect(view.post.likedByMe).toBe(true);
-      const unliked = await jsonOf(await toggleLike(apiRequest("/x", { method: "POST", headers: me.headers }), routeParams({ id: post.id })));
-      expect(unliked).toEqual({ success: true, liked: false, likeCount: 0 });
-      expect((await toggleLike(apiRequest("/x", { method: "POST" }), routeParams({ id: post.id }))).status).toBe(401);
-    });
-
-    it("adds, lists, edits and deletes a comment; only its author may change it", async () => {
-      const post = await createPublishedPost();
-      const me = await signedInStudent();
-      const other = await signedInStudent();
-
-      const created = await addComment(apiRequest("/x", { method: "POST", headers: me.headers, json: { content: "  JazakAllah  " } }), routeParams({ id: post.id }));
-      expect(created.status).toBe(201);
-      const { comment } = await jsonOf(created);
-      expect(comment).toMatchObject({ content: "JazakAllah", user: { id: me.user.id } });
-      expect(comment.user).not.toHaveProperty("email");
-
-      const list = await jsonOf(await blogComments(apiRequest("/x?skip=0"), routeParams({ id: post.id })));
-      expect(list.data).toHaveLength(1);
-      // The post's author is notified.
-      expect(await prisma.studentNotification.count({ where: { type: "BLOG_COMMENT_ADDED" } })).toBe(1);
-
-      expect((await editComment(apiRequest("/x", { method: "PATCH", headers: other.headers, json: { content: "hijack" } }), routeParams({ commentId: comment.id }))).status).toBe(403);
-      expect((await deleteComment(apiRequest("/x", { method: "DELETE", headers: other.headers }), routeParams({ commentId: comment.id }))).status).toBe(403);
-
-      const edited = await jsonOf(await editComment(apiRequest("/x", { method: "PATCH", headers: me.headers, json: { content: "Edited" } }), routeParams({ commentId: comment.id })));
-      expect(edited.comment.content).toBe("Edited");
-      expect((await deleteComment(apiRequest("/x", { method: "DELETE", headers: me.headers }), routeParams({ commentId: comment.id }))).status).toBe(200);
-      expect(await prisma.blogComment.count()).toBe(0);
-    });
-
-    it("never shows a commenter's e-mail to the post's author (L9)", async () => {
-      const post = await createPublishedPost();
-      for (const name of [null, "   "]) {
-        const commenter = await signedInStudent({ name });
-        const response = await addComment(apiRequest("/x", { method: "POST", headers: commenter.headers, json: { content: "Beneficial" } }), routeParams({ id: post.id }));
-        expect(response.status).toBe(201);
-      }
-
-      const notifications = await prisma.studentNotification.findMany({ where: { type: "BLOG_COMMENT_ADDED" } });
-      expect(notifications).toHaveLength(2);
-      for (const notification of notifications) {
-        expect(`${notification.title} ${notification.body}`).not.toContain("@");
-        expect(notification.body).toMatch(/^A reader commented/);
+    it("opens a post by its old database id or its slug, with the body as sanitised HTML", async () => {
+      for (const id of [treaty.legacyId!, treaty.slug]) {
+        const response = await blogById(apiRequest(`/api/v1/blog/${id}`), routeParams({ id }));
+        expect(response.status).toBe(200);
+        const { post } = await jsonOf(response);
+        expect(post).toMatchObject({
+          id: treaty.legacyId,
+          slug: treaty.slug,
+          title: treaty.title,
+          excerpt: treaty.excerpt,
+          createdAt: treaty.publishedAt,
+          createdBy: { name: treaty.author },
+          images: [{ imagePath: treaty.coverImage!.src, caption: null }],
+        });
+        expect(post.body).toContain("<h2");
+        expect(post.body).toContain("<blockquote>");
+        expect(post.body).not.toMatch(/^\s*##|\*\*/m);
+        expect(post).not.toHaveProperty("likeCount");
+        expect(post).not.toHaveProperty("comments");
       }
     });
 
-    it("rejects empty comments", async () => {
-      const post = await createPublishedPost();
-      const me = await signedInStudent();
-      expect((await addComment(apiRequest("/x", { method: "POST", headers: me.headers, json: { content: "   " } }), routeParams({ id: post.id }))).status).toBe(400);
+    it("opens a post whose slug has Arabic text, percent-encoded or not", async () => {
+      const post = BLOG_POSTS.find((p) => p.slug.includes("ﷺ"))!;
+      for (const id of [post.slug, encodeURIComponent(post.slug)]) {
+        const response = await blogById(apiRequest("/x"), routeParams({ id }));
+        expect(response.status).toBe(200);
+        expect((await jsonOf(response)).post.slug).toBe(post.slug);
+      }
+    });
+
+    it("answers 404 for an unknown post", async () => {
+      expect((await blogById(apiRequest("/x"), routeParams({ id: "no-such-post" }))).status).toBe(404);
+    });
+
+    it("home lists the featured posts, each of which opens by its id", async () => {
+      const data = await jsonOf(await home(apiRequest("/api/v1/home")));
+      expect(data.blogPosts.map((p: { slug: string }) => p.slug)).toEqual(getFeaturedHomepageBlogPosts().map((p) => p.slug));
+      for (const listed of data.blogPosts) {
+        expect((await blogById(apiRequest("/x"), routeParams({ id: listed.id }))).status).toBe(200);
+      }
     });
   });
 

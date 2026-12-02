@@ -48,9 +48,9 @@ beforeEach(() => {
 
 describe("createUploadUrl", () => {
   it("signs a short-lived PUT for a server-chosen staging key, bound to the type and exact size", async () => {
-    const ticket = await createUploadUrl("blog-image", OWNER, { contentType: "image/png", size: 1234 });
+    const ticket = await createUploadUrl("site-announcement-image", OWNER, { contentType: "image/png", size: 1234 });
 
-    expect(ticket.key).toMatch(/^staging\/blog-image\/user_123\/[0-9a-f-]{36}$/);
+    expect(ticket.key).toMatch(/^staging\/site-announcement-image\/user_123\/[0-9a-f-]{36}$/);
     expect(ticket).toMatchObject({ uploadUrl: "https://r2.example.test/presigned", headers: { "Content-Type": "image/png" }, expiresIn: DIRECT_UPLOAD_URL_TTL_SECONDS });
     expect(DIRECT_UPLOAD_URL_TTL_SECONDS).toBeLessThanOrEqual(600);
 
@@ -68,8 +68,8 @@ describe("createUploadUrl", () => {
   });
 
   it.each([
-    ["a type the kind does not allow", "blog-image", "application/pdf", 1000, /must be JPEG, PNG, WEBP or GIF/],
-    ["a file over the kind's limit", "blog-image", "image/png", 5 * 1024 * 1024 + 1, /5 MB or smaller/],
+    ["a type the kind does not allow", "site-announcement-image", "application/pdf", 1000, /must be JPEG, PNG, WEBP or GIF/],
+    ["a file over the kind's limit", "site-announcement-image", "image/png", 5 * 1024 * 1024 + 1, /5 MB or smaller/],
     ["an empty file", "course-announcement-attachment", "application/pdf", 0, /empty/],
     ["a size that is not a whole number", "library-cover", "image/png", 1.5, /empty/],
   ] as const)("refuses %s without signing anything", async (_, kind, contentType, size, message) => {
@@ -78,17 +78,17 @@ describe("createUploadUrl", () => {
   });
 
   it("refuses an owner id that could escape the staging prefix", async () => {
-    await expect(createUploadUrl("blog-image", "../other", { contentType: "image/png", size: 10 })).rejects.toBeInstanceOf(UploadError);
+    await expect(createUploadUrl("site-announcement-image", "../other", { contentType: "image/png", size: 10 })).rejects.toBeInstanceOf(UploadError);
   });
 });
 
 describe("isStagedKeyFor", () => {
   it("accepts only keys issued to that owner for that kind", () => {
-    expect(isStagedKeyFor("blog-image", OWNER, stagedKey("blog-image"))).toBe(true);
-    expect(isStagedKeyFor("blog-image", "someone-else", stagedKey("blog-image"))).toBe(false);
-    expect(isStagedKeyFor("book-cover", OWNER, stagedKey("blog-image"))).toBe(false);
-    expect(isStagedKeyFor("blog-image", OWNER, "uploads/blogs/x.png")).toBe(false);
-    expect(isStagedKeyFor("blog-image", OWNER, `${stagedKey("blog-image")}/../../x`)).toBe(false);
+    expect(isStagedKeyFor("site-announcement-image", OWNER, stagedKey("site-announcement-image"))).toBe(true);
+    expect(isStagedKeyFor("site-announcement-image", "someone-else", stagedKey("site-announcement-image"))).toBe(false);
+    expect(isStagedKeyFor("book-cover", OWNER, stagedKey("site-announcement-image"))).toBe(false);
+    expect(isStagedKeyFor("site-announcement-image", OWNER, "uploads/site-announcements/x.png")).toBe(false);
+    expect(isStagedKeyFor("site-announcement-image", OWNER, `${stagedKey("site-announcement-image")}/../../x`)).toBe(false);
   });
 });
 
@@ -97,10 +97,10 @@ describe("finalizeUpload", () => {
     const png = await sharp({ create: { width: 2400, height: 1600, channels: 3, background: "#336699" } }).png().toBuffer();
     stagedObject({ ContentLength: png.length, ContentType: "image/png" }, png);
 
-    const result = await finalizeUpload("blog-image", stagedKey("blog-image"), OWNER, "post1");
+    const result = await finalizeUpload("site-announcement-image", stagedKey("site-announcement-image"), OWNER, "post1");
 
     expect(result.mime).toBe("image/webp");
-    expect(result.location).toMatch(/^https:\/\/cdn\.example\.test\/uploads\/blogs\/post1-[a-z0-9-]+\.webp$/);
+    expect(result.location).toMatch(/^https:\/\/cdn\.example\.test\/uploads\/site-announcements\/post1-[a-z0-9-]+\.webp$/);
     const [ranged, whole] = sent(GetObjectCommand);
     expect(ranged.input.Range).toBe("bytes=0-31");
     expect(whole.input.Range).toBeUndefined();
@@ -111,13 +111,13 @@ describe("finalizeUpload", () => {
     const meta = await sharp(put.input.Body as Buffer).metadata();
     expect([meta.format, meta.width, meta.height]).toEqual(["webp", 1200, 800]);
     expect(result.size).toBe((put.input.Body as Buffer).length);
-    expect(sent(DeleteObjectCommand).map((c) => c.input)).toEqual([{ Bucket: "private-bucket", Key: stagedKey("blog-image") }]);
+    expect(sent(DeleteObjectCommand).map((c) => c.input)).toEqual([{ Bucket: "private-bucket", Key: stagedKey("site-announcement-image") }]);
   });
 
   it("refuses and deletes a public image whose bytes cannot be decoded", async () => {
     stagedObject({ ContentLength: PNG.length, ContentType: "image/png" }, PNG);
 
-    await expect(finalizeUpload("blog-image", stagedKey("blog-image"), OWNER, "post1")).rejects.toThrow(/could not be read/);
+    await expect(finalizeUpload("site-announcement-image", stagedKey("site-announcement-image"), OWNER, "post1")).rejects.toThrow(/could not be read/);
     expect(sent(PutObjectCommand)).toHaveLength(0);
     expect(sent(DeleteObjectCommand)).toHaveLength(1);
   });
@@ -134,7 +134,7 @@ describe("finalizeUpload", () => {
   it("rejects and deletes a file whose bytes are not the declared type", async () => {
     stagedObject({ ContentLength: 100, ContentType: "image/png" }, Buffer.from("<html><script>alert(1)</script></html>"));
 
-    await expect(finalizeUpload("blog-image", stagedKey("blog-image"), OWNER, "post1")).rejects.toThrow(/content does not match its type/);
+    await expect(finalizeUpload("site-announcement-image", stagedKey("site-announcement-image"), OWNER, "post1")).rejects.toThrow(/content does not match its type/);
     expect(sent(CopyObjectCommand)).toHaveLength(0);
     expect(sent(DeleteObjectCommand)).toHaveLength(1);
   });
@@ -157,12 +157,12 @@ describe("finalizeUpload", () => {
   });
 
   it("refuses another user's key without touching the bucket", async () => {
-    await expect(finalizeUpload("blog-image", stagedKey("blog-image", "victim"), OWNER, "post1")).rejects.toBeInstanceOf(UploadError);
+    await expect(finalizeUpload("site-announcement-image", stagedKey("site-announcement-image", "victim"), OWNER, "post1")).rejects.toBeInstanceOf(UploadError);
     expect(send).not.toHaveBeenCalled();
   });
 
   it("reports a missing object as an upload error", async () => {
     send.mockRejectedValue(Object.assign(new Error("not found"), { name: "NotFound" }));
-    await expect(finalizeUpload("blog-image", stagedKey("blog-image"), OWNER, "post1")).rejects.toThrow(/could not be found/);
+    await expect(finalizeUpload("site-announcement-image", stagedKey("site-announcement-image"), OWNER, "post1")).rejects.toThrow(/could not be found/);
   });
 });

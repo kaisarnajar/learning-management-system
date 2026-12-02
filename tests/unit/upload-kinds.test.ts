@@ -71,8 +71,8 @@ describe("deleting stored files by kind", () => {
   });
 
   it("leaves URLs that are not ours alone", async () => {
-    await deleteUpload("blog-image", "https://elsewhere.example/uploads/blogs/x.png");
-    await deleteUpload("blog-image", OLD_SITE_IMAGE);
+    await deleteUpload("book-cover", "https://elsewhere.example/uploads/books/x.png");
+    await deleteUpload("book-cover", OLD_SITE_IMAGE);
     expect(deleted()).toEqual([]);
   });
 });

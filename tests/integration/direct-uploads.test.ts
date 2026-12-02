@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { auth } from "@/services/auth";
 import { prisma } from "@/utils/prisma";
 import { createCourseAnnouncement } from "@/services/course-announcement-actions";
-import { addImagesToPost } from "@/services/blog-mutations";
+import { addImagesToAnnouncement } from "@/services/site-announcement-mutations";
 import { createBook } from "@/app/admin/bookstore/actions";
 import { createCourse, createTeacher, createUser, resetDb, runAction, sessionFor, SKIP_WITHOUT_DB } from "../helpers/db";
 
@@ -115,19 +115,19 @@ describe.skipIf(SKIP_WITHOUT_DB)("direct uploads submitted as keys", () => {
     expect(staged.has(key)).toBe(false);
   });
 
-  it("blog images arrive as keys and are recorded with their public URLs", async () => {
+  it("announcement images arrive as keys and are recorded with their public URLs", async () => {
     const admin = await createUser({ email: "admin@example.test" });
     vi.mocked(auth).mockResolvedValue(sessionFor(admin, "ADMIN") as never);
-    const post = await prisma.blogPost.create({ data: { title: "Post", body: "<p>Body</p>" } });
+    const announcement = await prisma.siteAnnouncement.create({ data: { title: "Open day", body: "Come along" } });
     const form = new FormData();
-    form.append("imagesKey", stage("blog-image", admin.id, "image/png", PNG));
-    form.append("imagesKey", stage("blog-image", admin.id, "image/png", PNG));
+    form.append("imagesKey", stage("site-announcement-image", admin.id, "image/png", PNG));
+    form.append("imagesKey", stage("site-announcement-image", admin.id, "image/png", PNG));
 
-    expect(await addImagesToPost(post.id, form, 0)).toEqual({ error: undefined });
+    expect(await addImagesToAnnouncement(announcement.id, form, 0)).toEqual({ error: undefined });
 
-    const images = await prisma.blogImage.findMany({ where: { blogPostId: post.id }, orderBy: { sortOrder: "asc" } });
+    const images = await prisma.siteAnnouncementImage.findMany({ where: { siteAnnouncementId: announcement.id }, orderBy: { sortOrder: "asc" } });
     expect(images.map((image) => image.sortOrder)).toEqual([0, 1]);
-    for (const image of images) expect(image.imagePath).toMatch(new RegExp(`^https://cdn\\.example\\.test/uploads/blogs/${post.id}-[a-z0-9-]+\\.webp$`));
+    for (const image of images) expect(image.imagePath).toMatch(new RegExp(`^https://cdn\\.example\\.test/uploads/site-announcements/${announcement.id}-[a-z0-9-]+\\.webp$`));
   });
 
   it("a book cover arrives as a key; a key for another kind is refused", async () => {
@@ -140,7 +140,7 @@ describe.skipIf(SKIP_WITHOUT_DB)("direct uploads submitted as keys", () => {
       return f;
     };
 
-    const wrongKind = await runAction(() => createBook(form(stage("blog-image", admin.id, "image/png", PNG))));
+    const wrongKind = await runAction(() => createBook(form(stage("site-announcement-image", admin.id, "image/png", PNG))));
     expect(wrongKind.value).toEqual({ error: expect.stringMatching(/could not be found/) });
     expect(await prisma.book.count()).toBe(0);
 

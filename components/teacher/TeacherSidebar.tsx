@@ -6,7 +6,6 @@ import { BRAND_CONFIG } from "@/config/brand";
 
 const links = [
   { href: "/teacher", label: "My courses", exact: true },
-  { href: "/teacher/blogs", label: "My blogs" },
   { href: "/teacher/fatwa", label: "Fatwa Q&A" },
 ];
 

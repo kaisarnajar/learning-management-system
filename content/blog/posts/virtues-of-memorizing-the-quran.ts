@@ -1,8 +1,8 @@
-import type { StaticBlogPost } from "../types";
+import type { BlogPost } from "../types";
 
 const slug = "the-virtues-of-memorizing-the-quran-hifz-rewards-in-this-life-the-hereafter-dars";
 
-export const virtuesOfMemorizingTheQuran: StaticBlogPost = {
+export const virtuesOfMemorizingTheQuran: BlogPost = {
   slug,
   legacyId: "cmwuexhir0001jn07ei39pm0r",
   title: "The Virtues of Memorizing the Quran (Hifz): Rewards in This Life & the Hereafter | Darse Quran Academy",

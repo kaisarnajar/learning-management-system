@@ -30,5 +30,5 @@ line break is written `\\` (an escaped backslash).
 
 1. Copy an existing file in `content/blog/posts/`, change every field.
 2. Put the cover in `public/blog/<file name>/cover.webp`.
-3. Add the post to `STATIC_BLOG_POSTS` in `content/blog/index.ts`.
+3. Add the post to `BLOG_POSTS` in `content/blog/index.ts`.
 4. `featuredOnHomepage: true` (with `featuredAt`) lists it on the homepage.

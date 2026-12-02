@@ -8,7 +8,6 @@
 
 export const UPLOAD_KINDS = [
   "course-announcement-attachment",
-  "blog-image",
   "site-announcement-image",
   "library-cover",
   "book-cover",

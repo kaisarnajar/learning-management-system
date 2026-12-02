@@ -2,7 +2,7 @@ import sharp from "sharp";
 import { UploadError, type StoredMime } from "@/services/storage";
 
 /**
- * Public images (blog, announcement, book and library covers, profile
+ * Public images (announcement images, book and library covers, profile
  * photos) are shown on phones, mostly over mobile data: an original photo
  * or a 2.5 MB PNG export is far more than any screen needs. Before a public
  * image is stored it is turned upright (EXIF orientation), shrunk to at most

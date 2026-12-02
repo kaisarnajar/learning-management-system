@@ -49,7 +49,6 @@ function notificationIconClass(type: StudentNotificationType): string {
     case "BOOK_ORDER_REFUNDED":
       return "bg-warning-bg text-warning-text ring-amber-200/80 dark:ring-amber-800/30";
     case "COURSE_ANNOUNCEMENT":
-    case "BLOG_COMMENT_ADDED":
       return "bg-sky-100 dark:bg-sky-950/30 text-sky-700 dark:text-sky-300 ring-sky-200/80 dark:ring-sky-800/30";
     case "SITE_ANNOUNCEMENT":
       return "bg-warning-bg text-warning-text ring-amber-200/80 dark:ring-amber-800/30";
@@ -97,7 +96,6 @@ function NotificationIcon({ type }: { type: StudentNotificationType }) {
         </svg>
       );
     case "PERSONAL_MESSAGE":
-    case "BLOG_COMMENT_ADDED":
       return (
         <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
           <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375m-13.5 3.75c0 2.278 4.365 4.125 9.75 4.125s9.75-1.847 9.75-4.125V6.375c0-2.278-4.365-4.125-9.75-4.125S2.25 4.097 2.25 6.375v6.75Z" />

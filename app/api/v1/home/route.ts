@@ -1,6 +1,5 @@
 import { NextRequest } from "next/server";
 import {
-  getCachedFeaturedHomepageBlogPosts,
   getCachedFeaturedHomepageBooks,
   getCachedFeaturedHomepageCourses,
   getCachedFeaturedHomepageFatwas,
@@ -10,7 +9,8 @@ import {
   getCachedHomepageSiteAnnouncements,
 } from "@/services/home-content";
 import { toPublicBookDto, toPublicCourseDto, toPublicFatwaDto } from "@/services/api-dto";
-import { sanitizeRichText } from "@/services/rich-text";
+import { blogPostForApp } from "@/services/blog-api";
+import { getFeaturedHomepageBlogPosts } from "@/services/blogs";
 import { apiServerError, publicJson } from "@/utils/api-response";
 
 /**
@@ -20,11 +20,10 @@ import { apiServerError, publicJson } from "@/utils/api-response";
  */
 export async function GET(request: NextRequest) {
   try {
-    const [courses, inspiration, announcements, blogPosts, libraryItems, books, fatwas, reviews] = await Promise.all([
+    const [courses, inspiration, announcements, libraryItems, books, fatwas, reviews] = await Promise.all([
       getCachedFeaturedHomepageCourses(),
       getCachedHomepageDailyInspiration(),
       getCachedHomepageSiteAnnouncements(),
-      getCachedFeaturedHomepageBlogPosts(),
       getCachedFeaturedHomepageLibraryItems(),
       getCachedFeaturedHomepageBooks(),
       getCachedFeaturedHomepageFatwas(),
@@ -36,7 +35,7 @@ export async function GET(request: NextRequest) {
       dailyInspiration: inspiration,
       announcements,
       courses: courses.map(toPublicCourseDto),
-      blogPosts: blogPosts.map((post) => ({ ...post, body: sanitizeRichText(post.body) })),
+      blogPosts: getFeaturedHomepageBlogPosts().map(blogPostForApp),
       libraryItems,
       books: books.map(toPublicBookDto),
       fatwas: fatwas.map(toPublicFatwaDto),

@@ -42,7 +42,7 @@ const EXT_BY_MIME: Record<StoredMime, string> = {
 };
 
 /** Folder under uploads/ (or private/) that a kind of file lives in. */
-export type StoragePrefix = "blogs" | "library" | "books" | "announcements" | "site-announcements" | "profiles" | "payments";
+export type StoragePrefix = "library" | "books" | "announcements" | "site-announcements" | "profiles" | "payments";
 
 /** A problem with a file the user chose; the message is safe to show. */
 export class UploadError extends Error {

@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { PDFDocument, StandardFonts } from "pdf-lib";
 
-/** 1×1 PNG for payment screenshot / blog image QA placeholders. */
+/** 1×1 PNG for payment screenshot QA placeholders. */
 const MINI_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
   "base64",

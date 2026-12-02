@@ -1,7 +1,6 @@
 import type { PrismaClient } from "@prisma/client";
-import { slugifyTitle } from "../utils/slug";
 import { courses } from "../content/courses";
-import { demoBlogPosts, demoBooks } from "../content/demo-content";
+import { demoBooks } from "../content/demo-content";
 import { teachers } from "../content/teachers";
 import {
   EXPENSE_CATEGORY_MARKETING,
@@ -12,7 +11,6 @@ import {
   EXPENSE_CATEGORY_WEBSITE_HOSTING,
 } from '../services/expense-categories';
 import { demoStudentUserId, demoTeacherUserId } from "./seed-helpers";
-import { writeDemoPngFile } from "./seed-demo-assets";
 
 const BULK_MONTHS = ["01", "02", "03", "04", "05", "06"] as const;
 const BULK_YEAR = "2026";
@@ -26,37 +24,6 @@ const BULK_EXPENSE_MISC = [
   { category: EXPENSE_CATEGORY_OFFICE_MISC, amountInrPaise: 450_00, description: "Stationery and printing" },
   { category: EXPENSE_CATEGORY_OTHER, amountInrPaise: 1_000_00, description: "Miscellaneous operational cost" },
 ] as const;
-
-/** Blog images for published posts (BlogImage table). */
-export async function seedDemoBlogImages(prisma: PrismaClient) {
-  const publishedPosts = demoBlogPosts.filter(
-    (post) => post.published && post.approvalStatus === "APPROVED",
-  );
-
-  for (const post of publishedPosts) {
-    for (let imageIndex = 0; imageIndex < 2; imageIndex += 1) {
-      const id = `seed-demo-blog-image-${post.id}-${imageIndex + 1}`;
-      const imagePath = `/uploads/blogs/${post.id}-demo-${imageIndex + 1}.png`;
-      await writeDemoPngFile(imagePath);
-
-      await prisma.blogImage.upsert({
-        where: { id },
-        create: {
-          id,
-          blogPostId: post.id,
-          imagePath,
-          caption: `Demo image ${imageIndex + 1} for ${post.title}`,
-          sortOrder: imageIndex,
-        },
-        update: {
-          imagePath,
-          caption: `Demo image ${imageIndex + 1} for ${post.title}`,
-          sortOrder: imageIndex,
-        },
-      });
-    }
-  }
-}
 
 /** Teacher salaries (6 months × all teachers) plus recurring misc expenses. */
 export async function seedDemoBulkExpenses(prisma: PrismaClient) {
@@ -626,46 +593,8 @@ export async function seedDemoBulkStudentReviews(prisma: PrismaClient) {
   }
 }
 
-export async function seedDemoBulkBlogPosts(prisma: PrismaClient) {
-  for (let index = 1; index <= 30; index += 1) {
-    const id = `seed-demo-blog-bulk-${String(index).padStart(2, "0")}`;
-    const teacherId = demoTeacherUserId(teachers[index % teachers.length].id);
-    const published = index % 5 !== 0;
-    const approvalStatus = published ? "APPROVED" : (index % 2 === 0 ? "PENDING" : "DRAFT");
-    const featuredOnHomepage = approvalStatus === "APPROVED" && index <= 6;
-    const createdAt = new Date(`2026-05-${String((index % 28) + 1).padStart(2, "0")}T15:00:00.000Z`);
-
-    await prisma.blogPost.upsert({
-      where: { id },
-      create: {
-        id,
-        title: `Bulk Blog Article ${index} on Islamic Sciences`,
-        slug: slugifyTitle(`Bulk Blog Article ${index} on Islamic Sciences`),
-        excerpt: `A short excerpt for bulk blog post ${index}.`,
-        body: `This is the auto-generated body for blog post ${index}. It contains multiple paragraphs discussing various aspects of Islamic sciences, targeted to help students understand the depth of the subject matter.`,
-        published,
-        approvalStatus,
-        featuredOnHomepage,
-        featuredAt: featuredOnHomepage ? createdAt : null,
-        createdById: teacherId,
-        createdAt,
-        updatedAt: createdAt,
-      },
-      update: {
-        title: `Bulk Blog Article ${index} on Islamic Sciences`,
-        published,
-        approvalStatus,
-        featuredOnHomepage,
-        featuredAt: featuredOnHomepage ? createdAt : null,
-        createdById: teacherId,
-      },
-    });
-  }
-}
-
 /** Run all bulk seeders that fill tables with large demo datasets. */
 export async function seedDemoBulk(prisma: PrismaClient) {
-  await seedDemoBlogImages(prisma);
   await seedDemoBulkExpenses(prisma);
   await seedDemoBulkNotifications(prisma);
   await seedDemoBulkFatwa(prisma);
@@ -678,7 +607,6 @@ export async function seedDemoBulk(prisma: PrismaClient) {
   await seedDemoBulkBooks(prisma);
   await seedDemoBulkLibraryItems(prisma);
   await seedDemoBulkStudentReviews(prisma);
-  await seedDemoBulkBlogPosts(prisma);
     await seedDemoAttendance(prisma);
     await seedDemoGrades(prisma);
 }
@@ -695,8 +623,6 @@ export async function logDemoTableCounts(prisma: PrismaClient) {
     prisma.libraryItem.count().then((n) => ["LibraryItem", n] as const),
     prisma.studentReview.count().then((n) => ["StudentReview", n] as const),
     prisma.siteAnnouncement.count().then((n) => ["SiteAnnouncement", n] as const),
-    prisma.blogPost.count().then((n) => ["BlogPost", n] as const),
-    prisma.blogImage.count().then((n) => ["BlogImage", n] as const),
     prisma.dailyInspiration.count().then((n) => ["DailyInspiration", n] as const),
     prisma.fatwaQuestion.count().then((n) => ["FatwaQuestion", n] as const),
     prisma.contactInquiry.count().then((n) => ["ContactInquiry", n] as const),

@@ -87,8 +87,7 @@ A profile must be complete before enrolling (`profileComplete`).
 | `GET /home` | All homepage sections in one call: `dailyInspiration, announcements, courses, blogPosts, libraryItems, books, fatwas, reviews` |
 | `GET /courses`, `GET /courses/{id}` | `?category`. With a Bearer token the detail adds the caller's `enrollment` (`status`, `rollNumber`, `enrollmentFeePending`) and, once approved, recent `announcements`; `enrollmentOpen` says whether new applications are accepted |
 | `GET /teachers`, `GET /teachers/{id}` | The detail includes the teacher's public courses (paginated) |
-| `GET /blog`, `GET /blog/{id}` | The detail has `likeCount`, `commentCount`, the first comments and, with a token, `likedByMe` |
-| `GET /blog/{id}/comments?skip=` | The next page of comments, newest first |
+| `GET /blog`, `GET /blog/{id}` | Posts from `content/blog` (published from the codebase), newest first; `?search`. `id` is the post's old database id when it had one, else its slug; `/blog/{id}` accepts either. `body` is HTML. No likes or comments |
 | `GET /fatwa`, `GET /fatwa/{id}` | Answered and approved only; `?category` |
 | `POST /fatwa` | Ask a question: `{ title, question, category, askerName, askerEmail, isAnonymous? }` (rate-limited). With a Bearer token the question is linked to the signed-in account and named by it unless `isAnonymous` is true |
 | `GET /library`, `GET /library/{id}` | `?topic` |
@@ -97,15 +96,6 @@ A profile must be complete before enrolling (`profileComplete`).
 | `GET /daily-inspiration` | The current verse or hadith |
 | `GET /occupations`, `GET /payment-settings` | Lookups; `payment-settings` has the academy's UPI and bank details for the pay screen |
 | `POST /contact` | `{ name, email, phone?, message }`; with a token the account's name and e-mail are used |
-
-## Blog engagement (signed in)
-
-| Endpoint | Notes |
-|---|---|
-| `POST /blog/{id}/like` | Toggles the caller's like; answers `{ liked, likeCount }` |
-| `POST /blog/{id}/comments` | `{ content }` (1–2000 characters, rate-limited); the author is notified |
-| `PATCH /blog/comments/{commentId}` | `{ content }`, own comments only |
-| `DELETE /blog/comments/{commentId}` | Own comments only |
 
 ## Courses and fees (signed in)
 

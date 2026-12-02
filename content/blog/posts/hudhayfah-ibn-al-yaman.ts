@@ -1,8 +1,8 @@
-import type { StaticBlogPost } from "../types";
+import type { BlogPost } from "../types";
 
 const slug = "hudhayfah-ibn-al-yaman-ra-the-trusted-confidant-of-the-prophet-ﷺ";
 
-export const hudhayfahIbnAlYaman: StaticBlogPost = {
+export const hudhayfahIbnAlYaman: BlogPost = {
   slug,
   legacyId: "cmr3tj33p0001la04d24cyhri",
   title: "Hudhayfah ibn al-Yaman (RA): The Trusted Confidant of the Prophet ﷺ",

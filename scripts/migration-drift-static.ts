@@ -90,7 +90,15 @@ function applySql(state: SchemaState, sql: string) {
       state.enums.set(m[1], { name: m[1], values });
     } else if ((m = stmt.match(/^ALTER TYPE "([^"]+)" ADD VALUE '([^']+)'/i))) {
       state.enums.get(m[1])?.values.push(m[2]);
-    } else if ((m = stmt.match(/^DROP TYPE "([^"]+)"/i))) {
+    } else if ((m = stmt.match(/^ALTER TYPE "([^"]+)" RENAME TO "([^"]+)"$/i))) {
+      // Prisma removes an enum value by creating "<name>_new", switching the
+      // column to it and renaming the two types.
+      const renamed = state.enums.get(m[1]);
+      if (renamed) {
+        state.enums.delete(m[1]);
+        state.enums.set(m[2], { ...renamed, name: m[2] });
+      }
+    } else if ((m = stmt.match(/^DROP TYPE (?:"[^"]+"\.)?"([^"]+)"/i))) {
       state.enums.delete(m[1]);
     } else if ((m = stmt.match(/^CREATE TABLE "([^"]+)" \(([\s\S]*)\)$/i))) {
       const { columns, constraintLines } = parseColumns(m[2]);

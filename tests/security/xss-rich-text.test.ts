@@ -5,7 +5,7 @@ import { auth } from "@/services/auth";
 import { prisma } from "@/utils/prisma";
 import { sanitizeRichText } from "@/services/rich-text";
 import { serializeJsonLd } from "@/components/site/JsonLd";
-import { parseBlogForm, parseTeacherBlogForm } from "@/services/blog-mutations";
+import { blogBodyHtml } from "@/services/blog-api";
 import { answerFatwaQuestion } from "@/app/admin/fatwa/actions";
 import { createUser, resetDb, runAction, sessionFor, SKIP_WITHOUT_DB } from "../helpers/db";
 import { LIVE_MARKUP_PATTERNS, XSS_PAYLOADS } from "../helpers/xss";
@@ -33,25 +33,15 @@ describe("rich text sanitiser against the XSS corpus", () => {
   });
 });
 
-describe("blog forms sanitise the body before validation", () => {
-  const form = (body: string) => {
-    const data = new FormData();
-    data.set("title", "A perfectly fine title");
-    data.set("excerpt", "");
-    data.set("body", body);
-    return data;
-  };
+describe("blog posts sent to the app as HTML", () => {
+  // Raw HTML in a post's Markdown comes out as escaped text, so only real tags count here.
+  const LIVE_TAGS = /<(script|iframe|object|embed|svg|img|style)\b/i;
+  const LIVE_ATTRIBUTES = /<[^>]*\s(on\w+\s*=|href\s*=\s*["']?\s*javascript:)/i;
 
-  it.each(XSS_PAYLOADS)("admin blog form strips %s", (payload) => {
-    const parsed = parseBlogForm(form(`<p>Some honest introductory text.</p>${payload}`));
-
-    expect(parsed.success).toBe(true);
-    for (const pattern of LIVE_MARKUP_PATTERNS) expect(parsed.data?.body).not.toMatch(pattern);
-  });
-
-  it("teacher blog form strips payloads too", () => {
-    const parsed = parseTeacherBlogForm(form(`<p>Some honest introductory text.</p><script>alert(1)</script>`));
-    expect(parsed.data?.body).toBe("<p>Some honest introductory text.</p>");
+  it.each([...XSS_PAYLOADS, "[click](javascript:alert(1))"])("carry no live markup even if a post contained %s", (payload) => {
+    const html = blogBodyHtml({ body: `Some honest introductory text.\n\n${payload}` });
+    expect(html).not.toMatch(LIVE_TAGS);
+    expect(html).not.toMatch(LIVE_ATTRIBUTES);
   });
 });
 

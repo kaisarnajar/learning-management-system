@@ -1,8 +1,8 @@
-import type { StaticBlogPost } from "../types";
+import type { BlogPost } from "../types";
 
 const slug = "prophetic-teachings-and-spiritual-wisdom-hadiths-of-the-prophet-muhammad-ﷺ-and-a";
 
-export const propheticTeachingsAndSpiritualWisdom: StaticBlogPost = {
+export const propheticTeachingsAndSpiritualWisdom: BlogPost = {
   slug,
   legacyId: "cmwtern3d0001id084m1f9ldb",
   title: "Prophetic Teachings and Spiritual Wisdom: Hadiths of the Prophet Muhammad ﷺ and Advices of Hakim al-Ummah",

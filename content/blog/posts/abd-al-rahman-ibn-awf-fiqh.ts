@@ -9,7 +9,7 @@ export const abdAlRahmanIbnAwfFiqh: BlogPost = {
     "How the Prophet ﷺ trained his Companions in fiqh, and how ʿAbd al-Raḥmān ibn ʿAwf (may Allah be pleased with him) became one of its jurists—seen in the words of the scholars, his own legal deductions, and the rulings preserved through his narrations.",
   author: "Darse Quran Academy",
   publishedAt: "2026-12-02T12:00:00.000Z",
-  updatedAt: "2026-12-02T12:00:00.000Z",
+  updatedAt: "2026-12-02T16:02:00.000Z",
   featuredOnHomepage: false,
   featuredAt: null,
   coverImage: {
@@ -37,7 +37,7 @@ A major part of the religion is established through taqrīrāt (tacit approvals)
 
 Some may think that the Companions' jurisprudence was accepted because the Prophet (peace and blessings be upon him) trained them, whereas the leading imams did not receive direct Prophetic training.
 
-That thought should not take root. Just as the Prophet (peace and blessings be upon him) trained the Companions to become jurists, he also taught them how to train others. Senior Companions trained younger Companions and the Tābiʿīn (Successors). ʿUmar (may Allah be pleased with him) included ʿAbbās (may Allah be pleased with him) in his consultative councils as part of his jurisprudential training. Likewise, Tābiʿīn studied under Companions to learn jurisprudence: Saʿīd ibn al-Musayyab (d. 94 AH) studied with Abū Hurayrah (may Allah be pleased with him; d. 59 AH), ʿAlqamah (d. 62 AH) learned jurisprudence from ʿAbdullāh ibn Masʿūd (may Allah be pleased with him; d. 32 AH), and the Seven Jurists of Madinah (Fuqahāʾ Sabʿah) were trained by jurist-Companions. This chain reaches down to the aʾimmah matbūʿīn (imams followed in fiqh). By the same proof and ruling that makes following the jurisprudence and ijtihād of the Companions obligatory, following the ijtihād of the imams is necessary.
+That thought should not take root. Just as the Prophet (peace and blessings be upon him) trained the Companions to become jurists, he also taught them how to train others. Senior Companions trained younger Companions and the Tābiʿīn (Successors). ʿUmar (may Allah be pleased with him) included Ibn ʿAbbās (may Allah be pleased with him) in his consultative councils as part of his jurisprudential training. Likewise, Tābiʿīn studied under Companions to learn jurisprudence: Saʿīd ibn al-Musayyab (d. 94 AH) studied with Abū Hurayrah (may Allah be pleased with him; d. 59 AH), ʿAlqamah (d. 62 AH) learned jurisprudence from ʿAbdullāh ibn Masʿūd (may Allah be pleased with him; d. 32 AH), and the Seven Jurists of Madinah (Fuqahāʾ Sabʿah) were trained by jurist-Companions. This chain reaches down to the aʾimmah matbūʿīn (imams followed in fiqh). By the same proof and ruling that makes following the jurisprudence and ijtihād of the Companions obligatory, following the ijtihād of the imams is necessary.
 
 Among those trained Companions is ʿAbd al-Raḥmān ibn ʿAwf (may Allah be pleased with him).
 
@@ -53,7 +53,7 @@ In Iʿlām al-Muwaqqiʿīn ʿan Rabb al-ʿĀlamīn, Ibn al-Qayyim al-Jawziyyah (
 2. **Al-Mutawassiṭūn fī al-Futyā (Moderate Issuers of Fatāwā):** Thirteen Companions listed in this tier: Abū Bakr al-Ṣiddīq, ʿUthmān ibn ʿAffān, Umm Salamah (Mother of the Believers), Abū Hurayrah, Abū Saʿīd al-Khudrī, Anas ibn Mālik, ʿAbdullāh ibn ʿAmr ibn al-ʿĀṣ, ʿAbdullāh ibn al-Zubayr, Abū Mūsā al-Ashʿarī, Saʿd ibn Abī Waqqāṣ, Salmān al-Fārisī, Jābir ibn ʿAbdullāh, and Muʿādh ibn Jabal (may Allah be pleased with them). Ibn Ḥazm notes that the fatāwā of each could be gathered into a brief treatise. Ibn al-Qayyim adds that ʿAbd al-Raḥmān ibn ʿAwf, Muʿāwiyah ibn Abī Sufyān, and certain other Companions can also be counted in this tier.
 3. **Al-Muqillūn min al-Futyā (Occasional Issuers of Fatāwā):** A long list of Companions from whom very few legal opinions are reported (4).
 
-In addition, Ibn Saʿd (d. 320 AH) in al-Ṭabaqāt (5), Ibn al-Jawzī (d. 597 AH) in Talqīḥ Fuhūm Ahl al-Athar (6), Ḥāfiẓ Ibn Ḥajar (d. 852 AH) in al-Iṣābah (7), and ʿAbd al-Ḥayy al-Kattānī in al-Tarātīb al-Idāriyyah (8) include ʿAbd al-Raḥmān ibn ʿAwf (may Allah be pleased with him) among the Companions who issued fatāwā during the Prophetic era.
+In addition, Ibn Saʿd in al-Ṭabaqāt (5), Ibn al-Jawzī (d. 597 AH) in Talqīḥ Fuhūm Ahl al-Athar (6), Ḥāfiẓ Ibn Ḥajar (d. 852 AH) in al-Iṣābah (7), and ʿAbd al-Ḥayy al-Kattānī in al-Tarātīb al-Idāriyyah (8) include ʿAbd al-Raḥmān ibn ʿAwf (may Allah be pleased with him) among the Companions who issued fatāwā during the Prophetic era.
 
 ## Jurisprudential Deductions (Istinbāṭāt) of ʿAbd al-Raḥmān ibn ʿAwf (May Allah Be Pleased with Him)
 

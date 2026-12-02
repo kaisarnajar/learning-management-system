@@ -4,11 +4,18 @@ import { BLOG_PUBLIC_WHERE } from "@/services/blog-approval";
 import { resolveHomepageFeaturedUpdate } from "@/services/homepage-featured";
 import { type PaginatedResult } from "@/utils/pagination";
 import { prisma } from "@/utils/prisma";
-import { andWhere, buildSearchOr } from "@/utils/text-search";
+import { buildSearchOr } from "@/utils/text-search";
 import { withDbErrorHandling } from "@/utils/db-error";
 import { paginateQuery } from "@/utils/prisma-utils";
 import { cache } from "react";
 import { HOMEPAGE_FEATURED_BLOGS_MAX } from "@/config/constants/business";
+import { STATIC_BLOG_POSTS } from "@/content/blog";
+import { STATIC_BLOG_SLUGS, staticBlogAsListItem, staticBlogMatches } from "@/services/static-blogs";
+
+/** Database posts whose slug now belongs to a post in content/blog are hidden (the file wins). */
+const NOT_A_STATIC_BLOG: Prisma.BlogPostWhereInput = {
+  OR: [{ slug: null }, { slug: { notIn: [...STATIC_BLOG_SLUGS] } }],
+};
 
 function adminBlogPostsWhere(searchQuery?: string) {
   if (!searchQuery) return undefined;
@@ -46,7 +53,7 @@ export function isBlogPubliclyVisible(post: Pick<BlogPost, "published" | "approv
 
 export async function getFeaturedHomepageBlogPosts(): Promise<BlogPostWithImages[]> {
   const posts = await withDbErrorHandling(() => prisma.blogPost.findMany({
-      where: { featuredOnHomepage: true },
+      where: { featuredOnHomepage: true, ...NOT_A_STATIC_BLOG },
       orderBy: [{ featuredAt: "desc" }, { updatedAt: "desc" }],
       take: HOMEPAGE_FEATURED_BLOGS_MAX,
       include: {
@@ -55,7 +62,11 @@ export async function getFeaturedHomepageBlogPosts(): Promise<BlogPostWithImages
       },
     }), "Database operation failed");
 
-  return posts.filter(isBlogPubliclyVisible);
+  const staticPosts = STATIC_BLOG_POSTS.filter((post) => post.featuredOnHomepage).map(staticBlogAsListItem);
+  const featuredTime = (post: BlogPostWithImages) => (post.featuredAt ?? post.updatedAt).getTime();
+  return [...posts.filter(isBlogPubliclyVisible), ...staticPosts]
+    .sort((a, b) => featuredTime(b) - featuredTime(a))
+    .slice(0, HOMEPAGE_FEATURED_BLOGS_MAX);
 }
 
 export async function getFeaturedHomepageBlogCount(): Promise<number> {
@@ -87,18 +98,45 @@ const blogPostPublicInclude = {
   createdBy: { select: { name: true } },
 } as const;
 
+/**
+ * Published database posts only, for the mobile API (/api/v1/blog), whose
+ * clients expect HTML bodies and database ids.
+ */
+export async function getPublishedDatabaseBlogPostsPaginated(
+  page: number,
+  pageSize: number,
+  searchQuery?: string,
+): Promise<PaginatedResult<BlogPostWithImages>> {
+  const searchWhere = searchQuery ? buildSearchOr(["title", "excerpt", "body"], [{ relation: "createdBy", fields: ["name"] }], searchQuery) : undefined;
+  const where = searchWhere ? { AND: [BLOG_PUBLIC_WHERE, searchWhere] } : BLOG_PUBLIC_WHERE;
+  return paginateQuery<BlogPostWithImages>(prisma.blogPost, {
+    where,
+    orderBy: { createdAt: "desc" },
+    include: blogPostPublicInclude,
+  }, page, pageSize);
+}
+
+/** The public /blog list: posts from content/blog and from the database, newest first. */
 export async function getPublishedBlogPostsPaginated(
   page: number,
   pageSize: number,
   searchQuery?: string,
 ): Promise<PaginatedResult<BlogPostWithImages>> {
   const searchWhere = searchQuery ? buildSearchOr(["title", "excerpt", "body"], [{ relation: "createdBy", fields: ["name"] }], searchQuery) : undefined;
-  const where = andWhere(BLOG_PUBLIC_WHERE, searchWhere) || BLOG_PUBLIC_WHERE;
-  return paginateQuery<BlogPostWithImages>(prisma.blogPost, {
-    where,
-    orderBy: { createdAt: "desc" },
-    include: blogPostPublicInclude,
-  }, page, pageSize);
+  const where: Prisma.BlogPostWhereInput = {
+    AND: [BLOG_PUBLIC_WHERE, NOT_A_STATIC_BLOG, ...(searchWhere ? [searchWhere as Prisma.BlogPostWhereInput] : [])],
+  };
+  // While posts move from the database to content/blog, both lists are merged
+  // here: there are only a handful, so the database rows are read in full.
+  const dbPosts = await withDbErrorHandling(() => prisma.blogPost.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      include: blogPostPublicInclude,
+    }), "Database operation failed");
+  const staticPosts = STATIC_BLOG_POSTS.filter((post) => staticBlogMatches(post, searchQuery)).map(staticBlogAsListItem);
+  const all = [...dbPosts, ...staticPosts].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  const start = (Math.max(1, page) - 1) * pageSize;
+  return { items: all.slice(start, start + pageSize), totalCount: all.length };
 }
 
 export const BLOG_COMMENTS_PAGE_SIZE = 20;

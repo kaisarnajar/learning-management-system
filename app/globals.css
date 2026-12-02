@@ -343,6 +343,7 @@ body {
 .blog-content blockquote {
   border-left: 4px solid var(--gold);
   padding-left: 1.25rem;
+  padding-right: 1rem;
   color: var(--muted);
   font-style: italic;
   margin: 1.25rem 0;
@@ -358,6 +359,20 @@ body {
 }
 .blog-content a:hover {
   color: var(--gold-dark);
+}
+.blog-content strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.blog-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+.blog-content hr {
+  margin: 2rem 0 1.25rem;
+  border-color: var(--border);
+}
+.blog-content > :first-child {
+  margin-top: 0;
 }
 
 /* Rich text editor placeholder */

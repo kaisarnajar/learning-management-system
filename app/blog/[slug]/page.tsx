@@ -14,6 +14,9 @@ import { sanitizeRichText } from "@/services/rich-text";
 import { BRAND_CONFIG } from "@/config/brand";
 import { JsonLd } from "@/components/site/JsonLd";
 import { getBlogPostingSchema, getBreadcrumbSchema } from "@/services/seo-schema";
+import { getStaticBlogPost, getStaticBlogPostByLegacyId } from "@/services/static-blogs";
+import type { StaticBlogPost } from "@/content/blog/types";
+import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -35,13 +38,98 @@ function segmentOf(raw: string): string {
  */
 async function loadPost(params: PageProps["params"], viewerUserId?: string) {
   const segment = segmentOf((await params).slug);
+  const moved = getStaticBlogPostByLegacyId(segment);
+  if (moved) permanentRedirect(getBlogPostPath({ id: moved.slug, slug: moved.slug }));
   const post = await getPublishedBlogPostBySlugOrId(segment, viewerUserId);
   if (!post) notFound();
   if (post.slug && post.slug !== segment) permanentRedirect(getBlogPostPath(post));
   return post;
 }
 
+function staticPostMetadata(post: StaticBlogPost): Metadata {
+  const baseUrl = BRAND_CONFIG.websiteUrl.replace(/\/$/, "");
+  const postUrl = `${baseUrl}${getBlogPostPath({ id: post.slug, slug: post.slug })}`;
+  const imageUrl = post.coverImage?.src ?? BRAND_CONFIG.seo.openGraphImage;
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: postUrl },
+    openGraph: {
+      title: `${post.title} | ${BRAND_CONFIG.name}`,
+      description: post.excerpt,
+      url: postUrl,
+      siteName: BRAND_CONFIG.name,
+      type: "article",
+      publishedTime: post.publishedAt,
+      authors: [post.author],
+      images: [{ url: imageUrl, alt: post.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [imageUrl],
+    },
+  };
+}
+
+/** A post from content/blog: same layout for every post, no likes or comments. */
+function StaticBlogArticle({ post }: { post: StaticBlogPost }) {
+  const path = getBlogPostPath({ id: post.slug, slug: post.slug });
+  const blogPostingSchema = getBlogPostingSchema({
+    path,
+    title: post.title,
+    excerpt: post.excerpt,
+    body: post.body,
+    authorName: post.author,
+    createdAt: new Date(post.publishedAt),
+    updatedAt: new Date(post.updatedAt),
+    imageUrl: post.coverImage?.src,
+  });
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Blog", url: "/blog" },
+    { name: post.title, url: path },
+  ]);
+
+  return (
+    <Section>
+      <JsonLd data={[blogPostingSchema, breadcrumbSchema]} />
+      <Link href="/blog" className="text-sm font-medium text-gold hover:underline">
+        ← All blog posts
+      </Link>
+
+      <article className="mx-auto mt-6 max-w-3xl">
+        <h1 className="font-serif text-2xl font-bold text-foreground sm:text-3xl" dir="auto">{post.title}</h1>
+        <p className="mt-2 text-sm text-muted">
+          {formatBlogDate(new Date(post.publishedAt))} · {post.author}
+        </p>
+
+        {post.coverImage && (
+          <figure className="mt-6 overflow-hidden rounded-xl border border-border bg-background">
+            <Image
+              src={post.coverImage.src}
+              alt={post.coverImage.alt}
+              width={post.coverImage.width}
+              height={post.coverImage.height}
+              className="h-auto w-full object-contain"
+              sizes="(max-width: 768px) 100vw, 768px"
+              priority
+            />
+          </figure>
+        )}
+
+        <p className="mt-6 text-lg leading-relaxed text-muted" dir="auto">{post.excerpt}</p>
+
+        <BlogMarkdown markdown={post.body} />
+      </article>
+    </Section>
+  );
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const staticPost = getStaticBlogPost(segmentOf((await params).slug));
+  if (staticPost) return staticPostMetadata(staticPost);
   const post = await loadPost(params);
 
   const baseUrl = BRAND_CONFIG.websiteUrl.replace(/\/$/, "");
@@ -80,6 +168,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function BlogDetailPage({ params }: PageProps) {
+  const staticPost = getStaticBlogPost(segmentOf((await params).slug));
+  if (staticPost) return <StaticBlogArticle post={staticPost} />;
+
   const session = await auth();
   const currentUserId = session?.user?.id;
   const post = await loadPost(params, currentUserId);

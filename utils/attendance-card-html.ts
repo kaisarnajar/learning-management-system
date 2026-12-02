@@ -37,137 +37,150 @@ export type AttendanceCardData = {
   authorityDesignation: string;
 };
 
+/**
+ * The attendance card as one flowing document that Chromium paginates itself
+ * (JavaScript is off in the PDF renderer, so nothing can be measured). Every
+ * page gets the frame and watermark (position: fixed repeats on each printed
+ * page) and the academy header (the layout table's <thead> repeats); the
+ * attendance table repeats its column headings after a break, a row never
+ * splits, and the summary and signature stay together. Splitting rows into
+ * pages by a guessed count overflowed A4 and printed rows over the next
+ * page's header.
+ */
 export function renderAttendanceCardToHtml(data: AttendanceCardData): string {
-  // Partition records into pages based on capacities
-  const total = data.records.length;
-  let pagesRecords: AttendanceCardRecordData[][] = [];
-
-  if (total <= 15) {
-    pagesRecords = [data.records];
-  } else if (total <= 42) {
-    const page2Count = Math.min(20, Math.floor(total / 2));
-    const page1Count = total - page2Count;
-    pagesRecords = [
-      data.records.slice(0, page1Count),
-      data.records.slice(page1Count)
-    ];
-  } else {
-    const remaining = [...data.records];
-    pagesRecords.push(remaining.splice(0, 22));
-    while (remaining.length > 0) {
-      if (remaining.length <= 20) {
-        pagesRecords.push(remaining.splice(0, remaining.length));
-      } else if (remaining.length <= 26) {
-        const half = Math.ceil(remaining.length / 2);
-        pagesRecords.push(remaining.splice(0, half));
-      } else {
-        pagesRecords.push(remaining.splice(0, 26));
-      }
-    }
+  return `
+<style>
+  @page { size: A4; margin: 10mm; }
+  .card-frame {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    z-index: 0;
   }
+  .card-watermark {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .card-layout {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .card-layout > thead { display: table-header-group; }
+  .card-layout > tfoot { display: table-footer-group; }
+  .card-layout > * > tr > td { padding: 0 24px; }
+  .card-edge { height: 24px; }
+  .attendance-table > thead { display: table-header-group; }
+  .attendance-table tr { break-inside: avoid; page-break-inside: avoid; }
+  .card-keep-together { break-inside: avoid; page-break-inside: avoid; }
+</style>
 
-  const pagesHtml = pagesRecords.map((pageRecords, index) => {
-    const isFirstPage = index === 0;
-    const isLastPage = index === pagesRecords.length - 1;
+<!-- Frame and watermark: repeated on every page -->
+<div class="card-frame border-pdf-lg border-brand-primary rounded-xl bg-surface-cream"></div>
+<div class="card-watermark">
+  <img src="${e(data.logoUrl)}" class="w-[300px] process-white-bg" alt="Watermark" />
+</div>
 
-    return `
-<div class="page-container">
-  <div class="w-full h-full border-pdf-lg border-brand-primary rounded-xl p-6 bg-surface-cream relative flex flex-col justify-between" style="box-sizing: border-box; height: 100%;">
-    <!-- Watermark -->
-    <div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
-      <img src="${e(data.logoUrl)}" class="w-[300px] process-white-bg" alt="Watermark" />
-    </div>
-
-    <div class="relative z-10 flex flex-col justify-between h-full">
-      <!-- Top Content (Header + Details + Table) -->
-      <div>
-        <!-- Header Section -->
-        <header class="border-b-2 border-brand-primary pb-3 mb-4 flex flex-col">
-          <div class="flex justify-between items-center w-full">
-            <!-- Top Left: Logo -->
-            <div class="relative w-20 h-20">
-              <img src="${e(data.logoUrl)}" alt="${e(data.academyName)} Logo" class="object-contain w-full h-full process-white-bg" />
-            </div>
-            <!-- Top Right: Academy Name & Arabic Verse -->
-            <div class="text-right flex flex-col items-end">
-              <h1 class="text-2xl font-serif font-bold text-brand-primary tracking-wide mb-0.5 uppercase">
-                ${e(data.academyName)}
-              </h1>
-              <h2 class="text-base font-bold text-brand-primary mt-0.5" style="font-family: 'Scheherazade New', 'Amiri', serif; line-height: 1; word-spacing: 2px;">
-                خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
-              </h2>
-            </div>
+<table class="card-layout">
+  <thead>
+    <tr><td>
+      <div class="card-edge"></div>
+      <!-- Header Section: repeated on every page -->
+      <header class="border-b-2 border-brand-primary pb-3 mb-4 flex flex-col">
+        <div class="flex justify-between items-center w-full">
+          <!-- Top Left: Logo -->
+          <div class="relative w-20 h-20">
+            <img src="${e(data.logoUrl)}" alt="${e(data.academyName)} Logo" class="object-contain w-full h-full process-white-bg" />
           </div>
-          <!-- Academy info below header -->
-          <div class="text-center mt-2.5 text-pdf-10 text-slate-600 flex justify-between items-center w-full border-t border-slate-200 pt-2">
-            <span>Address: ${e(data.academyAddress)}</span>
-            <span>Phone: ${e(data.academyPhone)} | Email: ${e(data.academyEmail)}</span>
-            <span>Website: ${e(data.academyWebsite)}</span>
-          </div>
-        </header>
-
-        ${isFirstPage ? `
-        <!-- Title -->
-        <div class="text-center mb-4">
-          <h2 class="text-xl font-bold tracking-widest text-brand-primary uppercase text-sm">
-            Student Attendance Card
-          </h2>
-        </div>
-
-        <!-- Student & Course Details -->
-        <div class="grid grid-cols-2 gap-4 mb-4 bg-white border-l-4 border-brand-primary p-4 rounded-r border border-slate-100 shadow-sm text-xs">
-          <div class="space-y-0.5">
-            <h3 class="text-pdf-10 font-bold text-slate-400 uppercase tracking-wider mb-1">Student Information</h3>
-            <p class="font-bold text-sm text-slate-800">${e(data.studentName)}</p>
-            <p class="text-slate-600">Roll Number: <span class="font-semibold">${e(data.rollNumber)}</span></p>
-            <p class="text-slate-600">Email: <span class="font-medium">${e(data.studentEmail)}</span></p>
-          </div>
-          <div class="space-y-0.5">
-            <h3 class="text-pdf-10 font-bold text-slate-400 uppercase tracking-wider mb-1">Academic Course</h3>
-            <p class="font-bold text-sm text-brand-primary">${e(data.courseTitle)}</p>
-            <p class="text-slate-600">Issue Date: <span class="font-medium">${e(data.issueDate)}</span></p>
+          <!-- Top Right: Academy Name & Arabic Verse -->
+          <div class="text-right flex flex-col items-end">
+            <h1 class="text-2xl font-serif font-bold text-brand-primary tracking-wide mb-0.5 uppercase">
+              ${e(data.academyName)}
+            </h1>
+            <h2 class="text-base font-bold text-brand-primary mt-0.5" style="font-family: 'Scheherazade New', 'Amiri', serif; line-height: 1; word-spacing: 2px;">
+              خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
+            </h2>
           </div>
         </div>
-        ` : ''}
+        <!-- Academy info below header -->
+        <div class="text-center mt-2.5 text-pdf-10 text-slate-600 flex justify-between items-center w-full border-t border-slate-200 pt-2">
+          <span>Address: ${e(data.academyAddress)}</span>
+          <span>Phone: ${e(data.academyPhone)} | Email: ${e(data.academyEmail)}</span>
+          <span>Website: ${e(data.academyWebsite)}</span>
+        </div>
+      </header>
+    </td></tr>
+  </thead>
 
-        <!-- Attendance Table -->
-        <div class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm">
-          <table class="w-full border-collapse">
-            <thead>
-              <tr class="bg-brand-primary text-white text-left text-pdf-11 uppercase tracking-wider">
-                <th class="py-2.5 px-4 font-semibold">Date</th>
-                <th class="py-2.5 px-4 font-semibold text-right">Attendance Status</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 text-xs">
-              ${pageRecords.length === 0 ? `
-                <tr>
-                  <td colspan="2" class="py-6 px-4 text-center text-slate-400 italic">
-                    No attendance records found for this student.
-                  </td>
-                </tr>
-              ` : pageRecords.map(record => `
-                <tr class="hover:bg-slate-50/50">
-                  <td class="py-2 px-4 font-medium text-slate-800">${e(record.date)}</td>
-                  <td class="py-2 px-4 text-right">
-                    <span class="inline-flex px-2 py-0.5 rounded text-pdf-10 font-bold ${
-                      record.status === "Present" 
-                        ? "bg-emerald-100 text-emerald-800" 
-                        : "bg-rose-100 text-rose-800"
-                    }">
-                      ${e(record.status)}
-                    </span>
-                  </td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
+  <tfoot>
+    <tr><td><div class="card-edge"></div></td></tr>
+  </tfoot>
+
+  <tbody>
+    <tr><td>
+      <!-- Title -->
+      <div class="text-center mb-4">
+        <h2 class="text-xl font-bold tracking-widest text-brand-primary uppercase text-sm">
+          Student Attendance Card
+        </h2>
+      </div>
+
+      <!-- Student & Course Details -->
+      <div class="card-keep-together grid grid-cols-2 gap-4 mb-4 bg-white border-l-4 border-brand-primary p-4 rounded-r border border-slate-100 shadow-sm text-xs">
+        <div class="space-y-0.5">
+          <h3 class="text-pdf-10 font-bold text-slate-400 uppercase tracking-wider mb-1">Student Information</h3>
+          <p class="font-bold text-sm text-slate-800">${e(data.studentName)}</p>
+          <p class="text-slate-600">Roll Number: <span class="font-semibold">${e(data.rollNumber)}</span></p>
+          <p class="text-slate-600">Email: <span class="font-medium">${e(data.studentEmail)}</span></p>
+        </div>
+        <div class="space-y-0.5">
+          <h3 class="text-pdf-10 font-bold text-slate-400 uppercase tracking-wider mb-1">Academic Course</h3>
+          <p class="font-bold text-sm text-brand-primary">${e(data.courseTitle)}</p>
+          <p class="text-slate-600">Issue Date: <span class="font-medium">${e(data.issueDate)}</span></p>
         </div>
       </div>
 
-      ${isLastPage ? `
-      <!-- Bottom Content (Summary + Footer) -->
-      <div class="mt-4">
+      <!-- Attendance Table -->
+      <table class="attendance-table w-full border-collapse bg-white border border-slate-200 shadow-sm">
+        <thead>
+          <tr class="bg-brand-primary text-white text-left text-pdf-11 uppercase tracking-wider">
+            <th class="py-2.5 px-4 font-semibold">Date</th>
+            <th class="py-2.5 px-4 font-semibold text-right">Attendance Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 text-xs">
+          ${data.records.length === 0 ? `
+            <tr>
+              <td colspan="2" class="py-6 px-4 text-center text-slate-400 italic">
+                No attendance records found for this student.
+              </td>
+            </tr>
+          ` : data.records.map(record => `
+            <tr>
+              <td class="py-2 px-4 font-medium text-slate-800">${e(record.date)}</td>
+              <td class="py-2 px-4 text-right">
+                <span class="inline-flex px-2 py-0.5 rounded text-pdf-10 font-bold ${
+                  record.status === "Present"
+                    ? "bg-emerald-100 text-emerald-800"
+                    : "bg-rose-100 text-rose-800"
+                }">
+                  ${e(record.status)}
+                </span>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+
+      <!-- Bottom Content (Summary + Footer), kept on one page -->
+      <div class="card-keep-together mt-4">
         <!-- Summary Section -->
         <div class="grid grid-cols-4 gap-4 bg-white border-y-2 border-brand-primary py-3 px-4 mb-4 text-center rounded shadow-sm border border-slate-100">
           <div>
@@ -207,29 +220,9 @@ export function renderAttendanceCardToHtml(data: AttendanceCardData): string {
           </div>
         </div>
       </div>
-      ` : ''}
-    </div>
-  </div>
-</div>
-    `;
-  }).join('\n');
-
-  return `
-<style>
-  .page-container {
-    width: 210mm;
-    height: 297mm;
-    box-sizing: border-box;
-    padding: 10mm;
-    page-break-after: always;
-    background-color: #ffffff;
-    position: relative;
-  }
-  .page-container:last-child {
-    page-break-after: avoid;
-  }
-</style>
-${pagesHtml}
+    </td></tr>
+  </tbody>
+</table>
   `;
 }
 

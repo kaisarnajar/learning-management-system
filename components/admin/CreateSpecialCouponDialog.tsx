@@ -6,6 +6,7 @@ import { createStudentSpecialCoupon } from "@/app/admin/coupons/actions";
 import { StudentSearchCombobox } from "@/components/admin/StudentSearchCombobox";
 import { SubmitButton } from "@/components/shared/SubmitButton";
 import { useDialog } from "@/components/shared/useDialog";
+import { suggestCouponCode } from "@/utils/coupon-code";
 import { inputClassName, labelClassName } from "@/utils/form";
 
 type CourseOption = {
@@ -13,13 +14,7 @@ type CourseOption = {
   title: string;
 };
 
-// No 0/O or 1/I, so a code read out to a student is not mistyped.
-const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-
-function suggestCode() {
-  const bytes = crypto.getRandomValues(new Uint8Array(6));
-  return `SPC-${Array.from(bytes, (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join("")}`;
-}
+const suggestCode = () => suggestCouponCode("SPC-");
 
 /**
  * Issues a SPECIAL coupon straight to one student, without a waiver request:

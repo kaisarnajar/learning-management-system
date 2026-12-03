@@ -5,6 +5,7 @@ import { businessDateFromToday } from "@/services/business-time";
 import { createDefaultCoupon } from "@/app/admin/coupons/actions";
 import { SubmitButton } from "@/components/shared/SubmitButton";
 import { useDialog } from "@/components/shared/useDialog";
+import { suggestCouponCode } from "@/utils/coupon-code";
 import { inputClassName, labelClassName } from "@/utils/form";
 
 type CourseOption = {
@@ -15,6 +16,13 @@ type CourseOption = {
 export function CreateCouponDialog({ courses }: { courses: CourseOption[] }) {
   const { dialogRef, open, close } = useDialog();
   const [error, setError] = useState("");
+  const [code, setCode] = useState("");
+
+  function openDialog() {
+    setError("");
+    setCode(suggestCouponCode());
+    open();
+  }
 
   async function action(formData: FormData) {
     setError("");
@@ -29,7 +37,7 @@ export function CreateCouponDialog({ courses }: { courses: CourseOption[] }) {
   return (
     <>
       <button
-        onClick={() => open()}
+        onClick={openDialog}
         className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-light transition-colors"
       >
         + Create Default Coupon
@@ -51,14 +59,27 @@ export function CreateCouponDialog({ courses }: { courses: CourseOption[] }) {
           )}
           
           <div>
-            <label className={labelClassName}>Code</label>
-            <input
-              required
-              type="text"
-              name="code"
-              className={inputClassName}
-              placeholder="e.g. SUMMER50"
-            />
+            <label htmlFor="default-coupon-code" className={labelClassName}>Code</label>
+            <div className="flex gap-2">
+              <input
+                id="default-coupon-code"
+                required
+                type="text"
+                name="code"
+                value={code}
+                onChange={(event) => setCode(event.target.value.toUpperCase())}
+                maxLength={32}
+                className={inputClassName}
+                placeholder="e.g. SUMMER50"
+              />
+              <button
+                type="button"
+                onClick={() => setCode(suggestCouponCode())}
+                className="shrink-0 min-h-10 rounded-md border border-border px-3 text-sm font-medium text-foreground hover:bg-accent-muted/50 transition-colors"
+              >
+                Generate
+              </button>
+            </div>
           </div>
           
           <div>

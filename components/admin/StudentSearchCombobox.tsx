@@ -8,20 +8,25 @@ type StudentOption = { id: string; name: string | null; email: string };
 const studentLabel = (student: StudentOption) => student.name?.trim() || student.email;
 
 /**
- * A searchable student picker for GET filter forms: type part of a name,
- * e-mail or registration number and pick from at most 20 matches. Submits
- * the chosen student's id under `name`; empty means "all students".
+ * A searchable student picker: type part of a name, e-mail or registration
+ * number and pick from at most 20 matches. Submits the chosen student's id
+ * under `name`. In filter forms empty means "all students"; with
+ * `allowAll={false}` (a form that needs one student) that choice is hidden.
  */
 export function StudentSearchCombobox({
   id,
   name,
   selected,
   className,
+  placeholder = "All students (type to search)",
+  allowAll = true,
 }: {
   id: string;
   name: string;
   selected: StudentOption | null;
   className?: string;
+  placeholder?: string;
+  allowAll?: boolean;
 }) {
   const listboxId = useId();
   const [value, setValue] = useState<StudentOption | null>(selected);
@@ -82,7 +87,7 @@ export function StudentSearchCombobox({
         aria-controls={listboxId}
         aria-activedescendant={open && active >= 0 ? `${listboxId}-${active}` : undefined}
         autoComplete="off"
-        placeholder="All students (type to search)"
+        placeholder={placeholder}
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
@@ -100,17 +105,22 @@ export function StudentSearchCombobox({
           role="listbox"
           className="absolute z-20 mt-1 max-h-64 w-full min-w-64 overflow-auto rounded-md border border-border bg-surface py-1 text-sm shadow-lg"
         >
-          <li
-            role="option"
-            aria-selected={value === null}
-            className="cursor-pointer px-3 py-2 text-muted hover:bg-accent-muted/50"
-            onMouseDown={(event) => {
-              event.preventDefault();
-              choose(null);
-            }}
-          >
-            All students
-          </li>
+          {allowAll && (
+            <li
+              role="option"
+              aria-selected={value === null}
+              className="cursor-pointer px-3 py-2 text-muted hover:bg-accent-muted/50"
+              onMouseDown={(event) => {
+                event.preventDefault();
+                choose(null);
+              }}
+            >
+              All students
+            </li>
+          )}
+          {!allowAll && options.length === 0 && (
+            <li className="px-3 py-2 text-muted">No matching students</li>
+          )}
           {options.map((option, index) => (
             <li
               key={option.id}

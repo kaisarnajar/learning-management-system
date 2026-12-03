@@ -6,6 +6,7 @@ import {
   couponInputFromForm,
   couponRemovedMessage,
   createCoupon,
+  createSpecialCoupon,
   editCoupon,
   rejectWaiverRequest,
   removeCoupon,
@@ -22,6 +23,17 @@ export async function createDefaultCoupon(formData: FormData) {
   await requireAdmin();
 
   const result = await createCoupon(couponInputFromForm(formData));
+  if (!result.ok) return { error: result.error };
+
+  revalidateCouponPaths();
+  return { success: true };
+}
+
+/** Issues a SPECIAL coupon straight to one student (CreateSpecialCouponDialog). */
+export async function createStudentSpecialCoupon(formData: FormData) {
+  await requireAdmin();
+
+  const result = await createSpecialCoupon(couponInputFromForm(formData));
   if (!result.ok) return { error: result.error };
 
   revalidateCouponPaths();

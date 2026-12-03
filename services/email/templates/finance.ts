@@ -155,21 +155,30 @@ export type FeeWaiverApprovedEmailParams = {
   percentage: number;
   validUntil: string;
   actionUrl: string;
+  /** True when the admin issued the coupon without a request: the e-mail then speaks of a fee discount, not an approved request. */
+  issuedDirectly?: boolean;
 };
 
 export async function sendFeeWaiverApprovedEmail(params: FeeWaiverApprovedEmailParams): Promise<EmailSendResult> {
-  const { to, studentName, courseTitle, coupons, percentage, validUntil, actionUrl } = params;
+  const { to, studentName, courseTitle, coupons, percentage, validUntil, actionUrl, issuedDirectly = false } = params;
   const displayName = studentName || "Student";
   const several = coupons.length > 1;
   const codes = coupons.map((c) => c.code).join(", ");
 
-  const subject = `Fee waiver request approved (${percentage}% OFF) — ${courseTitle}`;
-  const preview = `Good news! Your fee waiver request for "${courseTitle}" has been approved. Coupon code${several ? "s" : ""}: ${codes}`;
+  const subject = issuedDirectly
+    ? `A special fee discount for you (${percentage}% OFF) — ${courseTitle}`
+    : `Fee waiver request approved (${percentage}% OFF) — ${courseTitle}`;
+  const preview = issuedDirectly
+    ? `Good news! ${BRAND_CONFIG.name} has given you a special fee discount for "${courseTitle}". Coupon code${several ? "s" : ""}: ${codes}`
+    : `Good news! Your fee waiver request for "${courseTitle}" has been approved. Coupon code${several ? "s" : ""}: ${codes}`;
+  const headline = issuedDirectly
+    ? `Good news! ${BRAND_CONFIG.name} has given you a special fee discount for "${courseTitle}".`
+    : `Good news! Your fee waiver request for "${courseTitle}" has been approved by ${BRAND_CONFIG.name}.`;
 
   const text = [
     `Assalamu Alaikum ${displayName},`,
     "",
-    `Good news! Your fee waiver request for "${courseTitle}" has been approved by ${BRAND_CONFIG.name}.`,
+    headline,
     "",
     `Coupon Details:`,
     ...coupons.map((c) => `- Coupon Code: ${c.code} (applies to: ${c.appliesTo})`),
@@ -187,9 +196,13 @@ export async function sendFeeWaiverApprovedEmail(params: FeeWaiverApprovedEmailP
 
   const bodyHtml = `
     ${EmailGreeting({ name: displayName })}
-    <p>Good news! Your fee waiver request for <strong>${escapeHtml(courseTitle)}</strong> has been <strong style="color:#166534;">approved</strong> by ${BRAND_CONFIG.name}.</p>
+    ${issuedDirectly
+      ? `<p>Good news! ${BRAND_CONFIG.name} has given you a <strong style="color:#166534;">special fee discount</strong> for <strong>${escapeHtml(courseTitle)}</strong>.</p>`
+      : `<p>Good news! Your fee waiver request for <strong>${escapeHtml(courseTitle)}</strong> has been <strong style="color:#166534;">approved</strong> by ${BRAND_CONFIG.name}.</p>`}
     ${EmailInfoCard({
-      title: several ? "Fee Waiver Coupons Approved" : "Fee Waiver Coupon Approved",
+      title: issuedDirectly
+        ? (several ? "Your Special Coupons" : "Your Special Coupon")
+        : (several ? "Fee Waiver Coupons Approved" : "Fee Waiver Coupon Approved"),
       items: [
         ...coupons.map((c) => ({ label: several ? `Coupon Code (${c.appliesTo})` : "Coupon Code", value: c.code })),
         { label: "Discount", value: `${percentage}% OFF` },

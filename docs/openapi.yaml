@@ -1164,6 +1164,17 @@ components:
         gender: { type: string, enum: [MALE, FEMALE, ""], description: DEFAULT coupons only }
         applyTo: { type: string, enum: [BOTH, ENROLLMENT, COURSE], description: DEFAULT coupons only }
         isActive: { type: string, enum: ["true"], description: The string "true" when ticked; left out when not (a JSON true is sent as "on" and reads as unticked) }
+    SpecialCouponForm:
+      type: object
+      required: [courseId, applyTo, userId, validFrom, validUntil, percentage, code]
+      properties:
+        courseId: { type: string }
+        applyTo: { type: string, enum: [BOTH, ENROLLMENT, COURSE], description: "BOTH issues two single-use coupons: <code> (enrollment fee) and <code>-C (one course-fee payment)" }
+        userId: { type: string, description: The student }
+        validFrom: { type: string, format: date, description: "First day, in the academy's calendar (IST): valid from 00:00 IST" }
+        validUntil: { type: string, format: date, description: "Last day, in the academy's calendar (IST); not before today" }
+        percentage: { type: number, minimum: 1, maximum: 100 }
+        code: { type: string, description: "3-32 letters, digits, hyphens or underscores (at most 30 for BOTH); stored upper-case" }
     CertificateRow:
       type: object
       properties:
@@ -3447,6 +3458,22 @@ paths:
             schema: { $ref: "#/components/schemas/CouponForm" }
           multipart/form-data:
             schema: { $ref: "#/components/schemas/CouponForm" }
+      responses:
+        "200": { $ref: "#/components/responses/StaffWrite" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/coupons/special:
+    post:
+      tags: ["Admin: Coupons"]
+      summary: "Issues a SPECIAL coupon to one student without a waiver request (BOTH issues <code> and <code>-C); the student is e-mailed and notified"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SpecialCouponForm" }
+          multipart/form-data:
+            schema: { $ref: "#/components/schemas/SpecialCouponForm" }
       responses:
         "200": { $ref: "#/components/responses/StaffWrite" }
         "400": { $ref: "#/components/responses/Error" }

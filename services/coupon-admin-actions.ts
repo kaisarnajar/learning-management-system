@@ -12,7 +12,8 @@ import { createStudentNotification } from "@/services/notifications";
 import { genderWrite } from "@/services/status-compat";
 import { BOTH_FEES_COURSE_SUFFIX, resolveWaiverFeeType } from "@/services/waiver-requests";
 import { prisma } from "@/utils/prisma";
-import { couponRequestApprovalSchema, couponSchema, specialCouponUpdateSchema } from "@/utils/validations";
+import { getStudentOption } from "@/services/students";
+import { couponRequestApprovalSchema, couponSchema, specialCouponCreateSchema, specialCouponUpdateSchema } from "@/utils/validations";
 
 /**
  * The coupon and fee-waiver lifecycle behind /admin/coupons: creating and
@@ -37,6 +38,8 @@ export type CouponInput = {
   gender?: unknown;
   isActive: boolean;
   applyTo?: unknown;
+  /** The student of a SPECIAL coupon (CreateSpecialCouponDialog); unused by DEFAULT coupons. */
+  userId?: unknown;
 };
 
 /** The coupon form's fields (the dialogs' FormData, or the staff API's body read as a form). */
@@ -50,6 +53,7 @@ export function couponInputFromForm(formData: FormData): CouponInput {
     gender: formData.get("gender"),
     isActive: formData.get("isActive") === "true",
     applyTo: formData.get("applyTo"),
+    userId: formData.get("userId"),
   };
 }
 
@@ -221,6 +225,8 @@ export async function removeCoupon(actor: Session, couponId: string): Promise<Co
         });
       } else {
         await tx.coupon.delete({ where: { id: couponId } });
+        // A coupon issued straight to a student (createSpecialCoupon) notified them; that notice goes too.
+        await tx.studentNotification.deleteMany({ where: { sourceType: "Coupon", sourceId: couponId } });
         await recordAudit(tx, actor, {
           action: "delete",
           entity: "Coupon",
@@ -235,6 +241,164 @@ export async function removeCoupon(actor: Session, couponId: string): Promise<Co
     console.error("Failed to delete coupon:", error);
     return fail("Failed to delete coupon.", 500);
   }
+}
+
+type SpecialCouponGrant = { appliesTo: "ENROLLMENT" | "COURSE"; suffix: string };
+
+/** The coupon(s) a waiver for these fees issues: "both fees" is two single-use coupons, the course one named <code>-C. */
+function specialCouponGrants(feeType: "ENROLLMENT" | "COURSE" | "BOTH"): SpecialCouponGrant[] {
+  return feeType === "BOTH"
+    ? [{ appliesTo: "ENROLLMENT", suffix: "" }, { appliesTo: "COURSE", suffix: BOTH_FEES_COURSE_SUFFIX }]
+    : [{ appliesTo: feeType, suffix: "" }];
+}
+
+/**
+ * Tells a student about their new SPECIAL coupon(s): an e-mail (after the
+ * response) and a profile notification linking to the fee they cover.
+ */
+async function notifyStudentOfSpecialCoupons(params: {
+  user: { id: string; name: string | null; email: string | null };
+  course: { id: string; title: string };
+  codes: { code: string; appliesTo: "ENROLLMENT" | "COURSE" }[];
+  percentage: number;
+  validUntil: Date;
+  feeType: "ENROLLMENT" | "COURSE" | "BOTH";
+  source: { type: "CouponRequest" | "Coupon"; id: string };
+  issuedDirectly: boolean;
+}) {
+  const { user, course, codes, percentage, validUntil, feeType, source, issuedDirectly } = params;
+  const issued = codes.map((c) => ({
+    code: c.code,
+    appliesTo: c.appliesTo === "ENROLLMENT" ? "Enrollment Fee" : "Course Fee (one payment)",
+  }));
+
+  const formattedValidUntil = validUntil.toLocaleDateString("en-IN", {
+    timeZone: BUSINESS_TIMEZONE,
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+  const targetPath = feeType === "COURSE"
+    ? `/profile/courses/${course.id}/pay`
+    : `/profile/courses/${course.id}/enrollment-pay`;
+  const actionUrl = `${BRAND_CONFIG.websiteUrl}${targetPath}`;
+
+  if (user.email) {
+    const to = user.email;
+    after(() => sendFeeWaiverApprovedEmail({
+      to,
+      studentName: user.name || "Student",
+      courseTitle: course.title,
+      coupons: issued,
+      percentage,
+      validUntil: formattedValidUntil,
+      actionUrl,
+      issuedDirectly,
+    }));
+  }
+
+  const useCodes = issued.length > 1
+    ? `Use coupon ${issued.map((c) => `${c.code} for the ${c.appliesTo.toLowerCase()}`).join(" and ")}`
+    : `Use coupon code ${issued[0]?.code}`;
+
+  await createStudentNotification({
+    userId: user.id,
+    type: "PERSONAL_MESSAGE",
+    title: issuedDirectly ? `Special fee discount (${percentage}% OFF)` : `Fee waiver approved (${percentage}% OFF)`,
+    body: issuedDirectly
+      ? `You have been given a special ${percentage}% discount for "${course.title}". ${useCodes} before ${formattedValidUntil}.`
+      : `Your fee waiver request for "${course.title}" was approved. ${useCodes} before ${formattedValidUntil}.`,
+    href: targetPath,
+    sourceType: source.type,
+    sourceId: source.id,
+  });
+}
+
+/**
+ * Issues a SPECIAL coupon straight to one student, without a waiver request:
+ * the admin picks the course, fee type, student, validity, discount and code.
+ * "Both fees" issues two coupons (<code> and <code>-C), exactly as an
+ * approved "both fees" waiver does. The student is e-mailed and notified.
+ */
+export async function createSpecialCoupon(input: CouponInput): Promise<CouponActionResult> {
+  const parsed = specialCouponCreateSchema.safeParse({
+    code: input.code,
+    percentage: input.percentage,
+    validFrom: input.validFrom,
+    validUntil: input.validUntil,
+    applyTo: input.applyTo,
+    courseId: input.courseId,
+    userId: input.userId,
+  });
+  if (!parsed.success) {
+    return fail(parsed.error.issues[0]?.message || "Invalid input.", 400);
+  }
+  const { code, percentage, validFrom, validUntil, applyTo, courseId, userId } = parsed.data;
+
+  const [student, course] = await Promise.all([
+    getStudentOption(userId),
+    prisma.course.findUnique({ where: { id: courseId }, select: { id: true, title: true } }),
+  ]);
+  if (!student) return fail("Student not found.", 404);
+  if (!course) return fail("Course not found.", 404);
+
+  const grants = specialCouponGrants(applyTo);
+  const fromDate = startOfCouponDay(validFrom);
+  const untilDate = endOfCouponDay(validUntil);
+
+  let firstCouponId = "";
+  try {
+    await prisma.$transaction(async (tx) => {
+      for (const grant of grants) {
+        const coupon = await tx.coupon.create({
+          data: {
+            code: `${code}${grant.suffix}`,
+            type: "SPECIAL",
+            percentage,
+            validFrom: fromDate,
+            validUntil: untilDate,
+            courseId,
+            userId,
+            isActive: true,
+            applyToEnrollment: grant.appliesTo === "ENROLLMENT",
+            applyToCourse: grant.appliesTo === "COURSE",
+          },
+        });
+        firstCouponId ||= coupon.id;
+      }
+    });
+  } catch (error) {
+    if (isUniqueViolation(error)) {
+      return fail(
+        grants.length > 1
+          ? `A coupon with code ${code} or ${code}${BOTH_FEES_COURSE_SUFFIX} already exists.`
+          : "A coupon with this code already exists.",
+        409,
+      );
+    }
+    console.error("Failed to create special coupon:", error);
+    return fail("Failed to create coupon.", 500);
+  }
+
+  // The coupon exists either way; a failed notification must not report the creation as failed.
+  try {
+    const user = await prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { id: true, name: true, email: true } });
+    await notifyStudentOfSpecialCoupons({
+      user,
+      course,
+      codes: grants.map((grant) => ({ code: `${code}${grant.suffix}`, appliesTo: grant.appliesTo })),
+      percentage,
+      validUntil: untilDate,
+      feeType: applyTo,
+      source: { type: "Coupon", id: firstCouponId },
+      issuedDirectly: true,
+    });
+  } catch (error) {
+    console.error("Special coupon created, but notifying the student failed:", error);
+  }
+
+  return { ok: true };
 }
 
 /**
@@ -266,7 +430,6 @@ export async function approveWaiverRequest(
 
   try {
     const feeType = resolveWaiverFeeType(request);
-    const isEnrollmentOnly = feeType === "ENROLLMENT";
 
     const untilDate = endOfCouponDay(validUntil);
 
@@ -274,10 +437,7 @@ export async function approveWaiverRequest(
     // it for the enrollment fee does not spend the course-fee waiver. The
     // course-fee coupon's code is the enrollment one plus "-C", which is how
     // deleting the request finds it (the request links the first coupon).
-    const grants: { appliesTo: "ENROLLMENT" | "COURSE"; suffix: string }[] =
-      feeType === "BOTH"
-        ? [{ appliesTo: "ENROLLMENT", suffix: "" }, { appliesTo: "COURSE", suffix: BOTH_FEES_COURSE_SUFFIX }]
-        : [{ appliesTo: isEnrollmentOnly ? "ENROLLMENT" : "COURSE", suffix: "" }];
+    const grants = specialCouponGrants(feeType);
 
     // A code collision aborts the transaction, so each attempt gets a fresh
     // code and a fresh transaction.
@@ -321,45 +481,15 @@ export async function approveWaiverRequest(
       }
     }
 
-    const issued = grants.map((grant) => ({
-      code: `${code}${grant.suffix}`,
-      appliesTo: grant.appliesTo === "ENROLLMENT" ? "Enrollment Fee" : "Course Fee (one payment)",
-    }));
-
-    const formattedValidUntil = untilDate.toLocaleDateString("en-IN", {
-      timeZone: BUSINESS_TIMEZONE,
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
-
-    const targetPath = isEnrollmentOnly || feeType === "BOTH"
-      ? `/profile/courses/${request.courseId}/enrollment-pay`
-      : `/profile/courses/${request.courseId}/pay`;
-
-    const actionUrl = `${BRAND_CONFIG.websiteUrl}${targetPath}`;
-
-    if (request.user.email) {
-      const to = request.user.email;
-      after(() => sendFeeWaiverApprovedEmail({
-        to,
-        studentName: request.user.name || "Student",
-        courseTitle: request.course.title,
-        coupons: issued,
-        percentage,
-        validUntil: formattedValidUntil,
-        actionUrl,
-      }));
-    }
-
-    await createStudentNotification({
-      userId: request.userId,
-      type: "PERSONAL_MESSAGE",
-      title: `Fee waiver approved (${percentage}% OFF)`,
-      body: `Your fee waiver request for "${request.course.title}" was approved. ${issued.length > 1 ? `Use coupon ${issued.map((c) => `${c.code} for the ${c.appliesTo.toLowerCase()}`).join(" and ")}` : `Use coupon code ${code}`} before ${formattedValidUntil}.`,
-      href: targetPath,
-      sourceType: "CouponRequest",
-      sourceId: request.id,
+    await notifyStudentOfSpecialCoupons({
+      user: request.user,
+      course: request.course,
+      codes: grants.map((grant) => ({ code: `${code}${grant.suffix}`, appliesTo: grant.appliesTo })),
+      percentage,
+      validUntil: untilDate,
+      feeType,
+      source: { type: "CouponRequest", id: request.id },
+      issuedDirectly: false,
     });
 
     return { ok: true };

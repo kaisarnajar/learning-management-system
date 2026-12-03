@@ -309,6 +309,19 @@ const CASES: Record<string, Cases> = {
     valid: [{ percentage: 50, validFrom: "2026-01-01", validUntil: "2026-02-01", isActive: true }],
     invalid: [{ percentage: 50, validFrom: "2026-03-01", validUntil: "2026-02-01", isActive: true }, { percentage: 0, validFrom: "2026-01-01", validUntil: "2026-02-01" }],
   },
+  specialCouponCreateSchema: {
+    valid: [
+      { code: "spc-ahmed", percentage: "25", validFrom: "2026-01-01", validUntil: "2999-12-31", applyTo: "BOTH", courseId: "c1", userId: "u1" },
+      { code: "A".repeat(32), percentage: 100, validFrom: "2026-01-01", validUntil: "2999-12-31", applyTo: "COURSE", courseId: "c1", userId: "u1" },
+    ],
+    invalid: [
+      { code: "SPC1", percentage: 25, validFrom: "2026-01-01", validUntil: "2999-12-31", applyTo: "BOTH", courseId: "", userId: "u1" },
+      { code: "SPC1", percentage: 25, validFrom: "2026-01-01", validUntil: "2999-12-31", applyTo: "BOTH", courseId: "c1", userId: "" },
+      { code: "SPC1", percentage: 25, validFrom: "2026-01-01", validUntil: "2000-01-01", applyTo: "BOTH", courseId: "c1", userId: "u1" },
+      { code: "SPC1", percentage: 0, validFrom: "2026-01-01", validUntil: "2999-12-31", applyTo: "BOTH", courseId: "c1", userId: "u1" },
+      { code: "A".repeat(31), percentage: 25, validFrom: "2026-01-01", validUntil: "2999-12-31", applyTo: "BOTH", courseId: "c1", userId: "u1" },
+    ],
+  },
   couponRequestApprovalSchema: {
     valid: [{ percentage: 100, validUntil: "2999-12-31" }],
     invalid: [{ percentage: 100, validUntil: "2000-01-01" }, { percentage: 0, validUntil: "2999-12-31" }],
@@ -380,6 +393,15 @@ describe("schema transformations and error reporting", () => {
     expect(validations.couponSchema.parse(coupon).code).toBe("SAVE10");
     const bad = validations.couponSchema.safeParse({ ...coupon, validFrom: "2026-12-31", validUntil: "2026-01-01" });
     expect(bad.error?.issues[0].path).toEqual(["validUntil"]);
+  });
+
+  it("specialCouponCreateSchema upper-cases the code and leaves room for -C on both fees", () => {
+    const base = { code: "spc-ahmed", percentage: "25", validFrom: "2026-01-01", validUntil: "2999-12-31", applyTo: "BOTH", courseId: "c1", userId: "u1" };
+    expect(validations.specialCouponCreateSchema.parse(base)).toMatchObject({ code: "SPC-AHMED", percentage: 25 });
+    const long = validations.specialCouponCreateSchema.safeParse({ ...base, code: "A".repeat(31) });
+    expect(long.error?.issues[0].path).toEqual(["code"]);
+    const past = validations.specialCouponCreateSchema.safeParse({ ...base, validFrom: "2000-01-01", validUntil: "2000-01-02" });
+    expect(past.error?.issues[0].message).toBe("Valid until cannot be in the past.");
   });
 
   it("expenseSchema asks for a note on Other and a teacher on salary", () => {

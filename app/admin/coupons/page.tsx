@@ -3,6 +3,7 @@ import { getAdminCouponsPaginated, getCouponCourseOptions, getWaiverRequestsPagi
 import { AdminCouponsTable } from "@/components/admin/AdminCouponsTable";
 import { AdminCouponRequestsTable } from "@/components/admin/AdminCouponRequestsTable";
 import { CreateCouponDialog } from "@/components/admin/CreateCouponDialog";
+import { CreateSpecialCouponDialog } from "@/components/admin/CreateSpecialCouponDialog";
 import Link from "next/link";
 import { Pagination } from "@/components/shared/Pagination";
 import { clampPage, parsePaginationParams } from "@/utils/pagination";
@@ -90,7 +91,13 @@ export default async function AdminCouponsPage({
         )}
         {activeTab === "special" && (
           <section>
-            <h2 className="font-serif text-lg font-semibold text-foreground mb-4">Special Coupons</h2>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
+              <div>
+                <h2 className="font-serif text-lg font-semibold text-foreground">Special Coupons</h2>
+                <p className="mt-1 text-sm text-muted">Issued when a waiver request is approved, or created here for one student.</p>
+              </div>
+              <CreateSpecialCouponDialog courses={courses} />
+            </div>
             <AdminCouponsTable coupons={coupons} courses={courses} type="SPECIAL" />
             <Pagination basePath="/admin/coupons" params={params} page={couponPage} totalCount={couponTotal} pageSize={pageSize} />
           </section>

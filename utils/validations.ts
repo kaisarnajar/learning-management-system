@@ -653,6 +653,30 @@ export const specialCouponUpdateSchema = couponFieldsSchema
   .pick({ percentage: true, validFrom: true, validUntil: true, isActive: true })
   .refine(couponDateOrder, { message: COUPON_DATE_ORDER_MESSAGE, path: ["validUntil"] });
 
+/**
+ * A SPECIAL coupon the admin issues straight to one student, without a waiver
+ * request (CreateSpecialCouponDialog). "Both fees" issues two coupons, the
+ * second named <code>-C, so the code leaves room for that suffix.
+ */
+export const specialCouponCreateSchema = couponFieldsSchema
+  .pick({ code: true, percentage: true, validFrom: true, validUntil: true, applyTo: true })
+  .extend({
+    courseId: z.string().trim().min(1, "Choose a course."),
+    userId: z.string().trim().min(1, "Choose a student."),
+  })
+  .refine(couponDateOrder, { message: COUPON_DATE_ORDER_MESSAGE, path: ["validUntil"] })
+  // "Today" is the academy's calendar day, not the server's UTC one.
+  .refine((value) => value.validUntil >= businessDateFromToday(), {
+    message: "Valid until cannot be in the past.",
+    path: ["validUntil"],
+  })
+  .refine((value) => value.applyTo !== "BOTH" || value.code.length <= 30, {
+    message: "For both fees the code must be at most 30 characters (the course-fee coupon adds \"-C\").",
+    path: ["code"],
+  });
+
+export type SpecialCouponCreateInput = z.infer<typeof specialCouponCreateSchema>;
+
 export const couponRequestApprovalSchema = z.object({
   percentage: couponPercentage,
   // "Today" is the academy's calendar day, not the server's UTC one.

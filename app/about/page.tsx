@@ -374,7 +374,7 @@ export default async function AboutPage() {
               </div>
               <div className="min-w-0">
                 <span className="inline-block text-xs uppercase tracking-wider font-semibold text-gold bg-gold/10 px-2.5 py-0.5 rounded-full mb-1">
-                  Website Developer
+                  Chief Technology Officer (CTO)
                 </span>
                 <h4 className={`${sourceSerif.className} text-lg sm:text-xl font-bold text-primary`}>
                   {CREDITS_CONFIG.developer.name}

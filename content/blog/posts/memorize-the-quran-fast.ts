@@ -9,7 +9,8 @@ export const memorizeTheQuranFast: BlogPost = {
   title: "How to Memorize the Quran Fast Without Forgetting: A Step-by-Step Method",
   excerpt:
     "Struggling to retain your Hifz? Discover a proven, step-by-step method to memorize the Quran faster and lock every Ayah permanently into long-term memory.",
-  author: "Darse Quran Academy",
+  author: "Talib Ul Islam",
+  authorTeacherId: "talib-ul-islam",
   publishedAt: "2026-11-25T08:48:10.388Z",
   updatedAt: "2026-11-25T09:03:28.779Z",
   featuredOnHomepage: false,

@@ -9,7 +9,8 @@ export const virtuesOfMemorizingTheQuran: BlogPost = {
   title: "The Virtues of Memorizing the Quran (Hifz): Rewards in This Life & the Hereafter",
   excerpt:
     "Discover the immense blessings and spiritual status of becoming a Hafiz of the Quran. Explore authentic verses and Hadith on how Hifz elevates believers in this world and Jannah.",
-  author: "Darse Quran Academy",
+  author: "Talib Ul Islam",
+  authorTeacherId: "talib-ul-islam",
   publishedAt: "2026-11-24T08:08:27.123Z",
   updatedAt: "2026-11-25T09:11:36.974Z",
   featuredOnHomepage: true,

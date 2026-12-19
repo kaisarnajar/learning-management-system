@@ -9,7 +9,8 @@ export const fivePillarsOfIslam: BlogPost = {
   title: "The Divine Wisdom Behind the Five Pillars of Islam: How Worship Transforms Life",
   excerpt:
     "Discover the deeper spiritual, personal, and social wisdom behind the Five Pillars of Islam—Shahadah, Salah, Zakah, Sawm, and Hajj—and how they build a balanced life.",
-  author: "Darse Quran Academy",
+  author: "Talib Ul Islam",
+  authorTeacherId: "talib-ul-islam",
   publishedAt: "2026-11-26T02:56:09.559Z",
   updatedAt: "2026-11-26T11:01:27.832Z",
   featuredOnHomepage: false,

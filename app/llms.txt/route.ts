@@ -1,6 +1,7 @@
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { BRAND_CONFIG } from "@/config/brand";
 import { BLOG_POSTS } from "@/content/blog";
+import { LEARN_PAGES } from "@/content/learn/pages";
 import { listPublicCourseSummaries } from "@/services/courses";
 import { getFeeFrequencySuffix } from "@/services/fee-frequency";
 import { plainTextFromMarkdown, toMetaDescription } from "@/services/seo-schema";
@@ -71,6 +72,9 @@ export async function GET() {
     const summary = toMetaDescription(plainTextFromMarkdown(course.description), 200);
     lines.push(`- [${course.title}](${base}/courses/${course.id}): ${facts.join("; ")}. ${summary}`);
   }
+
+  lines.push("", "## Subjects", "");
+  for (const page of LEARN_PAGES) lines.push(`- [${page.heading}](${base}/learn/${page.slug}): ${page.intro}`);
 
   lines.push("", "## Main pages", "");
   for (const page of PAGES) lines.push(`- [${page.title}](${base}${page.path}): ${page.note}`);

@@ -410,3 +410,37 @@ export function getTeacherSchema(teacher: TeacherSchemaParams) {
     worksFor: { "@id": `${url}/#organization`, "@type": "EducationalOrganization", name: BRAND_CONFIG.name },
   };
 }
+
+/** FAQPage markup for questions the site itself answers (/faq, /learn pages). */
+export function getFaqPageSchema(faqs: { question: string; answer: string }[], path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    url: absoluteUrl(path),
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
+/** LocalBusiness markup (an educational business in Tangmarg, Kashmir) for local searches. */
+export function getLocalBusinessSchema(path: string) {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "EducationalOrganization"],
+    "@id": `${url}/#localbusiness`,
+    name: BRAND_CONFIG.name,
+    url: absoluteUrl(path),
+    image: absoluteUrl(BRAND_CONFIG.seo.openGraphImage),
+    logo: absoluteUrl(BRAND_CONFIG.assets.logoUrl),
+    telephone: BRAND_CONFIG.contact.phone,
+    email: BRAND_CONFIG.contact.email,
+    address: getPostalAddressSchema(),
+    areaServed: ["Jammu and Kashmir", "India", "Worldwide"],
+    priceRange: "₹₹",
+    parentOrganization: { "@id": `${url}/#organization` },
+  };
+}

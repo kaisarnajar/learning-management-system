@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { getLearnPage } from "@/content/learn/pages";
 import { renderOgImage, type OgImageContent } from "@/utils/og-image";
 
 /**
@@ -19,6 +20,10 @@ async function contentFor(kind: string, slug: string): Promise<OgImageContent | 
   switch (kind) {
     case "site":
       return SITE_IMAGES[slug] ?? null;
+    case "learn": {
+      const page = getLearnPage(slug);
+      return page ? { eyebrow: "Live online classes", title: page.heading, subtitle: "Small groups or one-to-one · English, Urdu, Kashmiri" } : null;
+    }
     default:
       return null;
   }

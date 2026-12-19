@@ -205,3 +205,22 @@ export async function listPublicCourseSummaries() {
     "Database operation failed",
   );
 }
+
+/** Publicly listed courses in any of the given categories (case-insensitive; none given: all), newest first. */
+export async function listPublicCoursesInCategories(categories: readonly string[], take = 6): Promise<CourseWithTeacher[]> {
+  return withDbErrorHandling(
+    () =>
+      prisma.course.findMany({
+        where: {
+          status: { in: [...PUBLIC_COURSE_STATUSES] },
+          ...(categories.length
+            ? { OR: categories.map((category) => ({ category: { equals: category, mode: "insensitive" as const } })) }
+            : {}),
+        },
+        include: courseWithTeacherInclude,
+        orderBy: { createdAt: "desc" },
+        take,
+      }),
+    "Database operation failed",
+  );
+}

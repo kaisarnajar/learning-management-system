@@ -1,9 +1,10 @@
 import type { BlogPost } from "../types";
 
-const slug = "how-to-memorize-the-quran-fast-without-forgetting-a-step-by-step-method";
+const slug = "memorize-the-quran-fast";
 
 export const memorizeTheQuranFast: BlogPost = {
   slug,
+  previousSlugs: ["how-to-memorize-the-quran-fast-without-forgetting-a-step-by-step-method"],
   legacyId: "cmwvvsf4j000008l231fdn67d",
   title: "How to Memorize the Quran Fast Without Forgetting: A Step-by-Step Method",
   excerpt:

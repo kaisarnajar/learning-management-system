@@ -1,9 +1,10 @@
 import type { BlogPost } from "../types";
 
-const slug = "the-divine-wisdom-behind-the-five-pillars-of-islam-how-worship-transforms-life";
+const slug = "five-pillars-of-islam";
 
 export const fivePillarsOfIslam: BlogPost = {
   slug,
+  previousSlugs: ["the-divine-wisdom-behind-the-five-pillars-of-islam-how-worship-transforms-life"],
   legacyId: "cmwwynkuv000007ld2tzqxdp9",
   title: "The Divine Wisdom Behind the Five Pillars of Islam: How Worship Transforms Life",
   excerpt:

@@ -1,14 +1,16 @@
 import type { BlogPost } from "../types";
 
-const slug = "rabi-al-awwal-and-the-celebration-of-mawlid-al-nabi-ﷺ";
+const slug = "rabi-al-awwal-and-mawlid-al-nabi";
 
 export const rabiAlAwwalAndMawlidAlNabi: BlogPost = {
   slug,
+  previousSlugs: ["rabi-al-awwal-and-the-celebration-of-mawlid-al-nabi-ﷺ"],
   legacyId: "cmrehc1il0001l404gwnqbd0r",
   title: "Rabi' al-Awwal and the Celebration of Mawlid al-Nabi ﷺ",
   excerpt:
     "This article examines the significance of the blessed month of Rabi' al-Awwal and emphasizes that true love for Prophet Muhammad ﷺ is demonstrated through sincere obedience to his teachings and adherence to the Sunnah—not merely through annual celebrations or cultural practices. It invites readers to reflect on the Qur'anic and Prophetic معيار (criterion) of genuine love and devotion.",
   author: "Talib Ul Islam",
+  authorTeacherId: "talib-ul-islam",
   publishedAt: "2026-07-10T05:12:54.957Z",
   updatedAt: "2026-07-10T15:06:56.359Z",
   featuredOnHomepage: true,

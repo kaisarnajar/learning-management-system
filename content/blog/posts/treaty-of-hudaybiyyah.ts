@@ -1,9 +1,10 @@
 import type { BlogPost } from "../types";
 
-const slug = "the-treaty-of-hudaybiyyah-bayaat-rizwan-maqam-of-syedina-uthman-may-allah-be-ple";
+const slug = "treaty-of-hudaybiyyah";
 
 export const treatyOfHudaybiyyah: BlogPost = {
   slug,
+  previousSlugs: ["the-treaty-of-hudaybiyyah-bayaat-rizwan-maqam-of-syedina-uthman-may-allah-be-ple"],
   legacyId: "cmwxgfz32000008jpg8qc2oh0",
   title: "The Treaty of Hudaybiyyah:Baya'at Rizwan & Maqam of Syedina Uthman (May Allah Be Pleased With Him)",
   excerpt:

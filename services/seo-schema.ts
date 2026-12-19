@@ -158,9 +158,23 @@ export interface BlogPostingSchemaParams {
   excerpt?: string | null;
   body: string;
   authorName?: string;
+  /** The author's teacher profile id; the author is then a Person with a profile URL. */
+  authorTeacherId?: string;
   createdAt: Date | string;
   updatedAt?: Date | string;
   imageUrl?: string;
+}
+
+/** A teacher author is a Person with a profile; the academy or its editorial team is the Organization. */
+function blogAuthor(post: BlogPostingSchemaParams, baseUrl: string) {
+  const name = post.authorName || BRAND_CONFIG.name;
+  if (post.authorTeacherId) {
+    return { "@type": "Person", name, url: `${baseUrl}/teachers/${post.authorTeacherId}` };
+  }
+  if (name.startsWith(BRAND_CONFIG.name)) {
+    return { "@type": "Organization", "@id": `${baseUrl}/#organization`, name, url: baseUrl };
+  }
+  return { "@type": "Person", name };
 }
 
 export function getBlogPostingSchema(post: BlogPostingSchemaParams) {
@@ -182,19 +196,17 @@ export function getBlogPostingSchema(post: BlogPostingSchemaParams) {
       "@type": "WebPage",
       "@id": postUrl,
     },
-    author: {
-      "@type": "Person",
-      name: post.authorName || BRAND_CONFIG.name,
-    },
+    author: blogAuthor(post, baseUrl),
     publisher: {
       "@type": "Organization",
+      "@id": `${baseUrl}/#organization`,
       name: BRAND_CONFIG.name,
       logo: {
         "@type": "ImageObject",
         url: `${baseUrl}${BRAND_CONFIG.assets.logoUrl}`,
       },
     },
-    ...(post.imageUrl && { image: post.imageUrl }),
+    ...(post.imageUrl && { image: absoluteUrl(post.imageUrl) }),
   };
 }
 

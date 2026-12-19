@@ -30,6 +30,12 @@ export function getBlogPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
 }
 
+/** The post that used to be served at /blog/<slug> before its slug was shortened. */
+export function getBlogPostByPreviousSlug(slug: string): BlogPost | undefined {
+  const wanted = slug.normalize("NFC");
+  return BLOG_POSTS.find((post) => post.previousSlugs?.some((previous) => previous.normalize("NFC") === wanted));
+}
+
 /** The post an old /blog/<database id> link pointed to. */
 export function getBlogPostByLegacyId(id: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.legacyId === id);

@@ -1,9 +1,10 @@
 import type { BlogPost } from "../types";
 
-const slug = "the-virtues-of-memorizing-the-quran-hifz-rewards-in-this-life-the-hereafter-dars";
+const slug = "virtues-of-memorizing-the-quran";
 
 export const virtuesOfMemorizingTheQuran: BlogPost = {
   slug,
+  previousSlugs: ["the-virtues-of-memorizing-the-quran-hifz-rewards-in-this-life-the-hereafter-dars"],
   legacyId: "cmwuexhir0001jn07ei39pm0r",
   title: "The Virtues of Memorizing the Quran (Hifz): Rewards in This Life & the Hereafter",
   excerpt:

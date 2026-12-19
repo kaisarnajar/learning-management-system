@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins, Amiri } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { indoPakArabic } from "@/utils/fonts/indo-pak-arabic";
 import { CartProvider } from "@/components/bookstore/CartProvider";
 import { SessionProvider } from "@/components/providers/SessionProvider";
@@ -65,6 +66,7 @@ export default function RootLayout({
               <Footer />
               <WhatsAppButton />
               <PwaRegister />
+              <Analytics />
             </CartProvider>
           </ToastProvider>
         </SessionProvider>

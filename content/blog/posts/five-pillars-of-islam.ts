@@ -1,19 +1,21 @@
 import type { BlogPost } from "../types";
 
-const slug = "the-divine-wisdom-behind-the-five-pillars-of-islam-how-worship-transforms-life";
+const slug = "five-pillars-of-islam";
 
 export const fivePillarsOfIslam: BlogPost = {
   slug,
+  previousSlugs: ["the-divine-wisdom-behind-the-five-pillars-of-islam-how-worship-transforms-life"],
   legacyId: "cmwwynkuv000007ld2tzqxdp9",
   title: "The Divine Wisdom Behind the Five Pillars of Islam: How Worship Transforms Life",
   excerpt:
     "Discover the deeper spiritual, personal, and social wisdom behind the Five Pillars of Islam—Shahadah, Salah, Zakah, Sawm, and Hajj—and how they build a balanced life.",
-  author: "Darse Quran Academy",
+  author: "Talib Ul Islam",
+  authorTeacherId: "talib-ul-islam",
   publishedAt: "2026-11-26T02:56:09.559Z",
   updatedAt: "2026-11-26T11:01:27.832Z",
   featuredOnHomepage: false,
   featuredAt: null,
-  coverImage: { src: "/blog/five-pillars-of-islam/cover.webp", alt: "", width: 1200, height: 675 },
+  coverImage: { src: "/blog/five-pillars-of-islam/cover.webp", alt: "Cover: The Divine Wisdom Behind the Five Pillars of Islam, with an open Quran and icons for Shahadah, Salah, Zakah, Sawm and Hajj", width: 1200, height: 675 },
   body: `
 *By Talib Ul Islam —Hifz & Tajweed Instructor, Darse Quran Academy*
 

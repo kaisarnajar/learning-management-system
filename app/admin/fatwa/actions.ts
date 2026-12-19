@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { notifyIndexNow } from "@/services/indexnow";
 import type { Prisma } from "@prisma/client";
 import { createAdminCrudActions, parseFormWith } from "@/services/admin-crud";
 import { redirect } from "next/navigation";
@@ -126,6 +127,7 @@ export async function answerFatwaQuestion(id: string, formData: FormData) {
     }), "Database operation failed");
 
   revalidateFatwaPaths(id);
+  notifyIndexNow([`/fatwa/${id}`, "/fatwa"]);
 
   const fatwaUrl = getFatwaPublicUrl(id);
   const isAnonymous = existing.askerEmail === `anonymous@${new URL(BRAND_CONFIG.websiteUrl).hostname}` || existing.askerName === "Anonymous";

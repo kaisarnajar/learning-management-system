@@ -7,7 +7,7 @@ import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
 import { JsonLd } from "@/components/site/JsonLd";
 import { BRAND_CONFIG } from "@/config/brand";
 import type { BlogPost } from "@/content/blog/types";
-import { formatBlogDate, getBlogPost, getBlogPostByLegacyId } from "@/services/blogs";
+import { formatBlogDate, getBlogPost, getBlogPostByLegacyId, getBlogPostByPreviousSlug } from "@/services/blogs";
 import { getBlogPostingSchema, getBreadcrumbSchema } from "@/services/seo-schema";
 import { getBlogPostPath } from "@/utils/blog-path";
 
@@ -26,14 +26,14 @@ function segmentOf(raw: string): string {
 
 /**
  * The post for /blog/<slug>. An old /blog/<database id> link (from before
- * posts moved to content/blog) gets a 308 to /blog/<slug>, so shared links
- * keep working and search engines move to the new URL.
+ * posts moved to content/blog) or a previous, longer slug gets a 308 to
+ * /blog/<slug>, so shared links keep working and search engines move to the new URL.
  */
 async function loadPost(params: PageProps["params"]): Promise<BlogPost> {
   const segment = segmentOf((await params).slug);
   const post = getBlogPost(segment);
   if (post) return post;
-  const moved = getBlogPostByLegacyId(segment);
+  const moved = getBlogPostByPreviousSlug(segment) ?? getBlogPostByLegacyId(segment);
   if (moved) permanentRedirect(getBlogPostPath(moved));
   notFound();
 }
@@ -77,6 +77,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
     excerpt: post.excerpt,
     body: post.body,
     authorName: post.author,
+    authorTeacherId: post.authorTeacherId,
     createdAt: new Date(post.publishedAt),
     updatedAt: new Date(post.updatedAt),
     imageUrl: post.coverImage?.src,
@@ -97,7 +98,14 @@ export default async function BlogDetailPage({ params }: PageProps) {
       <article className="mx-auto mt-6 max-w-3xl">
         <h1 className="font-serif text-2xl font-bold text-foreground sm:text-3xl" dir="auto">{post.title}</h1>
         <p className="mt-2 text-sm text-muted">
-          {formatBlogDate(new Date(post.publishedAt))} · {post.author}
+          {formatBlogDate(new Date(post.publishedAt))} ·{" "}
+          {post.authorTeacherId ? (
+            <Link href={`/teachers/${post.authorTeacherId}`} className="font-medium text-gold hover:underline" rel="author">
+              {post.author}
+            </Link>
+          ) : (
+            post.author
+          )}
         </p>
 
         {post.coverImage && (

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="Helvetica, Arial, sans-serif">
+  <title>The daily Hifz routine: new lesson (Sabaq), recent revision (Sabqi) and old revision (Manzil)</title>
+  <rect width="960" height="430" fill="#ffffff"/>
+  <text x="480" y="50" text-anchor="middle" font-size="30" font-weight="700" fill="#0f3d2e">One Hifz day: three parts</text>
+  <text x="480" y="84" text-anchor="middle" font-size="18" fill="#5b6b64">Skipping revision is the main reason students forget</text>
+  <g text-anchor="middle">
+    <rect x="40" y="120" width="270" height="260" rx="18" fill="#0f3d2e"/>
+    <text x="175" y="168" font-size="26" font-weight="700" fill="#e8c66a">Sabaq</text>
+    <text x="175" y="200" font-size="17" fill="#d9efe6">the new lesson</text>
+    <text x="175" y="258" font-size="17" fill="#ffffff">A few lines to a page,</text>
+    <text x="175" y="284" font-size="17" fill="#ffffff">memorized and recited</text>
+    <text x="175" y="310" font-size="17" fill="#ffffff">to the teacher</text>
+    <text x="175" y="356" font-size="15" fill="#95d3ba">Builds new memory</text>
+
+    <rect x="345" y="120" width="270" height="260" rx="18" fill="#1b6e52"/>
+    <text x="480" y="168" font-size="26" font-weight="700" fill="#e8c66a">Sabqi</text>
+    <text x="480" y="200" font-size="17" fill="#d9efe6">recent revision</text>
+    <text x="480" y="258" font-size="17" fill="#ffffff">The lessons of the</text>
+    <text x="480" y="284" font-size="17" fill="#ffffff">last 7 to 10 days,</text>
+    <text x="480" y="310" font-size="17" fill="#ffffff">recited every day</text>
+    <text x="480" y="356" font-size="15" fill="#d9efe6">Makes it stick</text>
+
+    <rect x="650" y="120" width="270" height="260" rx="18" fill="#cca72f"/>
+    <text x="785" y="168" font-size="26" font-weight="700" fill="#0f3d2e">Manzil</text>
+    <text x="785" y="200" font-size="17" fill="#0f3d2e">old revision</text>
+    <text x="785" y="258" font-size="17" fill="#0f3d2e">A larger part of all</text>
+    <text x="785" y="284" font-size="17" fill="#0f3d2e">earlier Juz, in turn,</text>
+    <text x="785" y="310" font-size="17" fill="#0f3d2e">so nothing is lost</text>
+    <text x="785" y="356" font-size="15" fill="#0f3d2e">Keeps it for life</text>
+  </g>
+  <g fill="#cca72f">
+    <path d="M318 250 l18 0 l0 -10 l14 20 l-14 20 l0 -10 l-18 0z" transform="translate(-6 -10)"/>
+    <path d="M623 250 l18 0 l0 -10 l14 20 l-14 20 l0 -10 l-18 0z" transform="translate(-6 -10)"/>
+  </g>
+</svg>

@@ -396,3 +396,14 @@ div[contenteditable="true"]:empty:before {
 }
 
 
+
+/* Diagrams and figures inside blog posts (Markdown images). */
+.blog-content img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.75rem auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border, #e5e7eb);
+  background: #ffffff;
+}

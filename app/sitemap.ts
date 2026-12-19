@@ -5,6 +5,7 @@ import { BRAND_CONFIG } from "@/config/brand";
 import { isCoursePubliclyVisible } from "@/services/course-status";
 import { BLOG_POSTS } from "@/content/blog";
 import { getBlogPostPath } from "@/utils/blog-path";
+import { LEARN_PAGES } from "@/content/learn/pages";
 
 // Regenerated at most once an hour; content actions do not need to invalidate it.
 // A database error fails the regeneration (Next keeps serving the previous
@@ -20,6 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
     "/courses",
+    "/learn",
+    "/faq",
     "/about",
     "/blog",
     "/bookstore",
@@ -35,6 +38,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: route === "" ? "daily" : "weekly",
     priority: route === "" ? 1.0 : 0.8,
   }));
+
+  const learnRoutes: MetadataRoute.Sitemap = LEARN_PAGES.map((page) => ({
+    url: `${baseUrl}/learn/${page.slug}`,
+    lastModified: new Date(page.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+  staticRoutes.push(...learnRoutes);
 
   try {
     // Every course listed on the public site (published, ongoing, coming soon).
@@ -98,9 +109,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }));
 
+    // Published teacher profiles
+    const teachers = await prisma.teacher.findMany({
+      where: { published: true },
+      select: { id: true, updatedAt: true },
+    });
+
+    const teacherRoutes: MetadataRoute.Sitemap = teachers.map((teacher) => ({
+      url: `${baseUrl}/teachers/${teacher.id}`,
+      lastModified: teacher.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }));
+
     return [
       ...staticRoutes,
       ...courseRoutes,
+      ...teacherRoutes,
       ...blogRoutes,
       ...bookRoutes,
       ...fatwaRoutes,

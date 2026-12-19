@@ -1,9 +1,10 @@
 import type { BlogPost } from "../types";
 
-const slug = "the-jurisprudential-fiqh-standing-of-abd-al-rahman-ibn-awf";
+const slug = "abd-al-rahman-ibn-awf-fiqh";
 
 export const abdAlRahmanIbnAwfFiqh: BlogPost = {
   slug,
+  previousSlugs: ["the-jurisprudential-fiqh-standing-of-abd-al-rahman-ibn-awf"],
   title: "The Jurisprudential (Fiqh) Standing of ʿAbd al-Raḥmān ibn ʿAwf (May Allah Be Pleased with Him)",
   excerpt:
     "How the Prophet ﷺ trained his Companions in fiqh, and how ʿAbd al-Raḥmān ibn ʿAwf (may Allah be pleased with him) became one of its jurists—seen in the words of the scholars, his own legal deductions, and the rulings preserved through his narrations.",

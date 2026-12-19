@@ -5,6 +5,7 @@ import { LoginForm } from "@/components/auth/LoginForm";
 import { Section } from "@/components/site/Section";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: "Sign In",
   description: `Sign in to ${BRAND_CONFIG.name} to enroll in courses.`,
 };

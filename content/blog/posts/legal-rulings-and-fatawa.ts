@@ -1,9 +1,10 @@
 import type { BlogPost } from "../types";
 
-const slug = "legal-rulings-and-fatawa-masail-wa-fatawa";
+const slug = "legal-rulings-and-fatawa";
 
 export const legalRulingsAndFatawa: BlogPost = {
   slug,
+  previousSlugs: ["legal-rulings-and-fatawa-masail-wa-fatawa"],
   title: "Legal Rulings & Fatāwā (Masāʾil wa Fatāwā)",
   excerpt:
     "Four fatāwā from Darul Ifta, Darul Uloom Deoband: frequent forgetfulness in counting rakʿāt, a printer's liability for paper destroyed by floodwater, singing at weddings, and sitting briefly on entering the mosque before standing for prayer.",

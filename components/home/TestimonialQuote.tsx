@@ -12,7 +12,7 @@ import type { HomepageReview } from "@/services/student-reviews";
 export function TestimonialQuote({ item }: { item: HomepageReview }) {
   const textRef = useRef<HTMLParagraphElement>(null);
   const [isClamped, setIsClamped] = useState(false);
-  const { dialogRef, open, close } = useDialog();
+  const { dialogRef, isOpen, open, close } = useDialog();
 
   useEffect(() => {
     const el = textRef.current;
@@ -57,6 +57,9 @@ export function TestimonialQuote({ item }: { item: HomepageReview }) {
         aria-label={`Review by ${item.name}`}
         className="backdrop:bg-black/50 backdrop:backdrop-blur-sm fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-2xl p-6 md:p-8 bg-surface rounded-xl shadow-xl border border-border open:animate-in open:fade-in-90 open:zoom-in-95 m-0 overflow-y-auto max-h-[85vh] text-left"
       >
+        {/* Filled only while open, so the review text is not in the page twice (search engines read both). */}
+        {isOpen ? (
+        <>
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <div
@@ -101,6 +104,8 @@ export function TestimonialQuote({ item }: { item: HomepageReview }) {
             Close
           </button>
         </div>
+        </>
+        ) : null}
       </dialog>
     </>
   );

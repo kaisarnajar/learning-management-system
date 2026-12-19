@@ -1,19 +1,21 @@
 import type { BlogPost } from "../types";
 
-const slug = "how-to-memorize-the-quran-fast-without-forgetting-a-step-by-step-method";
+const slug = "memorize-the-quran-fast";
 
 export const memorizeTheQuranFast: BlogPost = {
   slug,
+  previousSlugs: ["how-to-memorize-the-quran-fast-without-forgetting-a-step-by-step-method"],
   legacyId: "cmwvvsf4j000008l231fdn67d",
   title: "How to Memorize the Quran Fast Without Forgetting: A Step-by-Step Method",
   excerpt:
     "Struggling to retain your Hifz? Discover a proven, step-by-step method to memorize the Quran faster and lock every Ayah permanently into long-term memory.",
-  author: "Darse Quran Academy",
+  author: "Talib Ul Islam",
+  authorTeacherId: "talib-ul-islam",
   publishedAt: "2026-11-25T08:48:10.388Z",
   updatedAt: "2026-11-25T09:03:28.779Z",
   featuredOnHomepage: false,
   featuredAt: null,
-  coverImage: { src: "/blog/memorize-the-quran-fast/cover.webp", alt: "", width: 1200, height: 675 },
+  coverImage: { src: "/blog/memorize-the-quran-fast/cover.webp", alt: "Cover: How to Memorize the Quran Fast Without Forgetting, a step-by-step method, with an open Quran on a stand", width: 1200, height: 675 },
   body: `
 *By Talib Ul Islam — Hifz & Tajweed Instructor, Darse Quran Academy*
 

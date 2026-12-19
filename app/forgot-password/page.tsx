@@ -5,6 +5,7 @@ import { ForgotPasswordForm } from "@/components/auth/ForgotPasswordForm";
 import { Section } from "@/components/site/Section";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: "Reset Password",
   description: `Request a password reset link for your ${BRAND_CONFIG.name} account.`,
 };

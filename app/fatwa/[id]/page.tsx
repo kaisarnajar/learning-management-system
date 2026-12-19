@@ -8,7 +8,8 @@ import { sanitizeRichText } from "@/services/rich-text";
 
 import { BRAND_CONFIG } from "@/config/brand";
 import { JsonLd } from "@/components/site/JsonLd";
-import { getFatwaSchema, getBreadcrumbSchema } from "@/services/seo-schema";
+import { getFatwaSchema, getBreadcrumbSchema, toMetaDescription } from "@/services/seo-schema";
+import { stripHtml } from "@/utils/html";
 
 type FatwaDetailPageProps = {
   params: Promise<{ id: string }>;
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: FatwaDetailPageProps): Promis
 
   const baseUrl = BRAND_CONFIG.websiteUrl.replace(/\/$/, "");
   const fatwaUrl = `${baseUrl}/fatwa/${fatwa.id}`;
-  const description = fatwa.question.slice(0, 160);
+  const description = toMetaDescription(stripHtml(fatwa.question));
 
   return {
     title: fatwa.title,
@@ -35,18 +36,13 @@ export async function generateMetadata({ params }: FatwaDetailPageProps): Promis
       url: fatwaUrl,
       siteName: BRAND_CONFIG.name,
       type: "article",
-      images: [
-        {
-          url: BRAND_CONFIG.seo.openGraphImage,
-          alt: fatwa.title,
-        },
-      ],
+      images: [{ url: `/og/fatwa/${fatwa.id}.png`, width: 1200, height: 630, alt: fatwa.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: fatwa.title,
       description: description,
-      images: [BRAND_CONFIG.seo.openGraphImage],
+      images: [`/og/fatwa/${fatwa.id}.png`],
     },
   };
 }
@@ -70,6 +66,8 @@ export default async function FatwaDetailPage({ params }: FatwaDetailPageProps) 
     question: fatwa.question,
     answer: fatwa.answer,
     category: fatwa.category,
+    askedAt: fatwa.createdAt,
+    answeredAt: fatwa.answeredAt,
   });
 
   const breadcrumbSchema = getBreadcrumbSchema([
@@ -102,7 +100,7 @@ export default async function FatwaDetailPage({ params }: FatwaDetailPageProps) 
             <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-foreground">{fatwa.question}</p>
           </section>
 
-          <section className="card-elevated border-l-4 border-l-accent p-6 sm:p-8">
+          <section id="answer" className="card-elevated border-l-4 border-l-accent p-6 sm:p-8">
             <h2 className="font-serif text-lg font-semibold text-primary">Answer</h2>
             <div
               className="blog-content mt-4 text-base leading-relaxed text-foreground"

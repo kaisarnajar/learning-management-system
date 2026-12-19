@@ -1,19 +1,21 @@
 import type { BlogPost } from "../types";
 
-const slug = "hudhayfah-ibn-al-yaman-ra-the-trusted-confidant-of-the-prophet-ﷺ";
+const slug = "hudhayfah-ibn-al-yaman";
 
 export const hudhayfahIbnAlYaman: BlogPost = {
   slug,
+  previousSlugs: ["hudhayfah-ibn-al-yaman-ra-the-trusted-confidant-of-the-prophet-ﷺ"],
   legacyId: "cmr3tj33p0001la04d24cyhri",
   title: "Hudhayfah ibn al-Yaman (RA): The Trusted Confidant of the Prophet ﷺ",
   excerpt:
     "Discover the inspiring biography of Hudhayfah ibn al-Yaman (RA)—the trusted Companion of Prophet Muhammad ﷺ who was entrusted with the identities of the hypocrites and knowledge of future trials. Learn about his unwavering faith, wisdom, courage, and enduring legacy in Islamic history.",
   author: "Talib Ul Islam",
+  authorTeacherId: "talib-ul-islam",
   publishedAt: "2026-07-02T18:08:51.061Z",
   updatedAt: "2026-07-02T18:50:03.881Z",
   featuredOnHomepage: true,
   featuredAt: "2026-07-02T18:50:03.880Z",
-  coverImage: { src: "/blog/hudhayfah-ibn-al-yaman/cover.webp", alt: "", width: 1200, height: 800 },
+  coverImage: { src: "/blog/hudhayfah-ibn-al-yaman/cover.webp", alt: "Cover: the name Hudhayfah ibn al-Yaman in Urdu calligraphy on a scroll, with Madinah at sunset", width: 1200, height: 800 },
   body: `
 The Companions of the Prophet Muhammad ﷺ occupy a unique and honored place in Islam. The Qur'an and the Sunnah are filled with praise for their faith, sacrifices, and unwavering commitment to the religion. They gave up their wealth, families, comfort, and even their lives to uphold the message of Islam—sacrifices that are difficult for later generations to fully comprehend.
 

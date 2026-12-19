@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins, Amiri } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { indoPakArabic } from "@/utils/fonts/indo-pak-arabic";
 import { CartProvider } from "@/components/bookstore/CartProvider";
 import { SessionProvider } from "@/components/providers/SessionProvider";
@@ -29,6 +30,7 @@ import { BRAND_CONFIG } from "@/config/brand";
 const isStaging = process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(BRAND_CONFIG.websiteUrl),
   title: {
     default: BRAND_CONFIG.seo.defaultTitle,
     template: BRAND_CONFIG.seo.titleTemplate,
@@ -65,6 +67,7 @@ export default function RootLayout({
               <Footer />
               <WhatsAppButton />
               <PwaRegister />
+              <Analytics />
             </CartProvider>
           </ToastProvider>
         </SessionProvider>

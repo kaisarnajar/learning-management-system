@@ -1,19 +1,21 @@
 import type { BlogPost } from "../types";
 
-const slug = "the-virtues-of-memorizing-the-quran-hifz-rewards-in-this-life-the-hereafter-dars";
+const slug = "virtues-of-memorizing-the-quran";
 
 export const virtuesOfMemorizingTheQuran: BlogPost = {
   slug,
+  previousSlugs: ["the-virtues-of-memorizing-the-quran-hifz-rewards-in-this-life-the-hereafter-dars"],
   legacyId: "cmwuexhir0001jn07ei39pm0r",
-  title: "The Virtues of Memorizing the Quran (Hifz): Rewards in This Life & the Hereafter | Darse Quran Academy",
+  title: "The Virtues of Memorizing the Quran (Hifz): Rewards in This Life & the Hereafter",
   excerpt:
     "Discover the immense blessings and spiritual status of becoming a Hafiz of the Quran. Explore authentic verses and Hadith on how Hifz elevates believers in this world and Jannah.",
-  author: "Darse Quran Academy",
+  author: "Talib Ul Islam",
+  authorTeacherId: "talib-ul-islam",
   publishedAt: "2026-11-24T08:08:27.123Z",
   updatedAt: "2026-11-25T09:11:36.974Z",
   featuredOnHomepage: true,
   featuredAt: "2026-11-24T08:43:36.818Z",
-  coverImage: { src: "/blog/virtues-of-memorizing-the-quran/cover.webp", alt: "", width: 1200, height: 675 },
+  coverImage: { src: "/blog/virtues-of-memorizing-the-quran/cover.webp", alt: "Cover: The Virtues of Memorizing the Quran (Hifz), rewards in this life and the Hereafter", width: 1200, height: 675 },
   body: `
 *By Talib Ul Islam| Reviewed by the Academic & Hifz Faculty, Darse Quran Academy*
 

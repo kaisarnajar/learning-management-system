@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Helvetica, Arial, sans-serif">
+  <title>The five main places of articulation (Makharij), from the throat to the lips</title>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="52" text-anchor="middle" font-size="30" font-weight="700" fill="#0f3d2e">Where letters come from: the 5 Makharij areas</text>
+  <text x="480" y="86" text-anchor="middle" font-size="18" fill="#5b6b64">Every Arabic letter is pronounced from one of these five areas</text>
+  <line x1="90" y1="300" x2="870" y2="300" stroke="#cca72f" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <g font-size="20" text-anchor="middle">
+    <g>
+      <circle cx="120" cy="300" r="62" fill="#0f3d2e"/>
+      <text x="120" y="296" fill="#fff" font-weight="700">1</text>
+      <text x="120" y="322" fill="#e8c66a" font-size="16">Al-Jawf</text>
+      <text x="120" y="400" fill="#0f3d2e" font-weight="700">Mouth &amp; throat</text>
+      <text x="120" y="400" dy="26" fill="#0f3d2e" font-weight="700">space</text>
+      <text x="120" y="456" fill="#5b6b64" font-size="16">The long vowels</text>
+      <text x="120" y="478" fill="#5b6b64" font-size="22">ا  و  ي</text>
+    </g>
+    <g>
+      <circle cx="300" cy="300" r="62" fill="#145a43"/>
+      <text x="300" y="296" fill="#fff" font-weight="700">2</text>
+      <text x="300" y="322" fill="#e8c66a" font-size="16">Al-Halq</text>
+      <text x="300" y="400" fill="#0f3d2e" font-weight="700">Throat</text>
+      <text x="300" y="456" fill="#5b6b64" font-size="16">6 letters</text>
+      <text x="300" y="484" fill="#5b6b64" font-size="22">ء ه ع ح غ خ</text>
+    </g>
+    <g>
+      <circle cx="480" cy="300" r="62" fill="#1b6e52"/>
+      <text x="480" y="296" fill="#fff" font-weight="700">3</text>
+      <text x="480" y="322" fill="#e8c66a" font-size="16">Al-Lisan</text>
+      <text x="480" y="400" fill="#0f3d2e" font-weight="700">Tongue</text>
+      <text x="480" y="456" fill="#5b6b64" font-size="16">18 letters, for example</text>
+      <text x="480" y="484" fill="#5b6b64" font-size="22">ق ك ج ش ل ن ر ت د ط</text>
+    </g>
+    <g>
+      <circle cx="660" cy="300" r="62" fill="#23825f"/>
+      <text x="660" y="296" fill="#fff" font-weight="700">4</text>
+      <text x="660" y="322" fill="#e8c66a" font-size="16">Ash-Shafatan</text>
+      <text x="660" y="400" fill="#0f3d2e" font-weight="700">Lips</text>
+      <text x="660" y="456" fill="#5b6b64" font-size="16">4 letters</text>
+      <text x="660" y="484" fill="#5b6b64" font-size="22">ف ب م و</text>
+    </g>
+    <g>
+      <circle cx="840" cy="300" r="62" fill="#cca72f"/>
+      <text x="840" y="296" fill="#0f3d2e" font-weight="700">5</text>
+      <text x="840" y="322" fill="#0f3d2e" font-size="16">Al-Khayshum</text>
+      <text x="840" y="400" fill="#0f3d2e" font-weight="700">Nose</text>
+      <text x="840" y="456" fill="#5b6b64" font-size="16">Ghunnah (nasal sound)</text>
+      <text x="840" y="484" fill="#5b6b64" font-size="22">نّ  مّ</text>
+    </g>
+  </g>
+  <g font-size="16" fill="#5b6b64" text-anchor="middle">
+    <text x="210" y="160">deep inside</text>
+    <path d="M150 172 H 810" stroke="#5b6b64" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+    <text x="750" y="160">towards the front</text>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6b64"/>
+    </marker>
+  </defs>
+</svg>

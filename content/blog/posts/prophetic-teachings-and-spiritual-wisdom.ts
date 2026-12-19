@@ -1,9 +1,10 @@
 import type { BlogPost } from "../types";
 
-const slug = "prophetic-teachings-and-spiritual-wisdom-hadiths-of-the-prophet-muhammad-ﷺ-and-a";
+const slug = "prophetic-teachings-and-spiritual-wisdom";
 
 export const propheticTeachingsAndSpiritualWisdom: BlogPost = {
   slug,
+  previousSlugs: ["prophetic-teachings-and-spiritual-wisdom-hadiths-of-the-prophet-muhammad-ﷺ-and-a"],
   legacyId: "cmwtern3d0001id084m1f9ldb",
   title: "Prophetic Teachings and Spiritual Wisdom: Hadiths of the Prophet Muhammad ﷺ and Advices of Hakim al-Ummah",
   excerpt:
@@ -13,7 +14,7 @@ export const propheticTeachingsAndSpiritualWisdom: BlogPost = {
   updatedAt: "2026-11-24T13:10:24.245Z",
   featuredOnHomepage: true,
   featuredAt: "2026-11-24T13:10:24.244Z",
-  coverImage: { src: "/blog/prophetic-teachings-and-spiritual-wisdom/cover.webp", alt: "", width: 1200, height: 675 },
+  coverImage: { src: "/blog/prophetic-teachings-and-spiritual-wisdom/cover.webp", alt: "Cover: Prophetic Teachings and Spiritual Wisdom, hadiths of Prophet Muhammad ﷺ and advice of Hakim al-Ummah", width: 1200, height: 675 },
   body: `
 ## Hadiths of the Prophet (Allah bless him and give him peace)
 

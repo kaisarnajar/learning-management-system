@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { notifyIndexNow } from "@/services/indexnow";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/services/auth-actions";
 import { deleteUpload } from "@/services/uploads";
@@ -81,7 +82,7 @@ export async function createCourse(formData: FormData) {
       throw new ActionError(featured.error);
     }
 
-    await createWithUniqueSlug(
+    const created = await createWithUniqueSlug(
       title,
       async (slug) => Boolean(await withDbErrorHandling(() => prisma.course.findUnique({ where: { id: slug } }), "Database operation failed")),
       (id) => withDbErrorHandling(() => prisma.course.create({ data: { id, title, ...courseData, ...featured } }), "Database operation failed"),
@@ -93,6 +94,7 @@ export async function createCourse(formData: FormData) {
     revalidatePublicContent();
     revalidatePath("/courses");
     revalidatePath("/admin/courses");
+    if (courseData.status !== "DRAFT") notifyIndexNow([`/courses/${created.id}`, "/courses"]);
     redirect("/admin/courses?created=1");
   }, "/admin/courses/new", "creating course");
 }
@@ -164,6 +166,7 @@ export async function updateCourse(id: string, formData: FormData) {
     revalidatePath(`/admin/courses/${id}/students`);
     revalidatePath("/admin/enrollments");
     revalidatePath("/profile/courses");
+    notifyIndexNow([`/courses/${id}`, "/courses"]);
     redirect(`/admin/courses?saved=1`);
   }, `/admin/courses/${id}/edit`, "updating course");
 }
@@ -245,6 +248,7 @@ export async function deleteCourse(id: string) {
     revalidatePublicContent();
     revalidatePath("/courses");
     revalidatePath("/admin/courses");
+    notifyIndexNow([`/courses/${id}`, "/courses"]);
     redirect("/admin/courses?deleted=1");
   }, "/admin/courses", "deleting course");
 }

@@ -37,7 +37,7 @@ const supervisors = [
 const baseUrl = BRAND_CONFIG.websiteUrl.replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "About Us | Authentic Online Islamic Education",
+  title: "About Us: Online Quran Academy in Kashmir Since 2022",
   description:
     `Learn about ${BRAND_CONFIG.name}, our mission, qualified scholars, Sunni Islamic education values, and online learning infrastructure.`,
   alternates: {
@@ -102,6 +102,33 @@ export default async function AboutPage() {
     <>
       {/* Hero Section */}
       <PageHero tall title="Our Story" description={<>{BRAND_CONFIG.organizationName} is a non-profit Sunni Islamic media and educational organization based in Jammu & Kashmir, South Asia. Established with the objective of spreading the authentic teachings of Islam, {BRAND_CONFIG.organizationName} strives to convey the message of the Holy Qur&apos;an and Sunnah to people across the globe through education, media, publications, and community engagement.</>} />
+
+      {/* At a glance: short facts that people, search engines and AI assistants quote. */}
+      <section aria-labelledby="at-a-glance" className="border-b border-border bg-surface py-12">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2 id="at-a-glance" className={`${sourceSerif.className} text-center text-2xl font-semibold text-foreground`}>
+            {BRAND_CONFIG.name} at a glance
+          </h2>
+          {/* TODO(owner): add the number of teachers once confirmed. */}
+          <dl className="mt-8 grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
+            {[
+              { label: "Founded", value: String(BRAND_CONFIG.foundingYear) },
+              { label: "Students enrolled", value: "400+" },
+              { label: "Based in", value: "Tangmarg, Kashmir" },
+              { label: "Classes", value: "Live on Google Meet" },
+              { label: "Languages", value: BRAND_CONFIG.teachingLanguages.join(", ") },
+              { label: "Class size", value: "Small groups or one-to-one" },
+              { label: "Female teachers", value: "Available" },
+              { label: "Certificate", value: "On completion" },
+            ].map((fact) => (
+              <div key={fact.label} className="card-elevated rounded-lg p-4">
+                <dt className="text-xs font-semibold uppercase tracking-wide text-gold">{fact.label}</dt>
+                <dd className="mt-1 text-sm font-medium text-foreground">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       {/* Vision & Mission */}
       <section className="bg-surface py-20 sm:py-24">

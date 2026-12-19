@@ -113,7 +113,7 @@ export default async function AboutPage() {
           <dl className="mt-8 grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
             {[
               { label: "Founded", value: String(BRAND_CONFIG.foundingYear) },
-              { label: "Students enrolled", value: "400+" },
+              { label: "Students enrolled", value: "450+" },
               { label: "Based in", value: "Tangmarg, Kashmir" },
               { label: "Classes", value: "Live on Google Meet" },
               { label: "Languages", value: BRAND_CONFIG.teachingLanguages.join(", ") },
@@ -252,7 +252,7 @@ export default async function AboutPage() {
                 <li>Youth Development Programs</li>
                 <li>Specialized Islamic Courses</li>
               </ul>
-              <p className="mt-4 text-sm font-medium text-primary">Alhamdulillah, over 400 students have enrolled in various courses.</p>
+              <p className="mt-4 text-sm font-medium text-primary">Alhamdulillah, over 450 students have enrolled in various courses.</p>
             </div>
 
             {/* Events & Community */}

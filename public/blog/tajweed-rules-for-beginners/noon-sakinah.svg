@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Helvetica, Arial, sans-serif">
+  <title>The four rules of Noon Sakinah and Tanween: Izhar, Idgham, Iqlab and Ikhfa</title>
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text x="480" y="50" text-anchor="middle" font-size="30" font-weight="700" fill="#0f3d2e">Noon Sakinah ( نْ ) and Tanween: 4 rules</text>
+  <text x="480" y="84" text-anchor="middle" font-size="18" fill="#5b6b64">Look at the letter that comes next; it decides the rule</text>
+  <rect x="380" y="110" width="200" height="56" rx="28" fill="#0f3d2e"/>
+  <text x="480" y="146" text-anchor="middle" font-size="22" fill="#ffffff" font-weight="700">Next letter is…</text>
+  <g stroke="#cca72f" stroke-width="3" fill="none">
+    <path d="M480 166 V 196 H 135 V 226"/>
+    <path d="M480 196 H 365 V 226"/>
+    <path d="M480 196 H 595 V 226"/>
+    <path d="M480 196 H 825 V 226"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="30" y="226" width="210" height="340" rx="16" fill="#eef6f2" stroke="#145a43" stroke-width="2"/>
+    <text x="135" y="266" font-size="24" font-weight="700" fill="#0f3d2e">1. Izhar</text>
+    <text x="135" y="294" font-size="16" fill="#5b6b64">Say the noon clearly</text>
+    <text x="135" y="350" font-size="30" fill="#0f3d2e">ء ه ع</text>
+    <text x="135" y="392" font-size="30" fill="#0f3d2e">ح غ خ</text>
+    <text x="135" y="432" font-size="15" fill="#5b6b64">the 6 throat letters</text>
+    <text x="135" y="490" font-size="16" fill="#0f3d2e">No ghunnah</text>
+    <text x="135" y="530" font-size="24" fill="#145a43">مِنْ هَادٍ</text>
+
+    <rect x="260" y="226" width="210" height="340" rx="16" fill="#eef6f2" stroke="#145a43" stroke-width="2"/>
+    <text x="365" y="266" font-size="24" font-weight="700" fill="#0f3d2e">2. Idgham</text>
+    <text x="365" y="294" font-size="16" fill="#5b6b64">Merge into the next letter</text>
+    <text x="365" y="350" font-size="30" fill="#0f3d2e">ي ن م و</text>
+    <text x="365" y="378" font-size="15" fill="#5b6b64">with ghunnah</text>
+    <text x="365" y="426" font-size="30" fill="#0f3d2e">ل ر</text>
+    <text x="365" y="454" font-size="15" fill="#5b6b64">without ghunnah</text>
+    <text x="365" y="490" font-size="16" fill="#0f3d2e">Letters of يَرْمَلُون</text>
+    <text x="365" y="530" font-size="24" fill="#145a43">مَن يَقُولُ</text>
+
+    <rect x="490" y="226" width="210" height="340" rx="16" fill="#eef6f2" stroke="#145a43" stroke-width="2"/>
+    <text x="595" y="266" font-size="24" font-weight="700" fill="#0f3d2e">3. Iqlab</text>
+    <text x="595" y="294" font-size="16" fill="#5b6b64">Change noon to a meem</text>
+    <text x="595" y="370" font-size="44" fill="#0f3d2e">ب</text>
+    <text x="595" y="432" font-size="15" fill="#5b6b64">one letter only</text>
+    <text x="595" y="490" font-size="16" fill="#0f3d2e">With ghunnah</text>
+    <text x="595" y="530" font-size="24" fill="#145a43">مِنۢ بَعْدِ</text>
+
+    <rect x="720" y="226" width="210" height="340" rx="16" fill="#eef6f2" stroke="#145a43" stroke-width="2"/>
+    <text x="825" y="266" font-size="24" font-weight="700" fill="#0f3d2e">4. Ikhfa</text>
+    <text x="825" y="294" font-size="16" fill="#5b6b64">Hide the noon in the nose</text>
+    <text x="825" y="350" font-size="22" fill="#0f3d2e">ت ث ج د ذ ز س</text>
+    <text x="825" y="388" font-size="22" fill="#0f3d2e">ش ص ض ط ظ ف ق ك</text>
+    <text x="825" y="432" font-size="15" fill="#5b6b64">the other 15 letters</text>
+    <text x="825" y="490" font-size="16" fill="#0f3d2e">With ghunnah</text>
+    <text x="825" y="530" font-size="24" fill="#145a43">مِن قَبْلُ</text>
+  </g>
+</svg>

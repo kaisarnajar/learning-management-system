@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Helvetica, Arial, sans-serif">
+  <title>Years needed to memorize all 604 pages of the Quran at different daily amounts, studying six days a week</title>
+  <rect width="960" height="470" fill="#ffffff"/>
+  <text x="480" y="50" text-anchor="middle" font-size="30" font-weight="700" fill="#0f3d2e">How long to memorize 604 pages?</text>
+  <text x="480" y="84" text-anchor="middle" font-size="18" fill="#5b6b64">New lesson (Sabaq) 6 days a week, before extra time for revision</text>
+  <line x1="330" y1="115" x2="330" y2="420" stroke="#e3ebe7"/>
+  <text x="330" y="445" text-anchor="middle" font-size="15" fill="#5b6b64">0 yr</text>
+  <line x1="422" y1="115" x2="422" y2="420" stroke="#e3ebe7"/>
+  <text x="422" y="445" text-anchor="middle" font-size="15" fill="#5b6b64">1 yr</text>
+  <line x1="513" y1="115" x2="513" y2="420" stroke="#e3ebe7"/>
+  <text x="513" y="445" text-anchor="middle" font-size="15" fill="#5b6b64">2 yr</text>
+  <line x1="605" y1="115" x2="605" y2="420" stroke="#e3ebe7"/>
+  <text x="605" y="445" text-anchor="middle" font-size="15" fill="#5b6b64">3 yr</text>
+  <line x1="697" y1="115" x2="697" y2="420" stroke="#e3ebe7"/>
+  <text x="697" y="445" text-anchor="middle" font-size="15" fill="#5b6b64">4 yr</text>
+  <line x1="788" y1="115" x2="788" y2="420" stroke="#e3ebe7"/>
+  <text x="788" y="445" text-anchor="middle" font-size="15" fill="#5b6b64">5 yr</text>
+  <line x1="880" y1="115" x2="880" y2="420" stroke="#e3ebe7"/>
+  <text x="880" y="445" text-anchor="middle" font-size="15" fill="#5b6b64">6 yr</text>
+  <text x="310" y="158" text-anchor="end" font-size="19" font-weight="700" fill="#0f3d2e">5 lines a day (1/3 page)</text>
+  <rect x="330" y="130" width="532" height="42" rx="6" fill="#cca72f"/>
+  <text x="850" y="158" text-anchor="end" font-size="18" font-weight="700" fill="#ffffff">about 5.8 years</text>
+  <text x="310" y="230" text-anchor="end" font-size="19" font-weight="700" fill="#0f3d2e">Half a page a day</text>
+  <rect x="330" y="202" width="355" height="42" rx="6" fill="#23825f"/>
+  <text x="697" y="230" text-anchor="start" font-size="18" font-weight="700" fill="#0f3d2e">about 3.9 years</text>
+  <text x="310" y="302" text-anchor="end" font-size="19" font-weight="700" fill="#0f3d2e">1 page a day</text>
+  <rect x="330" y="274" width="177" height="42" rx="6" fill="#145a43"/>
+  <text x="519" y="302" text-anchor="start" font-size="18" font-weight="700" fill="#0f3d2e">about 1.9 years</text>
+  <text x="310" y="374" text-anchor="end" font-size="19" font-weight="700" fill="#0f3d2e">2 pages a day</text>
+  <rect x="330" y="346" width="89" height="42" rx="6" fill="#0f3d2e"/>
+  <text x="431" y="374" text-anchor="start" font-size="18" font-weight="700" fill="#0f3d2e">about 1 year</text>
+</svg>

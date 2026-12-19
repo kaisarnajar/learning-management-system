@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Helvetica, Arial, sans-serif">
+  <title>How long to stretch each common type of Madd, in counts</title>
+  <rect width="960" height="470" fill="#ffffff"/>
+  <text x="480" y="50" text-anchor="middle" font-size="30" font-weight="700" fill="#0f3d2e">How long to stretch: Madd in counts</text>
+  <text x="480" y="84" text-anchor="middle" font-size="18" fill="#5b6b64">One count is about the time it takes to fold or unfold one finger (recitation of Hafs)</text>
+  <g stroke="#d9e4df" stroke-width="1">
+    <line x1="360" y1="110" x2="360" y2="430"/><line x1="440" y1="110" x2="440" y2="430"/>
+    <line x1="520" y1="110" x2="520" y2="430"/><line x1="600" y1="110" x2="600" y2="430"/>
+    <line x1="680" y1="110" x2="680" y2="430"/><line x1="760" y1="110" x2="760" y2="430"/>
+    <line x1="840" y1="110" x2="840" y2="430"/>
+  </g>
+  <g font-size="19">
+    <text x="40" y="150" fill="#0f3d2e" font-weight="700">Natural Madd (Tabi'i)</text>
+    <text x="40" y="174" fill="#5b6b64" font-size="15">a long vowel with nothing after it</text>
+    <rect x="360" y="128" width="160" height="36" rx="6" fill="#145a43"/>
+    <text x="540" y="153" fill="#0f3d2e" font-weight="700">2 counts</text>
+
+    <text x="40" y="230" fill="#0f3d2e" font-weight="700">Connected (Muttasil)</text>
+    <text x="40" y="254" fill="#5b6b64" font-size="15">hamzah after the Madd, same word</text>
+    <rect x="360" y="208" width="320" height="36" rx="6" fill="#1b6e52"/>
+    <rect x="680" y="208" width="80" height="36" rx="6" fill="#1b6e52" opacity="0.45"/>
+    <text x="780" y="233" fill="#0f3d2e" font-weight="700">4 or 5</text>
+
+    <text x="40" y="310" fill="#0f3d2e" font-weight="700">Separated (Munfasil)</text>
+    <text x="40" y="334" fill="#5b6b64" font-size="15">hamzah at the start of the next word</text>
+    <rect x="360" y="288" width="320" height="36" rx="6" fill="#23825f"/>
+    <rect x="680" y="288" width="80" height="36" rx="6" fill="#23825f" opacity="0.45"/>
+    <text x="780" y="313" fill="#0f3d2e" font-weight="700">4 or 5</text>
+
+    <text x="40" y="390" fill="#0f3d2e" font-weight="700">Necessary (Lazim)</text>
+    <text x="40" y="414" fill="#5b6b64" font-size="15">a sukoon or shaddah after the Madd</text>
+    <rect x="360" y="368" width="480" height="36" rx="6" fill="#cca72f"/>
+    <text x="860" y="393" fill="#0f3d2e" font-weight="700">6</text>
+  </g>
+  <g font-size="14" fill="#5b6b64" text-anchor="middle">
+    <text x="400" y="452">1</text><text x="480" y="452">2</text><text x="560" y="452">3</text>
+    <text x="640" y="452">4</text><text x="720" y="452">5</text><text x="800" y="452">6</text>
+  </g>
+</svg>

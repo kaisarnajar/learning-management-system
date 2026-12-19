@@ -5,9 +5,14 @@ import { BLOG_POSTS } from "@/content/blog";
 import { blogBodyHtml, blogPostAppId, blogPostForApp, getBlogPostByAppId } from "@/services/blog-api";
 import { sanitizeRichText } from "@/services/rich-text";
 
-/** The website's rendering of a post body, without the wrapping div. */
+/**
+ * The website's rendering of a post body, without the wrapping div and
+ * without the <link rel="preload"> tags React puts first for a post's images.
+ */
 function websiteHtml(markdown: string): string {
-  return renderToStaticMarkup(<BlogMarkdown markdown={markdown} />).replace(/^<div[^>]*>|<\/div>$/g, "");
+  return renderToStaticMarkup(<BlogMarkdown markdown={markdown} />)
+    .replace(/^(?:<link [^>]*>)+/, "")
+    .replace(/^<div[^>]*>|<\/div>$/g, "");
 }
 
 describe("blog posts for the app", () => {

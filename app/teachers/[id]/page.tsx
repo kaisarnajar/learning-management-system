@@ -8,6 +8,9 @@ import { Pagination } from "@/components/shared/Pagination";
 import { getPublicCoursesByTeacherIdPaginated } from "@/services/courses";
 import { GRID_PAGE_SIZE, clampPage, parsePaginationParams } from "@/utils/pagination";
 import { getPublishedTeacherById } from "@/services/teachers";
+import { BRAND_CONFIG } from "@/config/brand";
+import { JsonLd } from "@/components/site/JsonLd";
+import { getBreadcrumbSchema, getTeacherSchema, toMetaDescription } from "@/services/seo-schema";
 
 type TeacherPageProps = {
   params: Promise<{ id: string }>;
@@ -18,9 +21,15 @@ export async function generateMetadata({ params }: TeacherPageProps): Promise<Me
   const { id } = await params;
   const teacher = await getPublishedTeacherById(id);
   if (!teacher) return { title: "Instructor not found" };
+  const title = `${teacher.name} – ${teacher.specialization}`;
+  const description = toMetaDescription(
+    `${teacher.name} (${teacher.specialization}) teaches live online classes at ${BRAND_CONFIG.name}. ${teacher.bio ?? ""}`,
+  );
   return {
-    title: teacher.name,
-    description: teacher.specialization,
+    title,
+    description,
+    alternates: { canonical: `/teachers/${teacher.id}` },
+    openGraph: { title, description, url: `/teachers/${teacher.id}`, type: "profile" },
   };
 }
 
@@ -43,6 +52,16 @@ export default async function TeacherPage({ params, searchParams }: TeacherPageP
 
   return (
     <Section>
+      <JsonLd
+        data={[
+          getTeacherSchema(teacher),
+          getBreadcrumbSchema([
+            { name: "Home", url: "/" },
+            { name: "Teachers", url: "/teachers" },
+            { name: teacher.name, url: `/teachers/${teacher.id}` },
+          ]),
+        ]}
+      />
       <Link href="/teachers" className="text-sm font-medium text-gold hover:underline">
         ← All teachers
       </Link>

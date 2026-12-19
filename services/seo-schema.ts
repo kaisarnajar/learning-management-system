@@ -362,3 +362,27 @@ export function getWebSiteSchema() {
     publisher: { "@id": `${url}/#organization` },
   };
 }
+
+export interface TeacherSchemaParams {
+  id: string;
+  name: string;
+  specialization: string;
+  bio?: string | null;
+  imageUrl?: string | null;
+}
+
+/** Person markup for a public teacher profile, tied to the academy. */
+export function getTeacherSchema(teacher: TeacherSchemaParams) {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${url}/teachers/${teacher.id}#person`,
+    name: teacher.name,
+    url: `${url}/teachers/${teacher.id}`,
+    jobTitle: teacher.specialization,
+    ...(teacher.bio ? { description: toMetaDescription(teacher.bio, 300) } : {}),
+    ...(teacher.imageUrl ? { image: absoluteUrl(teacher.imageUrl) } : {}),
+    worksFor: { "@id": `${url}/#organization`, "@type": "EducationalOrganization", name: BRAND_CONFIG.name },
+  };
+}

@@ -98,9 +98,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }));
 
+    // Published teacher profiles
+    const teachers = await prisma.teacher.findMany({
+      where: { published: true },
+      select: { id: true, updatedAt: true },
+    });
+
+    const teacherRoutes: MetadataRoute.Sitemap = teachers.map((teacher) => ({
+      url: `${baseUrl}/teachers/${teacher.id}`,
+      lastModified: teacher.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }));
+
     return [
       ...staticRoutes,
       ...courseRoutes,
+      ...teacherRoutes,
       ...blogRoutes,
       ...bookRoutes,
       ...fatwaRoutes,

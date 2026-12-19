@@ -241,7 +241,8 @@ export function getBookSchema(book: BookSchemaParams) {
 }
 
 /**
- * FAQPage / Fatwa Schema generator
+ * QAPage for a fatwa: one question with one accepted answer from the academy.
+ * (FAQPage is for questions the site itself writes; a submitted question is a QAPage.)
  */
 export interface FatwaSchemaParams {
   id: string;
@@ -249,27 +250,38 @@ export interface FatwaSchemaParams {
   question: string;
   answer: string;
   category?: string;
+  askedAt?: Date | string | null;
+  answeredAt?: Date | string | null;
 }
 
 export function getFatwaSchema(fatwa: FatwaSchemaParams) {
   const baseUrl = BRAND_CONFIG.websiteUrl.replace(/\/$/, "");
   const fatwaUrl = `${baseUrl}/fatwa/${fatwa.id}`;
+  const organization = { "@type": "Organization", "@id": `${baseUrl}/#organization`, name: BRAND_CONFIG.name, url: baseUrl };
+  const askedAt = fatwa.askedAt ? new Date(fatwa.askedAt).toISOString() : undefined;
+  const answeredAt = fatwa.answeredAt ? new Date(fatwa.answeredAt).toISOString() : askedAt;
 
   return {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: stripHtml(fatwa.title).slice(0, 300),
-        text: stripHtml(fatwa.question).slice(0, 2000),
-        url: fatwaUrl,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: stripHtml(fatwa.answer).slice(0, 5000),
-        },
+    "@type": "QAPage",
+    url: fatwaUrl,
+    ...(fatwa.category ? { about: fatwa.category } : {}),
+    mainEntity: {
+      "@type": "Question",
+      name: stripHtml(fatwa.title).slice(0, 300),
+      text: stripHtml(fatwa.question).slice(0, 2000),
+      answerCount: 1,
+      ...(askedAt ? { datePublished: askedAt } : {}),
+      author: { "@type": "Person", name: "A questioner" },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: stripHtml(fatwa.answer).slice(0, 5000),
+        url: `${fatwaUrl}#answer`,
+        upvoteCount: 0,
+        ...(answeredAt ? { datePublished: answeredAt } : {}),
+        author: organization,
       },
-    ],
+    },
   };
 }
 

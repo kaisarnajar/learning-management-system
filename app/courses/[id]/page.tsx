@@ -20,7 +20,8 @@ import { isUserProfileComplete } from "@/services/profile";
 
 import { BRAND_CONFIG } from "@/config/brand";
 import { JsonLd } from "@/components/site/JsonLd";
-import { getCourseSchema, getBreadcrumbSchema } from "@/services/seo-schema";
+import { getCourseSchema, getBreadcrumbSchema, toMetaDescription } from "@/services/seo-schema";
+import { CourseKeyFacts } from "@/components/courses/CourseKeyFacts";
 
 type CoursePageProps = {
   params: Promise<{ id: string }>;
@@ -35,17 +36,20 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
 
   const baseUrl = BRAND_CONFIG.websiteUrl.replace(/\/$/, "");
   const courseUrl = `${baseUrl}/courses/${course.id}`;
-  const description = course.description.slice(0, 160);
+  const description = toMetaDescription(
+    `${course.title}: live online ${course.category} course on Google Meet. ${course.level} level, ${course.duration}, starts ${course.startDate}. ${course.description}`,
+  );
+  const title = `${course.title} – Online ${course.category} Course`;
 
   return {
-    title: course.title,
+    title,
     description: description,
     alternates: {
       canonical: courseUrl,
     },
     ...(hidden ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
-      title: `${course.title} | ${BRAND_CONFIG.name}`,
+      title: `${title} | ${BRAND_CONFIG.name}`,
       description: description,
       url: courseUrl,
       siteName: BRAND_CONFIG.name,
@@ -59,7 +63,7 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
     },
     twitter: {
       card: "summary_large_image",
-      title: course.title,
+      title,
       description: description,
       images: [BRAND_CONFIG.seo.openGraphImage],
     },
@@ -94,7 +98,10 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
     duration: course.duration,
     priceInrPaise: course.priceInrPaise,
     monthlyFeeInrPaise: course.monthlyFeeInrPaise,
+    feeFrequency: course.feeFrequency,
+    status: course.status,
     teacherName: course.teacher?.name,
+    teacherId: course.teacher?.id,
   });
 
   const breadcrumbSchema = getBreadcrumbSchema([
@@ -130,12 +137,16 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
         <p className="mt-2 text-sm text-muted">Starts: {course.startDate}</p>
         <CourseDurationDisplay duration={course.duration} className="mt-1" />
 
-        <p className="mt-6 whitespace-pre-wrap text-base leading-relaxed text-muted">{course.description}</p>
+        <CourseKeyFacts course={course} />
 
+        <h2 className="mt-8 text-lg font-semibold text-foreground">About this course</h2>
+        <p className="mt-3 whitespace-pre-wrap text-base leading-relaxed text-muted">{course.description}</p>
+
+        <h2 className="mt-8 text-lg font-semibold text-foreground">Your teacher</h2>
         <CourseTeacherInfo teacher={course.teacher} />
 
         <div className="mt-6 rounded-lg border border-border bg-background/40 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gold">Fees</p>
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-gold">Fees and enrollment</h2>
           <CoursePricingDisplay course={course} className="mt-2" />
           <p className="mt-3 text-xs text-muted">
             Fees are set by the academy for each course. Paid courses require an enrollment fee before

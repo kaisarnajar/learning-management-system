@@ -13,22 +13,118 @@ export interface CourseSchemaParams {
   duration?: string;
   priceInrPaise?: number;
   monthlyFeeInrPaise?: number;
+  /** FeeFrequency of the recurring fee; MONTHLY when absent. */
+  feeFrequency?: string | null;
+  /** CourseStatus; decides the offer's availability. */
+  status?: string;
   imageUrl?: string;
   teacherName?: string;
+  teacherId?: string;
+}
+
+const RECURRING_FEE_DURATION: Record<string, { value: number; unit: string } | undefined> = {
+  MONTHLY: { value: 1, unit: "MON" },
+  EVERY_3_MONTHS: { value: 3, unit: "MON" },
+  EVERY_6_MONTHS: { value: 6, unit: "MON" },
+  YEARLY: { value: 1, unit: "ANN" },
+};
+
+/** "6 months", "1 Year", "12 weeks" → an ISO 8601 duration (P6M, P1Y, P12W); null otherwise. */
+export function toIsoDuration(duration?: string | null): string | null {
+  const match = duration?.trim().match(/^(\d+)\s*(day|week|month|year)s?$/i);
+  if (!match) return null;
+  const unit = { day: "D", week: "W", month: "M", year: "Y" }[match[2].toLowerCase() as "day" | "week" | "month" | "year"];
+  return `P${match[1]}${unit}`;
+}
+
+function courseAvailability(status?: string): string {
+  if (status === "COMING_SOON") return "https://schema.org/PreOrder";
+  if (status === "PUBLISHED" || status === "ONGOING" || !status) return "https://schema.org/InStock";
+  return "https://schema.org/Discontinued";
+}
+
+/** Plain text from a course description written as loose Markdown. */
+export function plainTextFromMarkdown(text: string): string {
+  return text
+    .replace(/^\s*-{3,}\s*$/gm, " ")
+    .replace(/^\s{0,3}#{1,6}\s*/gm, "")
+    .replace(/^\s*[-*•]\s+/gm, "")
+    .replace(/[*_`>]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** A meta description: plain text cut on a word boundary, at most `max` characters. */
+export function toMetaDescription(text: string, max = 158): string {
+  const plain = plainTextFromMarkdown(text);
+  if (plain.length <= max) return plain;
+  const cut = plain.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.\-–—]+$/, "")}…`;
 }
 
 export function getCourseSchema(course: CourseSchemaParams) {
   const baseUrl = BRAND_CONFIG.websiteUrl.replace(/\/$/, "");
   const courseUrl = `${baseUrl}/courses/${course.id}`;
-  const price = (course.priceInrPaise ?? course.monthlyFeeInrPaise ?? 0) / 100;
+  const enrollmentFee = (course.priceInrPaise ?? 0) / 100;
+  const recurringFee = (course.monthlyFeeInrPaise ?? 0) / 100;
+  const frequency = course.feeFrequency ?? "MONTHLY";
+  const recurring = RECURRING_FEE_DURATION[frequency];
+  const availability = courseAvailability(course.status);
+
+  const offers: Record<string, unknown>[] = [];
+  if (recurringFee > 0) {
+    offers.push({
+      "@type": "Offer",
+      category: "Paid",
+      name: frequency === "ONE_TIME" ? "Course fee" : "Tuition fee",
+      price: recurringFee.toString(),
+      priceCurrency: "INR",
+      url: courseUrl,
+      availability,
+      ...(recurring
+        ? {
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: recurringFee.toString(),
+              priceCurrency: "INR",
+              referenceQuantity: { "@type": "QuantitativeValue", value: recurring.value, unitCode: recurring.unit },
+            },
+          }
+        : {}),
+    });
+  }
+  if (enrollmentFee > 0) {
+    offers.push({
+      "@type": "Offer",
+      category: "Paid",
+      name: "Enrollment fee",
+      price: enrollmentFee.toString(),
+      priceCurrency: "INR",
+      url: courseUrl,
+      availability,
+    });
+  }
+  if (!offers.length) {
+    offers.push({ "@type": "Offer", category: "Free", price: "0", priceCurrency: "INR", url: courseUrl, availability });
+  }
+
+  const instructor = course.teacherName
+    ? {
+        "@type": "Person",
+        name: course.teacherName,
+        ...(course.teacherId ? { url: `${baseUrl}/teachers/${course.teacherId}` } : {}),
+      }
+    : undefined;
 
   return {
     "@context": "https://schema.org",
     "@type": "Course",
     name: course.title,
-    description: course.description,
+    description: toMetaDescription(course.description, 300),
     provider: {
       "@type": "EducationalOrganization",
+      "@id": `${baseUrl}/#organization`,
       name: BRAND_CONFIG.name,
       sameAs: baseUrl,
     },
@@ -36,22 +132,19 @@ export function getCourseSchema(course: CourseSchemaParams) {
     courseCode: course.id,
     educationalLevel: course.level || "All Levels",
     about: course.category || "Islamic Studies",
-    timeRequired: course.duration || undefined,
+    inLanguage: BRAND_CONFIG.teachingLanguages,
+    ...(toIsoDuration(course.duration) && { timeRequired: toIsoDuration(course.duration) }),
     ...(course.imageUrl && { image: course.imageUrl }),
-    ...(course.teacherName && {
-      instructor: {
-        "@type": "Person",
-        name: course.teacherName,
-      },
-    }),
-    offers: {
-      "@type": "Offer",
-      category: "Paid",
-      price: price.toString(),
-      priceCurrency: "INR",
-      url: courseUrl,
-      availability: "https://schema.org/InStock",
+    ...(instructor && { instructor }),
+    educationalCredentialAwarded: "Certificate of completion",
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "online",
+      location: { "@type": "VirtualLocation", name: "Google Meet" },
+      inLanguage: BRAND_CONFIG.teachingLanguages,
+      ...(instructor && { instructor }),
     },
+    offers: offers.length === 1 ? offers[0] : offers,
   };
 }
 

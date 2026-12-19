@@ -29,7 +29,14 @@ export async function generateMetadata({ params }: TeacherPageProps): Promise<Me
     title,
     description,
     alternates: { canonical: `/teachers/${teacher.id}` },
-    openGraph: { title, description, url: `/teachers/${teacher.id}`, type: "profile" },
+    openGraph: {
+      title,
+      description,
+      url: `/teachers/${teacher.id}`,
+      type: "profile",
+      images: [{ url: `/og/teacher/${teacher.id}.png`, width: 1200, height: 630, alt: teacher.name }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [`/og/teacher/${teacher.id}.png`] },
   };
 }
 

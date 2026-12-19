@@ -36,18 +36,13 @@ export async function generateMetadata({ params }: FatwaDetailPageProps): Promis
       url: fatwaUrl,
       siteName: BRAND_CONFIG.name,
       type: "article",
-      images: [
-        {
-          url: BRAND_CONFIG.seo.openGraphImage,
-          alt: fatwa.title,
-        },
-      ],
+      images: [{ url: `/og/fatwa/${fatwa.id}.png`, width: 1200, height: 630, alt: fatwa.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: fatwa.title,
       description: description,
-      images: [BRAND_CONFIG.seo.openGraphImage],
+      images: [`/og/fatwa/${fatwa.id}.png`],
     },
   };
 }

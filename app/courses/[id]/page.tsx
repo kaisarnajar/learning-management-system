@@ -54,18 +54,13 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
       url: courseUrl,
       siteName: BRAND_CONFIG.name,
       type: "website",
-      images: [
-        {
-          url: BRAND_CONFIG.seo.openGraphImage,
-          alt: course.title,
-        },
-      ],
+      images: [{ url: `/og/course/${course.id}.png`, width: 1200, height: 630, alt: course.title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: description,
-      images: [BRAND_CONFIG.seo.openGraphImage],
+      images: [`/og/course/${course.id}.png`],
     },
   };
 }

@@ -15,13 +15,13 @@ export function HomeHero() {
         <div className="min-w-0 max-w-2xl shrink-0">
 
           <h1 className={`${sourceSerif.className} text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl`}>
-            Master the Quran and <br className="hidden sm:block" />
-            <span className="text-[#95d3ba]">Islamic Sciences</span> <br className="hidden sm:block" />
-            with Excellence
+            Online Quran Classes <br className="hidden sm:block" />
+            <span className="text-[#95d3ba]">with Qualified</span> <br className="hidden sm:block" />
+            Teachers
           </h1>
           
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
-            Join {BRAND_CONFIG.name} to study Quran, Tajweed, Islamic Jurisprudence, Hadith, Arabic Language, and more with qualified teachers from anywhere in the world. Embark on a journey of spiritual and intellectual growth.
+            {BRAND_CONFIG.name} teaches Quran reading, Tajweed, Hifz, Arabic and Islamic studies in live online classes on Google Meet. Qualified teachers, including female teachers, guide kids and adults step by step, from Kashmir to students around the world.
           </p>
           
           <div className="mt-10">

@@ -90,7 +90,7 @@ export async function GET() {
     "## Optional",
     "",
     `- [Sitemap](${base}/sitemap.xml): every public URL`,
-    `- [Public API](${base}/api/v1/courses): JSON list of courses (also /api/v1/teachers, /api/v1/blog, /api/v1/fatwa)`,
+    `- [Public API (OpenAPI)](${base}/openapi.json): read-only JSON API for courses, teachers, blog posts, fatwas and the library`,
     "",
   );
 

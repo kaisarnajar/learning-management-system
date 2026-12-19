@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { BRAND_CONFIG } from "@/config/brand";
+import { JsonLd } from "@/components/site/JsonLd";
+import { getOrganizationSchema, getWebSiteSchema } from "@/services/seo-schema";
 import { HomeAnnouncements } from "@/components/home/HomeAnnouncements";
 import { ExperienceBanner } from "@/components/home/ExperienceBanner";
 import { HomeFatwa } from "@/components/home/HomeFatwa";
@@ -46,6 +48,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={[getOrganizationSchema(), getWebSiteSchema()]} />
       <HomeHero />
       <HeroWave />
       <FeatureCards />

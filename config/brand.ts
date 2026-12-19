@@ -70,11 +70,23 @@ export type BrandConfig = {
   documentNumbering: BrandDocumentNumbering;
   /** Prefix of student registration numbers, e.g. DQA2026-00042. */
   registrationPrefix: string;
+  /** Year the academy started teaching; used in structured data and About facts. */
+  foundingYear: number;
+  /** Languages classes are taught in. */
+  teachingLanguages: string[];
+  /** Postal address parts for structured data (Organization, LocalBusiness). */
+  postalAddress: {
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    postalCode: string;
+    addressCountry: string;
+  };
 };
 
 export const BRAND_CONFIG: BrandConfig = {
   name: "Darse Quran Academy",
-  arabicName: "دار القرآن الكريم", // Placeholder if we had one
+  arabicName: "أكاديمية درس القرآن",
   shortName: "DQA",
   organizationName: "Darse-Quran",
   websiteUrl: "https://darsequranacademy.com",
@@ -98,10 +110,12 @@ export const BRAND_CONFIG: BrandConfig = {
     address: "Treran Tangmarg, Baramulla J&K 193402",
   },
   
+  // TODO(owner): add the real profile URLs. Empty links are hidden in the
+  // footer and left out of the Organization structured data.
   social: {
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    youtube: "https://youtube.com",
+    facebook: "",
+    instagram: "",
+    youtube: "",
   },
   
   seo: {
@@ -128,4 +142,13 @@ export const BRAND_CONFIG: BrandConfig = {
     certificatePrefix: "DQA-CERT",
   },
   registrationPrefix: "DQA",
+  foundingYear: 2022,
+  teachingLanguages: ["English", "Urdu", "Kashmiri"],
+  postalAddress: {
+    streetAddress: "Treran, Tangmarg",
+    addressLocality: "Tangmarg",
+    addressRegion: "Jammu and Kashmir",
+    postalCode: "193402",
+    addressCountry: "IN",
+  },
 };

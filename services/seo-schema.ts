@@ -202,3 +202,70 @@ export function getBreadcrumbSchema(items: BreadcrumbItem[]) {
     })),
   };
 }
+
+function siteUrl(): string {
+  return BRAND_CONFIG.websiteUrl.replace(/\/$/, "");
+}
+
+/** Absolute URL for a site path (or an absolute URL unchanged). */
+export function absoluteUrl(path: string): string {
+  if (/^https?:\/\//.test(path)) return path;
+  return `${siteUrl()}${path.startsWith("/") ? "" : "/"}${path}`;
+}
+
+/** The academy's social profiles that are actually configured (for `sameAs`). */
+export function getSameAsProfiles(): string[] {
+  return Object.values(BRAND_CONFIG.social).filter((url): url is string => Boolean(url && /^https?:\/\//.test(url)));
+}
+
+export function getPostalAddressSchema() {
+  return { "@type": "PostalAddress", ...BRAND_CONFIG.postalAddress };
+}
+
+/**
+ * EducationalOrganization for the home page: who the academy is, where it is
+ * and how to reach it. Search engines and AI tools use it to identify the brand.
+ */
+export function getOrganizationSchema() {
+  const url = siteUrl();
+  const sameAs = getSameAsProfiles();
+  return {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "@id": `${url}/#organization`,
+    name: BRAND_CONFIG.name,
+    alternateName: [BRAND_CONFIG.shortName, BRAND_CONFIG.arabicName].filter(Boolean),
+    url,
+    logo: absoluteUrl(BRAND_CONFIG.assets.logoUrl),
+    image: absoluteUrl(BRAND_CONFIG.seo.openGraphImage),
+    description: BRAND_CONFIG.seo.defaultDescription,
+    foundingDate: String(BRAND_CONFIG.foundingYear),
+    email: BRAND_CONFIG.contact.email,
+    telephone: BRAND_CONFIG.contact.phone,
+    address: getPostalAddressSchema(),
+    areaServed: "Worldwide",
+    knowsLanguage: BRAND_CONFIG.teachingLanguages,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "admissions",
+      email: BRAND_CONFIG.contact.email,
+      telephone: BRAND_CONFIG.contact.phone,
+      availableLanguage: BRAND_CONFIG.teachingLanguages,
+    },
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+}
+
+export function getWebSiteSchema() {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${url}/#website`,
+    name: BRAND_CONFIG.name,
+    alternateName: BRAND_CONFIG.shortName,
+    url,
+    inLanguage: "en",
+    publisher: { "@id": `${url}/#organization` },
+  };
+}

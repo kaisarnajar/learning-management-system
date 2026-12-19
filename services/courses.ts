@@ -180,3 +180,28 @@ export const getCourseForViewer = cache(async (id: string, userId?: string): Pro
 });
 
 
+
+/** Every publicly listed course with the facts /llms.txt summarizes, newest first. */
+export async function listPublicCourseSummaries() {
+  return withDbErrorHandling(
+    () =>
+      prisma.course.findMany({
+        where: { status: { in: [...PUBLIC_COURSE_STATUSES] } },
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          startDate: true,
+          duration: true,
+          level: true,
+          category: true,
+          status: true,
+          monthlyFeeInrPaise: true,
+          feeFrequency: true,
+          teacher: { select: { name: true } },
+        },
+      }),
+    "Database operation failed",
+  );
+}

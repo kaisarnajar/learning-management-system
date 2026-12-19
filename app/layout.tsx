@@ -30,6 +30,7 @@ import { BRAND_CONFIG } from "@/config/brand";
 const isStaging = process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(BRAND_CONFIG.websiteUrl),
   title: {
     default: BRAND_CONFIG.seo.defaultTitle,
     template: BRAND_CONFIG.seo.titleTemplate,

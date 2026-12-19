@@ -16,6 +16,7 @@ export const revalidate = 3600;
 
 const PAGES: { path: string; title: string; note: string }[] = [
   { path: "/courses", title: "All courses", note: "every open course with fees, start dates and teachers" },
+  { path: "/faq", title: "FAQ", note: "classes, female teachers, languages, certificates, fees and enrollment" },
   { path: "/teachers", title: "Teachers", note: "profiles of the academy's teachers" },
   { path: "/about", title: "About the academy", note: "mission, history and contact details" },
   { path: "/blog", title: "Blog", note: "articles on the Quran, Hifz, Tajweed and Islamic history" },

@@ -25,6 +25,8 @@ const quickLinks = [
   { href: "/library", label: "Library" },
   { href: "/fatwa", label: "Fatwa" },
   { href: "/teachers", label: "Teachers" },
+  { href: "/learn", label: "What You Can Learn" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 const developerWhatsAppHref = buildWhatsAppHref(CREDITS_CONFIG.developer.whatsapp);

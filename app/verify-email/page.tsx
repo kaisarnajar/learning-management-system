@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { prisma } from "@/utils/prisma";
 import Link from "next/link";
 import { confirmEmailVerification } from "@/app/verify-email/actions";
 import { findVerificationToken } from "@/services/tokens";
 import { SessionRefresh } from "@/components/auth/SessionRefresh";
+
+export const metadata: Metadata = {
+  title: "Verify Email",
+  robots: { index: false, follow: false },
+};
 
 type PageProps = {
   searchParams: Promise<{ token?: string; verified?: string; error?: string }>;

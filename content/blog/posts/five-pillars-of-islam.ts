@@ -13,7 +13,7 @@ export const fivePillarsOfIslam: BlogPost = {
   updatedAt: "2026-11-26T11:01:27.832Z",
   featuredOnHomepage: false,
   featuredAt: null,
-  coverImage: { src: "/blog/five-pillars-of-islam/cover.webp", alt: "", width: 1200, height: 675 },
+  coverImage: { src: "/blog/five-pillars-of-islam/cover.webp", alt: "Cover: The Divine Wisdom Behind the Five Pillars of Islam, with an open Quran and icons for Shahadah, Salah, Zakah, Sawm and Hajj", width: 1200, height: 675 },
   body: `
 *By Talib Ul Islam —Hifz & Tajweed Instructor, Darse Quran Academy*
 

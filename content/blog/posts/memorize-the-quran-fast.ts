@@ -13,7 +13,7 @@ export const memorizeTheQuranFast: BlogPost = {
   updatedAt: "2026-11-25T09:03:28.779Z",
   featuredOnHomepage: false,
   featuredAt: null,
-  coverImage: { src: "/blog/memorize-the-quran-fast/cover.webp", alt: "", width: 1200, height: 675 },
+  coverImage: { src: "/blog/memorize-the-quran-fast/cover.webp", alt: "Cover: How to Memorize the Quran Fast Without Forgetting, a step-by-step method, with an open Quran on a stand", width: 1200, height: 675 },
   body: `
 *By Talib Ul Islam — Hifz & Tajweed Instructor, Darse Quran Academy*
 

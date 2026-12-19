@@ -13,7 +13,7 @@ export const propheticTeachingsAndSpiritualWisdom: BlogPost = {
   updatedAt: "2026-11-24T13:10:24.245Z",
   featuredOnHomepage: true,
   featuredAt: "2026-11-24T13:10:24.244Z",
-  coverImage: { src: "/blog/prophetic-teachings-and-spiritual-wisdom/cover.webp", alt: "", width: 1200, height: 675 },
+  coverImage: { src: "/blog/prophetic-teachings-and-spiritual-wisdom/cover.webp", alt: "Cover: Prophetic Teachings and Spiritual Wisdom, hadiths of Prophet Muhammad ﷺ and advice of Hakim al-Ummah", width: 1200, height: 675 },
   body: `
 ## Hadiths of the Prophet (Allah bless him and give him peace)
 

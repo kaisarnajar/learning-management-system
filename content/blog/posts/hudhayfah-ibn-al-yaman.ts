@@ -13,7 +13,7 @@ export const hudhayfahIbnAlYaman: BlogPost = {
   updatedAt: "2026-07-02T18:50:03.881Z",
   featuredOnHomepage: true,
   featuredAt: "2026-07-02T18:50:03.880Z",
-  coverImage: { src: "/blog/hudhayfah-ibn-al-yaman/cover.webp", alt: "", width: 1200, height: 800 },
+  coverImage: { src: "/blog/hudhayfah-ibn-al-yaman/cover.webp", alt: "Cover: the name Hudhayfah ibn al-Yaman in Urdu calligraphy on a scroll, with Madinah at sunset", width: 1200, height: 800 },
   body: `
 The Companions of the Prophet Muhammad ﷺ occupy a unique and honored place in Islam. The Qur'an and the Sunnah are filled with praise for their faith, sacrifices, and unwavering commitment to the religion. They gave up their wealth, families, comfort, and even their lives to uphold the message of Islam—sacrifices that are difficult for later generations to fully comprehend.
 

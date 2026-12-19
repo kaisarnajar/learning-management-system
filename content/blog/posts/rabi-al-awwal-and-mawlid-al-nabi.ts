@@ -13,7 +13,7 @@ export const rabiAlAwwalAndMawlidAlNabi: BlogPost = {
   updatedAt: "2026-07-10T15:06:56.359Z",
   featuredOnHomepage: true,
   featuredAt: "2026-07-10T15:06:56.358Z",
-  coverImage: { src: "/blog/rabi-al-awwal-and-mawlid-al-nabi/cover.webp", alt: "", width: 1200, height: 800 },
+  coverImage: { src: "/blog/rabi-al-awwal-and-mawlid-al-nabi/cover.webp", alt: "Cover: Rabi al-Awwal and Eid Milad an-Nabi, True Love is Obedience, with the Prophet's Mosque in Madinah", width: 1200, height: 800 },
   body: `
 > Bismillah hir Rahman Nir Raheem!
 

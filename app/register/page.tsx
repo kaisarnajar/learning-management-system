@@ -5,6 +5,7 @@ import { RegisterForm } from "@/components/auth/RegisterForm";
 import { Section } from "@/components/site/Section";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: "Register",
   description: `Create an account at ${BRAND_CONFIG.name}.`,
 };

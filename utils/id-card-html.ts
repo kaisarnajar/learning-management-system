@@ -3,7 +3,26 @@ import { generatePdfFromHtml, loadStandardPdfAssets, loadProfilePictureAsBase64,
 import { BRAND_CONFIG } from "@/config/brand";
 import type { Gender } from "@prisma/client";
 import { escapeHtml as e } from "@/utils/html-escape";
+import { PDF_COLORS, PDF_THEME_CSS, renderHadith, renderIlluminatedFrame, renderSignature } from "@/utils/pdf-theme";
 
+/** CR80 card proportions; matches the page size in generateIdCardPdf. */
+const WIDTH = 1011;
+const HEIGHT = 638;
+
+function getInitials(name: string): string {
+  return name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .substring(0, 2)
+    .toUpperCase();
+}
+
+function getCardTitle(role: string | undefined): string {
+  if (!role || role === "USER") return "Student Card";
+  const name = role.toUpperCase() === "DEVELOPER" ? "ADMIN" : role;
+  return `${name.charAt(0).toUpperCase()}${name.slice(1).toLowerCase()} Card`;
+}
 
 export function renderIdCardToHtml(data: {
   studentName: string;
@@ -17,178 +36,76 @@ export function renderIdCardToHtml(data: {
   logoUrl: string;
   signatureUrl: string;
   stampUrl: string;
-  base64Font?: string;
   role?: string;
 }) {
-  const getInitials = (name: string) => {
-    return name
-      .split(" ")
-      .map((n) => n[0])
-      .join("")
-      .substring(0, 2)
-      .toUpperCase();
+  const photo = data.profilePicUrl
+    ? `<img src="${e(data.profilePicUrl)}" alt="Profile" />`
+    : `<span class="doc-serif">${e(getInitials(data.studentName))}</span>`;
+
+  // The card has a fixed height and no scripts to measure with, so long values get smaller type.
+  const row = (label: string, value: string) => {
+    const size = value.length > 90 ? 14.5 : value.length > 42 ? 15 : value.length > 34 ? 17.5 : 21;
+    return `<tr><td class="doc-label">${label}</td><td style="font-size: ${size}px;">${e(value)}</td></tr>`;
   };
 
-  const profileContent = data.profilePicUrl
-    ? `<img src="${e(data.profilePicUrl)}" class="w-full h-full object-cover rounded-t-lg" alt="Profile" />`
-    : `<div class="w-full h-full flex flex-col items-center justify-center bg-brand-primary/10 text-brand-primary rounded-t-lg">
-         <span class="text-7xl font-bold font-serif">${e(getInitials(data.studentName))}</span>
-       </div>`;
-
-  let cardRole = "STUDENT";
-  if (data.role && data.role !== "USER") {
-    cardRole = data.role.toUpperCase();
-    if (cardRole === "DEVELOPER") {
-      cardRole = "ADMIN";
-    }
-  }
-
   return `
-  <div>
-    <div
-      class="w-pdf-id-width h-pdf-id-height relative overflow-hidden bg-surface-cream text-brand-primary box-border border-pdf-md border-brand-primary rounded-pdf-lg shadow-2xl"
-      style="background: #fcf9f2;"
-    >
-      <!-- Top Decorative Corners (Abstract curves) -->
-      <div class="absolute top-0 right-0 w-[250px] h-[125px] overflow-hidden pointer-events-none rounded-tr-[28px]">
-         <svg viewBox="0 0 400 200" class="w-full h-full" preserveAspectRatio="none">
-           <path d="M0,0 L400,0 L400,200 C300,50 150,0 0,0 Z" fill="#0f3d2e" opacity="1" />
-           <path d="M50,0 L400,0 L400,150 C300,20 200,0 50,0 Z" fill="#d4af37" opacity="1" />
-         </svg>
+<style>
+  ${PDF_THEME_CSS}
+  .id-card { position: relative; width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; border-radius: 28px; }
+  .id-content { position: absolute; inset: 54px 58px 44px; display: flex; gap: 40px; }
+  .id-photo { width: 226px; height: 284px; overflow: hidden; border: 5px solid ${PDF_COLORS.gold}; border-radius: 113px 113px 0 0; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .id-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .id-photo span { font-size: 90px; font-weight: 700; color: ${PDF_COLORS.green}; }
+  .id-role { background: ${PDF_COLORS.green}; border: 2px solid ${PDF_COLORS.gold}; border-top: 0; color: #fff; text-align: center; font-size: 21px; font-weight: 700; padding: 6px; }
+  .id-number { display: flex; justify-content: space-between; align-items: center; background: ${PDF_COLORS.green}; border: 2px solid ${PDF_COLORS.gold}; color: #fff; font-size: 21px; padding: 8px 22px; margin: 14px 0 8px; }
+  .id-number b { color: ${PDF_COLORS.goldLight}; font-size: 25px; }
+  .id-details { width: 100%; border-collapse: collapse; }
+  .id-details td { padding: 7px 0; border-bottom: 1px solid #e6dbbd; font-weight: 700; line-height: 1.3; vertical-align: baseline; }
+  .id-details td.doc-label { width: 165px; font-size: 19px; font-weight: 400; }
+</style>
+<div class="doc id-card">
+  ${renderIlluminatedFrame({ width: WIDTH, height: HEIGHT, inset: 24, notch: 34 })}
+
+  <div class="id-content">
+    <div style="width: 226px; flex: none;">
+      <div class="id-photo">${photo}</div>
+      <div class="id-role">${e(getCardTitle(data.role))}</div>
+      <div style="margin: 14px 0 0 8px;">
+        ${renderSignature({
+          signatureUrl: data.signatureUrl,
+          stampUrl: data.stampUrl,
+          height: 98,
+          captionHtml: `<b style="font-size: 16px;">Founder / CEO</b>`,
+        })}
       </div>
-      <div class="absolute bottom-0 left-0 w-[250px] h-[125px] overflow-hidden pointer-events-none transform rotate-180 rounded-tr-[28px]">
-         <svg viewBox="0 0 400 200" class="w-full h-full" preserveAspectRatio="none">
-           <path d="M0,0 L400,0 L400,200 C300,50 150,0 0,0 Z" fill="#0f3d2e" opacity="1" />
-         </svg>
-      </div>
+    </div>
 
-      <!-- Main Content Container (2 columns) -->
-      <div class="flex w-full h-full px-8 pt-6 pb-[52px] relative z-10 gap-8">
-        
-        <!-- LEFT COLUMN -->
-        <div class="w-[250px] flex flex-col items-center flex-shrink-0">
-          <!-- Logo -->
-          <img src="${e(data.logoUrl)}" class="w-[130px] h-[130px] object-contain mb-3 process-white-bg" alt="Logo" />
-          
-          <!-- Photo -->
-          <div class="w-pdf-photo-w h-pdf-photo-h border-pdf-sm border-brand-primary rounded-t-xl bg-white overflow-hidden relative shadow-md">
-            ${profileContent}
-          </div>
-          <!-- Banner -->
-          <div class="w-pdf-photo-w bg-brand-primary text-white text-center py-2 rounded-b-xl border-pdf-sm border-t-0 border-brand-primary font-bold text-pdf-22 tracking-wider shadow-md">
-            ${e(cardRole)} CARD
-          </div>
-
-          <!-- Stamp & Signature -->
-          <div class="mt-4 flex flex-col items-center relative w-pdf-photo-w">
-             <div class="relative flex justify-center items-center h-[85px] w-full">
-               <!-- Stamp as background layer -->
-               <img src="${e(data.stampUrl)}" class="w-20 absolute z-10 opacity-90 process-white-bg mix-blend-multiply" style="top: 50%; left: 50%; transform: translate(-50%, -50%);" alt="Stamp" />
-               <!-- Signature as foreground layer -->
-               <img src="${e(data.signatureUrl)}" class="max-h-[85px] max-w-[150px] object-contain relative z-20 translate-y-1 process-white-bg" alt="Signature" />
-             </div>
-             <div class="w-48 h-[2px] bg-brand-gold mt-1"></div>
-             <p class="text-pdf-17 font-semibold text-brand-primary mt-1 tracking-wide">Founder / CEO</p>
-          </div>
-        </div>
-
-        <!-- RIGHT COLUMN -->
-        <div class="flex-1 flex flex-col pt-2 pr-4">
-          <!-- Title Section -->
-          <div class="flex flex-col items-center mb-6 relative">
-            <div class="flex flex-col items-center relative -left-6">
-              <h1 class="text-pdf-46 font-serif font-bold text-brand-primary tracking-wider uppercase mb-1 whitespace-nowrap">
-                ${e(BRAND_CONFIG.name.toUpperCase())}
-              </h1>
-              
-              <div class="flex items-center gap-4 mb-4">
-                 <div class="h-[2px] w-12 bg-brand-gold"></div>
-                 <h2 class="text-pdf-38 font-bold text-brand-primary" style="font-family: 'IndoPak', 'Scheherazade New', 'Amiri', serif; line-height: 1; word-spacing: 2px;">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</h2>
-                 <div class="h-[2px] w-12 bg-brand-gold"></div>
-              </div>
-            </div>
-            
-            <div class="bg-brand-primary text-white px-8 py-2.5 rounded-lg flex items-center gap-4 shadow-md">
-              <span class="text-pdf-22 font-bold tracking-wide">REGISTRATION NO.</span>
-              <div class="w-[2px] h-6 bg-brand-gold"></div>
-              <span class="text-pdf-22 font-bold tracking-wide">${e(data.registrationNo || "PENDING")}</span>
-            </div>
-          </div>
-
-          <!-- Details Table -->
-          <div class="flex flex-col flex-1 justify-center pb-6 pl-2">
-            
-            <div class="flex flex-col mb-[12px]">
-              <div class="flex items-baseline">
-                <span class="text-pdf-22 font-bold text-brand-primary w-pdf-label-w shrink-0">Name</span>
-                <span class="text-pdf-22 font-bold text-brand-primary mx-3">:</span>
-                <span class="text-pdf-22 text-gray-800 font-medium leading-tight">${e(data.studentName)}</span>
-              </div>
-              <div class="h-[1.5px] w-full bg-brand-gold/80 mt-[8px]"></div>
-            </div>
-
-            <div class="flex flex-col mb-[12px]">
-              <div class="flex items-baseline">
-                <span class="text-pdf-22 font-bold text-brand-primary w-pdf-label-w shrink-0">Father's Name</span>
-                <span class="text-pdf-22 font-bold text-brand-primary mx-3">:</span>
-                <span class="text-pdf-22 text-gray-800 font-medium leading-tight">${e(data.fathersName)}</span>
-              </div>
-              <div class="h-[1.5px] w-full bg-brand-gold/80 mt-[8px]"></div>
-            </div>
-
-            <div class="flex flex-col mb-[12px]">
-              <div class="flex items-baseline">
-                <span class="text-pdf-22 font-bold text-brand-primary w-pdf-label-w shrink-0">Residence</span>
-                <span class="text-pdf-22 font-bold text-brand-primary mx-3">:</span>
-                <span class="text-pdf-20 text-gray-800 font-medium leading-snug">${e(data.residence)}</span>
-              </div>
-              <div class="h-[1.5px] w-full bg-brand-gold/80 mt-[8px]"></div>
-            </div>
-
-            <div class="flex flex-col mb-[12px]">
-              <div class="flex items-baseline">
-                <span class="text-pdf-22 font-bold text-brand-primary w-pdf-label-w shrink-0">Email</span>
-                <span class="text-pdf-22 font-bold text-brand-primary mx-3">:</span>
-                <span class="text-pdf-22 text-gray-800 font-medium leading-tight">${e(data.email)}</span>
-              </div>
-              <div class="h-[1.5px] w-full bg-brand-gold/80 mt-[8px]"></div>
-            </div>
-
-            <div class="flex flex-col mb-[12px]">
-              <div class="flex items-baseline">
-                <span class="text-pdf-22 font-bold text-brand-primary w-pdf-label-w shrink-0">Phone</span>
-                <span class="text-pdf-22 font-bold text-brand-primary mx-3">:</span>
-                <span class="text-pdf-22 text-gray-800 font-medium leading-tight">${e(data.phone)}</span>
-              </div>
-              <div class="h-[1.5px] w-full bg-brand-gold/80 mt-[8px]"></div>
-            </div>
-
-            <div class="flex flex-col">
-              <div class="flex items-baseline">
-                <span class="text-pdf-22 font-bold text-brand-primary w-pdf-label-w shrink-0">Date of Birth</span>
-                <span class="text-pdf-22 font-bold text-brand-primary mx-3">:</span>
-                <span class="text-pdf-22 text-gray-800 font-medium leading-tight">${e(data.dob)}</span>
-              </div>
-              <div class="h-[1.5px] w-full bg-brand-gold/80 mt-[8px]"></div>
-            </div>
-
-          </div>
+    <div style="flex: 1; min-width: 0;">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <img src="${e(data.logoUrl)}" alt="Logo" style="width: 104px; height: 104px; flex: none;" />
+        <div>
+          <h1 class="doc-name" style="font-size: 32px; white-space: nowrap;">${e(BRAND_CONFIG.name)}</h1>
+          ${renderHadith("font-size: 31px; text-align: left;")}
         </div>
       </div>
 
-      <!-- Footer -->
-      <div class="absolute bottom-0 left-0 h-[52px] bg-brand-primary w-full z-20 flex items-center justify-center border-t-pdf-sm border-brand-gold gap-3 rounded-b-[28px]">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-        </svg>
-        <div class="w-[1.5px] h-6 bg-white/50"></div>
-        <span class="text-white font-medium tracking-wider text-pdf-20">${e(BRAND_CONFIG.websiteUrl.replace(/^https?:\/\//, ""))}</span>
-      </div>
+      <div class="id-number"><span>Registration No.</span><b>${e(data.registrationNo || "PENDING")}</b></div>
 
+      <table class="id-details">
+        <tbody>
+          ${row("Name", data.studentName)}
+          ${row("Father&#39;s Name", data.fathersName)}
+          ${row("Residence", data.residence)}
+          ${row("Email", data.email)}
+          ${row("Phone", data.phone)}
+          ${row("Date of Birth", data.dob)}
+        </tbody>
+      </table>
+      <p style="margin-top: 10px; font-size: 19px; font-weight: 600; color: ${PDF_COLORS.green};">${e(BRAND_CONFIG.websiteUrl.replace(/^https?:\/\//, ""))}</p>
     </div>
   </div>
-
-  `;
+</div>
+`;
 }
 
 export async function generateIdCardPdf(user: {
@@ -204,7 +121,7 @@ export async function generateIdCardPdf(user: {
 }): Promise<Buffer> {
   const targetRole = await resolveUserRole(user.email);
 
-  const { base64Logo, base64Signature, base64Stamp, base64Font } = await loadStandardPdfAssets();
+  const { base64Logo, base64Signature, base64Stamp } = await loadStandardPdfAssets();
 
   const base64ProfilePic = await loadProfilePictureAsBase64(user.image, user.gender);
 
@@ -228,11 +145,10 @@ export async function generateIdCardPdf(user: {
     logoUrl: base64Logo,
     signatureUrl: base64Signature,
     stampUrl: base64Stamp,
-    base64Font: base64Font,
     role: targetRole,
   };
 
-  const htmlString = await wrapHtmlForPdf(renderIdCardToHtml(data), { base64Font });
+  const htmlString = await wrapHtmlForPdf(renderIdCardToHtml(data));
   const pdfBuffer = await generatePdfFromHtml(htmlString, { 
     width: "1011px", 
     height: "638px" 

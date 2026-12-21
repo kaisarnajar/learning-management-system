@@ -1,4 +1,9 @@
 import { escapeHtml as e } from "@/utils/html-escape";
+import { PDF_COLORS, PDF_THEME_CSS, renderHadith, renderIlluminatedFrame, renderOrnament, renderSignature } from "@/utils/pdf-theme";
+
+/** A4 landscape at 96 dpi. */
+const WIDTH = 1123;
+const HEIGHT = 794;
 
 export function renderCertificateToHtml(data: {
   studentName: string;
@@ -17,172 +22,63 @@ export function renderCertificateToHtml(data: {
 }) {
   const isCompletion = data.certificateType === "COMPLETION";
   const title = isCompletion ? "Certificate of Completion" : "Certificate of Appreciation";
-  const gradeText = (isCompletion && data.certificateGrade != null) ? ` and has obtained a Grade of <strong class="text-brand-primary">${e(data.certificateGrade)}/10</strong>` : "";
+  const gradeText = isCompletion && data.certificateGrade != null ? ` and has obtained a Grade of <b>${e(data.certificateGrade)}/10</b>` : "";
+
+  // The page has a fixed height and no scripts to measure with, so long names and addresses get smaller type.
+  const nameSize = data.studentName.length > 60 ? 32 : data.studentName.length > 34 ? 42 : 58;
+  const bodySize = data.address.length + data.courseName.length > 150 ? 13.5 : 15.5;
 
   return `
-<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
-<div
-  class="w-pdf-cert-width h-pdf-cert-height relative overflow-hidden bg-surface-cream"
-  style="
-    background:
-      radial-gradient(circle at center, rgba(212,175,55,0.05), transparent 60%),
-      #fdfaf3;
-  "
->
-  
-  <!-- Outer Border -->
-  <div class="absolute inset-4 border-pdf-lg border-brand-gold rounded-lg"></div>
+<style>
+  ${PDF_THEME_CSS}
+  .cert { position: relative; width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; text-align: center; }
+  .cert-watermark { position: absolute; left: 50%; top: 50%; width: 480px; max-width: none; transform: translate(-50%, -50%); opacity: .045; }
+  .cert-content { position: absolute; inset: 62px 116px 66px; }
+  .cert-title { font-weight: 700; color: #8a6516; font-size: 55px; line-height: 1.1; margin-top: 8px; }
+  .cert-body { max-width: 800px; margin: 8px auto 0; line-height: 1.5; }
+  .cert-footer { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; text-align: left; font-size: 14px; line-height: 1.45; }
+  .cert-footer b { display: block; font-size: 16px; }
+</style>
+<div class="doc cert">
+  ${renderIlluminatedFrame({ width: WIDTH, height: HEIGHT, inset: 34, notch: 46, cornerStars: true })}
+  <img class="cert-watermark" src="${e(data.sealUrl)}" alt="" />
 
-  <!-- Inner Border -->
-  <div class="absolute inset-8 border-2 border-brand-primary rounded-lg"></div>
+  <div class="cert-content">
+    <img src="${e(data.sealUrl)}" alt="Logo" style="height: 92px; width: 92px; margin: 0 auto 3px;" />
+    <h1 class="doc-name" style="font-size: 35px;">${e(data.academyName)}</h1>
+    ${renderHadith("font-size: 28px; margin-bottom: 4px;")}
+    ${renderOrnament(210)}
+    <h2 class="doc-serif cert-title">${title}</h2>
+    <p class="doc-serif" style="font-size: 21px; margin-top: 6px;">This certificate is proudly presented to</p>
+    <h3 class="doc-serif" style="font-size: ${nameSize}px; font-weight: 700; line-height: 1.15; color: ${PDF_COLORS.green};">${e(data.studentName)}</h3>
 
-  <!-- Watermark -->
-  <div
-    class="absolute inset-0 flex items-center justify-center opacity-[0.04]"
-  >
-    <img
-      src="${e(data.sealUrl)}"
-      class="w-[450px] process-white-bg"
-    />
-  </div>
-
-  <!-- Header -->
-  <div class="pt-14 relative z-10">
-    <div class="flex items-center justify-center gap-6 max-w-[800px] mx-auto">
-      <img
-        src="${e(data.sealUrl)}"
-        class="w-20 h-20 process-white-bg flex-shrink-0"
-        alt="Logo"
-      />
-  
-      <div class="flex flex-col items-center">
-        <h1
-          class="text-pdf-34 font-serif font-bold tracking-wide text-brand-primary uppercase leading-tight"
-        >
-          ${e(data.academyName)}
-        </h1>
-        
-        <div class="flex items-center gap-4 mt-2">
-           <div class="h-[2px] w-10 bg-brand-gold"></div>
-           <h2 class="text-pdf-26 font-bold text-brand-primary" style="font-family: 'Scheherazade New', 'Amiri', serif; line-height: 1; word-spacing: 2px;">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</h2>
-           <div class="h-[2px] w-10 bg-brand-gold"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="text-center mt-5">
-      <h2
-        class="text-pdf-44 font-serif text-gold-dark leading-tight"
-        style="letter-spacing:2px"
-      >
-        ${title}
-      </h2>
-    </div>
-  </div>
-
-  <!-- Body -->
-  <div class="px-16 mt-4 text-center relative z-10 flex flex-col items-center justify-center">
-    
-    <p class="text-pdf-20 text-gray-700">
-      This certificate is proudly presented to
-    </p>
-
-    <h3
-      class="text-pdf-44 font-bold mt-2 text-brand-primary leading-tight max-w-[900px] mx-auto"
-      style="font-family: 'Georgia', 'Cormorant Garamond', serif;"
-    >
-      ${e(data.studentName)}
-    </h3>
-
-    <div class="w-80 h-[2px] bg-brand-gold mx-auto my-3"></div>
-
-    <p class="text-pdf-22 text-gray-700 leading-snug max-w-[950px] mx-auto">
-      residing at
-      <strong>${e(data.address)}</strong>,
-      in recognition of their commitment, diligence,
-      and outstanding efforts in pursuing Islamic education
-      at ${e(data.academyName)}.
-    </p>
-
-    <p class="text-pdf-22 text-gray-700 leading-snug max-w-[950px] mx-auto mt-3">
-      The student has demonstrated admirable effort, discipline,
-      and enthusiasm throughout ${isCompletion ? "the successful completion of the" : "the"}
-      <strong>${e(data.courseName)}</strong> course${gradeText},
-      reflecting excellent character, academic achievement, and devotion
-      to Islamic learning.
-    </p>
-  </div>
-
-  <!-- Footer -->
-  <div
-    class="absolute bottom-8 left-20 right-20 flex justify-between items-end z-10"
-  >
-    
-    <!-- Date & Info -->
-    <div class="flex flex-col justify-end pb-1">
-      
-      <div class="mb-3">
-        <p class="text-pdf-10 text-brand-gold uppercase tracking-[0.15em] font-bold mb-0.5">
-          Certificate Number
-        </p>
-        <p class="text-pdf-16 font-mono font-bold text-brand-primary leading-none mt-1">
-          ${e(data.certificateNumber)}
-        </p>
-      </div>
-
-      <div>
-        <p class="text-pdf-10 text-brand-gold uppercase tracking-[0.15em] font-bold mb-0.5">
-          Date of Issuance
-        </p>
-        <p class="text-pdf-26 font-bold text-brand-primary leading-none mt-1">
-          ${e(data.issueDate)}
-        </p>
-      </div>
-    </div>
-
-    <!-- Signature Area -->
-    <div class="relative flex flex-col items-center w-64">
-      
-      <div class="relative flex justify-center items-center h-[110px] w-full">
-        <!-- Stamp as background layer -->
-        <img
-          src="${e(data.stampUrl || data.sealUrl)}"
-          class="w-24 absolute z-10 opacity-90 process-white-bg mix-blend-multiply"
-          style="top: 50%; left: 50%; transform: translate(-50%, -50%);"
-        />
-        <!-- Signature as foreground layer -->
-        <img
-          id="signature-image"
-          src="${e(data.signatureUrl)}"
-          class="max-h-[110px] max-w-[240px] object-contain relative z-20 translate-y-1 process-white-bg"
-        />
-      </div>
-
-      <div class="w-full border-t border-brand-gold mt-1"></div>
-
-      <p class="text-lg text-brand-primary mt-1">
-        Founder / CEO
+    <div class="cert-body" style="font-size: ${bodySize}px;">
+      <p>
+        residing at <b>${e(data.address)}</b>, in recognition of their commitment, diligence,
+        and outstanding efforts in pursuing Islamic education at ${e(data.academyName)}.
+      </p>
+      <p style="margin-top: 8px;">
+        The student has demonstrated admirable effort, discipline, and enthusiasm throughout
+        ${isCompletion ? "the successful completion of the" : "the"} <b>${e(data.courseName)}</b> course${gradeText},
+        reflecting excellent character, academic achievement, and devotion to Islamic learning.
       </p>
     </div>
+
+    <div class="cert-footer">
+      <div>
+        <span class="doc-label">Certificate Number</span>
+        <b>${e(data.certificateNumber)}</b>
+        <span class="doc-label" style="display: block; margin-top: 8px;">Date of Issuance</span>
+        <b>${e(data.issueDate)}</b>
+      </div>
+      ${renderSignature({
+        signatureUrl: data.signatureUrl,
+        stampUrl: data.stampUrl || data.sealUrl,
+        height: 94,
+        captionHtml: "<b>Founder / CEO</b>",
+      })}
+    </div>
   </div>
-
-  <!-- Corner Decorations -->
-  <div
-    class="absolute top-0 left-0 w-40 h-40 border-t-pdf-xl border-l-pdf-xl border-brand-primary"
-  ></div>
-
-  <div
-    class="absolute top-0 right-0 w-40 h-40 border-t-pdf-xl border-r-pdf-xl border-brand-primary"
-  ></div>
-
-  <div
-    class="absolute bottom-0 left-0 w-40 h-40 border-b-pdf-xl border-l-pdf-xl border-brand-primary"
-  ></div>
-
-  <div
-    class="absolute bottom-0 right-0 w-40 h-40 border-b-pdf-xl border-r-pdf-xl border-brand-primary"
-  ></div>
-
 </div>
 `;
 }

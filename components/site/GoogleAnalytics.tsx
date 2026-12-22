@@ -54,8 +54,11 @@ export function GoogleAnalytics({ nonce }: { nonce?: string }) {
   }, []);
 
   // Keep GA's user identity in step with the session (and clear it on sign-out).
+  // user_id is for GA's own reports; app_user_id is the user-scoped custom
+  // dimension the Data API can actually return.
   useEffect(() => {
     if (!GA_ID || !gaReady || consent !== "granted") return;
+    window.gtag?.("set", "user_properties", { app_user_id: userId });
     window.gtag?.("config", GA_ID, { send_page_view: false, user_id: userId });
   }, [userId, gaReady, consent]);
 
@@ -93,6 +96,9 @@ export function GoogleAnalytics({ nonce }: { nonce?: string }) {
               function gtag(){dataLayer.push(arguments);}
               window.gtag = gtag;
               gtag('js', new Date());
+              gtag('set', 'user_properties', {
+                app_user_id: ${userId ? JSON.stringify(userId) : "null"}
+              });
               gtag('config', '${GA_ID}', {
                 send_page_view: false,
                 user_id: ${userId ? JSON.stringify(userId) : "null"}

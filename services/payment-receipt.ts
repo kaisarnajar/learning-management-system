@@ -7,7 +7,19 @@ import { incomePaymentTypeLabel } from "@/services/monthly-payment-status";
 import { loadStandardPdfAssets } from "@/services/pdf-generator";
 import { PAYMENTS } from "@/config/constants/payments";
 import { paymentMethodFromText, paymentTypeOf } from "@/services/status-compat";
+import { periodKeyFromLabel, stripWaiverSuffix } from "@/services/payment-period";
 import { formatBusinessDisplayDate } from "@/services/business-time";
+
+/** The receipt's fee description; recurring fees include the billing period. */
+function receiptFeeTypeLabel(record: ReceiptRecordInput): string {
+  if (record.paymentType === PAYMENTS.TYPES.BOOK_ORDER) return "Books";
+  const fallback = incomePaymentTypeLabel(record.paymentType);
+  const type = paymentTypeOf(record);
+  if (!type || type === "ENROLLMENT" || type === "MANUAL" || type === "BOOK_PURCHASE") return fallback;
+  const label = record.submission?.label ?? record.description;
+  if (!label || !periodKeyFromLabel(type, label)) return fallback;
+  return stripWaiverSuffix(label);
+}
 
 
 /**
@@ -186,7 +198,7 @@ export async function prepareReceiptData(
       discountPercentage,
       originalAmount,
       currency: "₹",
-      typeLabel: record.paymentType === PAYMENTS.TYPES.BOOK_ORDER ? "Books" : incomePaymentTypeLabel(record.paymentType),
+      typeLabel: receiptFeeTypeLabel(record),
     },
     authority: {
       name: AUTHORITY_SIGNATURE.name,

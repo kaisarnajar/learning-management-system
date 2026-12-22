@@ -60,19 +60,20 @@ export default async function TeachersPage({
       <PageHero title="Our Teachers" description="Learn from experienced scholars dedicated to clear, authentic Islamic education—online and at your pace." />
 
       {/* Main Content Area */}
-      <section className="bg-surface py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
+      <section className="bg-background py-12 sm:py-16">
+        <div className="page-shell">
           {/* Search Form */}
-          <div className="motion-safe:animate-fade-up mx-auto mb-12 max-w-2xl">
-            <div className="card-elevated rounded-xl bg-surface p-4 shadow-md sm:p-5">
+          <div className="motion-safe:animate-fade-up mx-auto mb-10 max-w-2xl">
+            <div className="surface-card p-4 sm:p-5">
               <ListSearchForm action="/teachers" query={q} placeholder="Search teachers..." />
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {totalCount === 0 ? (
-              <p className="col-span-full py-12 text-center text-muted motion-safe:animate-fade-up">No teachers listed yet.</p>
+              <p className="surface-card col-span-full px-6 py-12 text-center text-muted motion-safe:animate-fade-up">
+                No teachers listed yet.
+              </p>
             ) : (
               teachers.map((teacher, index) => {
                 const animationDelay = `${(index % GRID_PAGE_SIZE) * 100}ms`;

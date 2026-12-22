@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { sourceSerif } from "@/utils/fonts/source-serif-4";
 
-/** Dark-green banner at the top of the public pages: title, gold rule, description and optional actions. */
+/** Deep-emerald banner used at the top of public pages. */
 export function PageHero({
   title,
   description,
@@ -10,28 +9,33 @@ export function PageHero({
 }: {
   title: ReactNode;
   description?: ReactNode;
-  /** Slightly taller banner without the extra `sm` padding (About, Contact). */
+  /** Slightly taller banner for About and Contact. */
   tall?: boolean;
   children?: ReactNode;
 }) {
   return (
     <section
-      className={`relative overflow-hidden bg-gradient-to-br from-[#003527] via-teal-900 to-[#002117] px-4 ${
-        tall ? "py-24 sm:px-6" : "py-20 sm:px-6 sm:py-24"
-      } lg:px-8`}
+      className={`relative isolate overflow-hidden bg-gradient-to-br from-[#073d2d] via-[#0a4936] to-[#042a1f] px-4 ${
+        tall ? "py-20 sm:py-24" : "py-16 sm:py-20"
+      } sm:px-6 lg:px-8`}
     >
-      <div className="pattern-islamic absolute inset-0 opacity-10 mix-blend-overlay pointer-events-none" />
-      <div className="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-[#cca72f]/0 via-[#cca72f] to-[#cca72f]/0 opacity-50"></div>
-      <div className="mx-auto max-w-4xl text-center">
-        <div className="motion-safe:animate-fade-up">
-          <h1 className={`${sourceSerif.className} text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl`}>
+      <div className="pattern-islamic pointer-events-none absolute inset-0 -z-10 opacity-[0.07]" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-gold-bright/80 to-transparent"
+        aria-hidden
+      />
+      <div className="page-shell px-0">
+        <div className="mx-auto max-w-4xl text-center motion-safe:animate-fade-up">
+          <h1 className="font-serif text-4xl font-semibold tracking-tight text-white text-balance sm:text-5xl md:text-6xl">
             {title}
           </h1>
-          <div className="mx-auto mt-6 h-1 w-24 rounded-full bg-brand-gold-alt"></div>
-          {description && (
-            <p className="mt-8 text-lg leading-relaxed text-white/90 sm:text-xl">{description}</p>
-          )}
-          {children}
+          <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-gold-bright" aria-hidden />
+          {description ? (
+            <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-white/80 sm:text-lg">
+              {description}
+            </p>
+          ) : null}
+          {children ? <div className="mt-8">{children}</div> : null}
         </div>
       </div>
     </section>

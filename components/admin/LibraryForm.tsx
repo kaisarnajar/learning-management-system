@@ -134,7 +134,7 @@ export function LibraryForm({ item, featuredCount, action, submitLabel }: Librar
           type="file"
           accept="image/jpeg,image/png,image/webp,image/gif"
           onChange={handleImageChange}
-          className="mt-2 w-full text-sm text-muted file:mr-3 file:rounded-md file:border-0 file:bg-primary-solid file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-primary-light"
+          className="mt-2 w-full text-sm text-muted file:mr-3 file:rounded-md file:border-0 file:bg-primary-solid file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-primary-solid-hover"
         />
         <input
           type="hidden"

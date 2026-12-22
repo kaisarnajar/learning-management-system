@@ -23,21 +23,21 @@ export function ErrorState({ eyebrow, title, message, homeHref = "/", homeLabel 
     <section className="flex min-h-[60vh] w-full items-center justify-center px-4 py-16" data-testid="error-state">
       <div className="max-w-lg text-center">
         <p className="text-sm font-semibold uppercase tracking-widest text-brand-gold">{eyebrow}</p>
-        <h1 className="mt-3 text-3xl font-bold text-primary sm:text-4xl">{title}</h1>
+        <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-primary sm:text-4xl">{title}</h1>
         <p className="mt-4 text-base text-muted">{message}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {onRetry ? (
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex h-10 items-center justify-center rounded-md bg-primary-solid px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-solid-hover"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary-solid px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-solid-hover"
             >
               Try again
             </button>
           ) : null}
           <Link
             href={homeHref}
-            className="inline-flex h-10 items-center justify-center rounded-md border border-border px-5 text-sm font-semibold text-primary transition-colors hover:bg-surface-muted"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-surface px-5 text-sm font-semibold text-primary transition-colors hover:bg-accent-muted/50"
           >
             {homeLabel}
           </Link>

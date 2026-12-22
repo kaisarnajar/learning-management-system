@@ -74,7 +74,7 @@ async function AdminListBody<TResult extends { totalCount: number }>({
         <div className="mt-6">{searchForm}</div>
       )}
 
-      <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+      <div className="mt-5 overflow-x-auto rounded-xl border border-border bg-surface shadow-sm">
         {totalCount === 0 ? (
           <p className={`px-4 ${emptyPaddingClassName} text-center text-sm text-muted`}>
             {q ? noMatchText : emptyText}

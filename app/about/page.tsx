@@ -330,6 +330,7 @@ export default async function AboutPage() {
                 <h3 className="mt-3 font-serif text-2xl font-semibold text-foreground">
                   {CREDITS_CONFIG.developer.name}
                 </h3>
+                <p className="mt-1 text-sm font-medium text-gold">Senior Software Engineer @ Lenskart</p>
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                   <a
                     href={CREDITS_CONFIG.developer.linkedIn}

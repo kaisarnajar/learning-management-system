@@ -317,11 +317,13 @@ export async function seedDemoAdmins(prisma: PrismaClient, password: string) {
         email,
         name: demoAdminDisplayName(email),
         password: hashedPassword,
+        emailVerified: new Date("2026-01-01T00:00:00.000Z"),
       },
       update: {
         email,
         name: demoAdminDisplayName(email),
         password: hashedPassword,
+        emailVerified: new Date("2026-01-01T00:00:00.000Z"),
       },
     });
   }
@@ -341,11 +343,13 @@ export async function seedDemoTeachers(prisma: PrismaClient, password: string) {
         email: teacher.email,
         name: teacher.name,
         password: hashedPassword,
+        emailVerified: new Date("2026-01-01T00:00:00.000Z"),
       },
       update: {
         email: teacher.email,
         name: teacher.name,
         password: hashedPassword,
+        emailVerified: new Date("2026-01-01T00:00:00.000Z"),
       },
     });
   }
@@ -390,6 +394,7 @@ export async function seedDemoData(prisma: PrismaClient, studentPassword: string
         address: student.address,
         whatsapp: student.whatsapp,
         password: hashedPassword,
+        emailVerified: new Date("2026-01-01T00:00:00.000Z"),
         registrationNumber: "DQ-2026-00" + student.id,
       },
       update: {
@@ -401,6 +406,7 @@ export async function seedDemoData(prisma: PrismaClient, studentPassword: string
         address: student.address,
         whatsapp: student.whatsapp,
         password: hashedPassword,
+        emailVerified: new Date("2026-01-01T00:00:00.000Z"),
         registrationNumber: "DQ-2026-00" + student.id,
       },
     });
@@ -580,9 +586,24 @@ export function demoAdminLoginHint(): string {
   return `Demo admins: ${emails.join(", ")} (password in .seed-credentials.local.json)`;
 }
 
-export function demoDataSummaryHint(): string {
+export function demoDataSummaryHint(volume?: {
+  students: number;
+  teachers: number;
+  courses: number;
+  paymentMonths: number;
+}): string {
+  const totals = volume
+    ? `${courses.length + volume.courses} courses, ${teachers.length + volume.teachers} teachers, ${
+        DEMO_STUDENT_COUNT + volume.students
+      } students (${volume.students} volume students)`
+    : `${courses.length} courses, ${teachers.length} teachers, ${DEMO_STUDENT_COUNT} students`;
   return [
-    `Demo dataset: ${courses.length} courses, ${teachers.length} teachers, ${DEMO_STUDENT_COUNT} students`,
+    `Demo dataset: ${totals}`,
+    ...(volume
+      ? [
+          `  Volume data — ${volume.courses} extra courses, ${volume.teachers} extra teachers, ${volume.paymentMonths} monthly payment periods per active enrolment`,
+        ]
+      : []),
     "  Courses — PUBLISHED, ONGOING, COMPLETED, ON_HOLD, and DRAFT examples",
     "  Enrollments — pending approval (free), awaiting fee, active, completed (student 19 certificate on qiraat-advanced)",
     "  Payments — enrollment fee + monthly fee (approved, pending with screenshot, declined)",

@@ -637,6 +637,18 @@ export async function logDemoTableCounts(prisma: PrismaClient) {
     prisma.courseAttendanceRecord.count().then((n) => ["CourseAttendanceRecord", n] as const),
     prisma.courseGrade.count().then((n) => ["CourseGrade", n] as const),
     prisma.courseGradeRecord.count().then((n) => ["CourseGradeRecord", n] as const),
+    prisma.coupon.count().then((n) => ["Coupon", n] as const),
+    prisma.couponRequest.count().then((n) => ["CouponRequest", n] as const),
+    prisma.couponUsage.count().then((n) => ["CouponUsage", n] as const),
+    prisma.bookStockMovement.count().then((n) => ["BookStockMovement", n] as const),
+    prisma.userCartItem.count().then((n) => ["UserCartItem", n] as const),
+    prisma.deviceToken.count().then((n) => ["DeviceToken", n] as const),
+    prisma.apiRefreshToken.count().then((n) => ["ApiRefreshToken", n] as const),
+    prisma.session.count().then((n) => ["Session", n] as const),
+    prisma.account.count().then((n) => ["Account", n] as const),
+    prisma.verificationToken.count().then((n) => ["VerificationToken", n] as const),
+    prisma.emailOutbox.count().then((n) => ["EmailOutbox", n] as const),
+    prisma.siteAnnouncementImage.count().then((n) => ["SiteAnnouncementImage", n] as const),
   ]);
 
   console.log("Demo table row counts:");

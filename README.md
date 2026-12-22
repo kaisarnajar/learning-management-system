@@ -79,6 +79,7 @@ If you intend to use the demo seed script (`npm run db:seed:demo`) to populate t
    npm run db:seed:demo
    ```
    The demo seed deletes every row first. It is never run from a build or deploy step; preview/staging environments are seeded manually from a developer machine against their own database.
+   It also creates a high-volume staging dataset: 1,000 students, 50 teachers, 100 courses, six monthly payment periods and 250 rows for secondary tables (bookstore, finance, fatwa, announcements, reviews, coupons, attendance, grades, notifications, etc.). Tune it with `SEED_VOLUME_STUDENTS`, `SEED_VOLUME_TEACHERS`, `SEED_VOLUME_COURSES`, `SEED_VOLUME_PAYMENT_MONTHS` and `SEED_VOLUME_PER_TYPE`. Volume logins (`volume-student-0001@seed.local`, `volume-teacher-0001@seed.local`, …) use the generated passwords in `.seed-credentials.local.json`.
 
 5. **Start the Development Server:**
    ```bash

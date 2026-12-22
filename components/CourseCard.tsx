@@ -29,7 +29,7 @@ export function CourseCard({
   const detailHref = `/courses/${course.id}`;
 
   return (
-    <article className="card-elevated flex h-full flex-col overflow-hidden p-0 transition-transform hover:-translate-y-0.5">
+    <article className="surface-card flex h-full flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-1">
       <Link
         href={detailHref}
         className="block"
@@ -47,8 +47,8 @@ export function CourseCard({
             </span>
             <CourseStatusBadge status={course.status} />
           </div>
-          <h3 className="text-lg font-bold text-foreground">
-            <Link href={detailHref} className="hover:text-gold">
+          <h3 className="font-serif text-xl font-semibold leading-snug text-foreground">
+            <Link href={detailHref} className="transition-colors hover:text-gold">
               {course.title}
             </Link>
           </h3>
@@ -61,7 +61,7 @@ export function CourseCard({
         <CoursePricingDisplay course={course} className="mt-2" />
         <Link
           href={detailHref}
-          className="btn-gold-outline mt-4 inline-flex w-full items-center justify-center py-2.5 text-xs"
+          className="btn-gold-outline mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg text-sm"
         >
           Course Details
         </Link>

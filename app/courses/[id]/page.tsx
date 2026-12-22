@@ -5,7 +5,7 @@ import { CourseEnrollButton } from "@/components/auth/CourseEnrollButton";
 import { CoursePricingDisplay } from "@/components/courses/CoursePricingDisplay";
 import { CourseDurationDisplay } from "@/components/courses/CourseDurationDisplay";
 import { CourseTeacherInfo } from "@/components/courses/CourseTeacherInfo";
-import { Section } from "@/components/site/Section";
+import { PageHero } from "@/components/shared/PageHero";
 import { auth } from "@/services/auth";
 import { CourseStatusBadge } from "@/components/courses/CourseStatusBadge";
 import { CourseThumbnail } from "@/components/courses/CourseThumbnail";
@@ -105,62 +105,92 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
     { name: course.title, url: `/courses/${course.id}` },
   ]);
 
-  return (
-    <Section>
-      <JsonLd data={[courseSchema, breadcrumbSchema]} />
-      <Link href="/courses" className="text-sm font-medium text-gold hover:underline">
-        ← All courses
-      </Link>
+return (
+    <>
+      <PageHero
+        title={course.title}
+        description={`${course.category} · ${course.level} · Starts ${course.startDate}`}
+      />
 
-      <article className="mx-auto mt-6 max-w-2xl">
-        <CourseThumbnail category={course.category} size="lg" className="rounded-lg" />
+      <div className="bg-background py-10 sm:py-12">
+        <div className="page-shell">
+          <JsonLd data={[courseSchema, breadcrumbSchema]} />
+          <Link
+            href="/courses"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary transition-colors hover:text-gold"
+          >
+            ← All courses
+          </Link>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-gold">
-              {course.category}
-            </span>
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${levelClass}`}>
-              {course.level}
-            </span>
-            <CourseStatusBadge status={course.status} />
+          <div className="mt-5 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <article className="min-w-0">
+              <CourseThumbnail category={course.category} size="lg" className="rounded-2xl" />
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                    {course.category}
+                  </span>
+                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${levelClass}`}>
+                    {course.level}
+                  </span>
+                  <CourseStatusBadge status={course.status} />
+                </div>
+                <CourseShareButton courseTitle={course.title} />
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
+                <span>Starts: {course.startDate}</span>
+                <CourseDurationDisplay duration={course.duration} />
+              </div>
+
+              <CourseKeyFacts course={course} />
+
+              <section className="surface-card mt-6 p-6 sm:p-7">
+                <h2 className="font-serif text-2xl font-semibold text-foreground">
+                  About this course
+                </h2>
+                <p className="mt-4 whitespace-pre-wrap text-base leading-relaxed text-muted">
+                  {course.description}
+                </p>
+              </section>
+
+              <section className="surface-card mt-6 p-6 sm:p-7">
+                <h2 className="font-serif text-2xl font-semibold text-foreground">
+                  Your teacher
+                </h2>
+                <div className="mt-4">
+                  <CourseTeacherInfo teacher={course.teacher} />
+                </div>
+              </section>
+            </article>
+
+            <aside className="surface-card h-fit p-6 lg:sticky lg:top-24">
+              <p className="section-kicker">Course enrollment</p>
+              <h2 className="mt-2 font-serif text-2xl font-semibold text-foreground">
+                Fees and enrollment
+              </h2>
+              <CoursePricingDisplay course={course} className="mt-4" />
+              <p className="mt-4 text-xs leading-relaxed text-muted">
+                Fees are set by the academy for each course. Paid courses require an enrollment fee
+                before access is granted; monthly fees are paid from your profile after enrollment
+                is active.
+              </p>
+              <div className="mt-6">
+                <CourseEnrollButton
+                  courseId={course.id}
+                  courseStatus={course.status}
+                  isEnrolled={enrollment ? isApprovedEnrollment(enrollment) : false}
+                  enrollmentStatus={enrollment?.status ?? null}
+                  enrollmentId={enrollment?.id ?? null}
+                  profileComplete={profileComplete}
+                  hasPendingEnrollmentPayment={hasPendingEnrollmentPayment}
+                />
+              </div>
+            </aside>
           </div>
-          <CourseShareButton courseTitle={course.title} />
         </div>
-
-        <h1 className="mt-3 text-2xl font-bold text-foreground sm:text-3xl">{course.title}</h1>
-        <p className="mt-2 text-sm text-muted">Starts: {course.startDate}</p>
-        <CourseDurationDisplay duration={course.duration} className="mt-1" />
-
-        <CourseKeyFacts course={course} />
-
-        <h2 className="mt-8 text-lg font-semibold text-foreground">About this course</h2>
-        <p className="mt-3 whitespace-pre-wrap text-base leading-relaxed text-muted">{course.description}</p>
-
-        <h2 className="mt-8 text-lg font-semibold text-foreground">Your teacher</h2>
-        <CourseTeacherInfo teacher={course.teacher} />
-
-        <div className="mt-6 rounded-lg border border-border bg-background/40 p-4">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-gold">Fees and enrollment</h2>
-          <CoursePricingDisplay course={course} className="mt-2" />
-          <p className="mt-3 text-xs text-muted">
-            Fees are set by the academy for each course. Paid courses require an enrollment fee before
-            access is granted; monthly fees are paid from your profile after enrollment is active.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <CourseEnrollButton
-            courseId={course.id}
-            courseStatus={course.status}
-            isEnrolled={enrollment ? isApprovedEnrollment(enrollment) : false}
-            enrollmentStatus={enrollment?.status ?? null}
-            enrollmentId={enrollment?.id ?? null}
-            profileComplete={profileComplete}
-            hasPendingEnrollmentPayment={hasPendingEnrollmentPayment}
-          />
-        </div>
-      </article>
-    </Section>
+      </div>
+    </>
   );
 }

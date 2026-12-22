@@ -25,6 +25,9 @@ describe("blog posts for the app", () => {
       expect(blogPostAppId(post)).toBe(post.legacyId ?? post.slug);
       expect(getBlogPostByAppId(blogPostAppId(post))).toBe(post);
       expect(getBlogPostByAppId(post.slug)).toBe(post);
+      for (const previousSlug of post.previousSlugs ?? []) {
+        expect(getBlogPostByAppId(previousSlug)).toBe(post);
+      }
     }
   });
 

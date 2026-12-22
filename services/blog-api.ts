@@ -4,7 +4,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import type { BlogPost } from "@/content/blog/types";
-import { getBlogPost, getBlogPostByLegacyId } from "@/services/blogs";
+import { getBlogPost, getBlogPostByLegacyId, getBlogPostByPreviousSlug } from "@/services/blogs";
 import { sanitizeRichText } from "@/services/rich-text";
 import { getBlogPostPath } from "@/utils/blog-path";
 
@@ -37,9 +37,9 @@ export function blogPostAppId(post: BlogPost): string {
   return post.legacyId ?? post.slug;
 }
 
-/** The post an app id (or a slug) names. */
+/** The post an app id, current slug, or pre-shortening slug names. */
 export function getBlogPostByAppId(id: string): BlogPost | undefined {
-  return getBlogPostByLegacyId(id) ?? getBlogPost(id);
+  return getBlogPostByLegacyId(id) ?? getBlogPost(id) ?? getBlogPostByPreviousSlug(id);
 }
 
 /** A post as the mobile API sends it (/api/v1/blog, /api/v1/blog/{id}, /api/v1/home). */

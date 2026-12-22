@@ -14,7 +14,7 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
   const summary = getBlogExcerpt(post, 160);
 
   return (
-    <article className="card-elevated flex h-full flex-col overflow-hidden transition-transform hover:-translate-y-0.5">
+    <article className="surface-card flex h-full flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-1">
       {post.coverImage && (
         <Link
           href={path}

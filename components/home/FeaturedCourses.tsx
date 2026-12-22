@@ -12,24 +12,28 @@ type FeaturedCoursesProps = {
 
 export function FeaturedCourses({ courses }: FeaturedCoursesProps) {
   return (
-    <section className="bg-surface py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
+    <section className="bg-surface py-14 sm:py-16 lg:py-20">
+      <div className="page-shell">
+        <div className="flex flex-col items-center justify-between gap-5 sm:flex-row sm:items-end">
           <div className="text-center sm:text-left">
-            <SplitSectionTitle muted="Our" accent="Courses" />
-            <p className="mt-3 max-w-xl text-sm text-muted sm:text-base">
+            <p className="section-kicker">Learn with us</p>
+            <SplitSectionTitle muted="Our" accent="Courses" className="mt-3" />
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
               Explore our core curriculum designed for deep understanding and spiritual growth.
             </p>
           </div>
-          <Link href="/courses" className="btn-gold-solid inline-flex px-8 py-3 text-sm">
-            View all
+          <Link
+            href="/courses"
+            className="btn-gold-outline inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-6 text-sm"
+          >
+            View all courses
           </Link>
         </div>
-        <ul className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => {
             const detailHref = `/courses/${course.id}`;
             return (
-              <li key={course.id} className="card-elevated overflow-hidden p-0">
+              <li key={course.id} className="surface-card overflow-hidden">
                 <Link
                   href={detailHref}
                   className="block"
@@ -40,8 +44,8 @@ export function FeaturedCourses({ courses }: FeaturedCoursesProps) {
                   <span className="text-xs font-semibold uppercase tracking-wide text-gold">
                     {course.category}
                   </span>
-                  <h3 className="mt-2 text-lg font-bold text-foreground">
-                    <Link href={detailHref} className="hover:text-gold">
+                  <h3 className="mt-2 font-serif text-xl font-semibold text-foreground">
+                    <Link href={detailHref} className="transition-colors hover:text-gold">
                       {course.title}
                     </Link>
                   </h3>
@@ -52,7 +56,7 @@ export function FeaturedCourses({ courses }: FeaturedCoursesProps) {
                   <CoursePricingDisplay course={course} className="mt-2" compact />
                   <Link
                     href={detailHref}
-                    className="btn-gold-outline mt-4 inline-flex w-full items-center justify-center py-2.5 text-xs"
+                    className="btn-gold-outline mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-lg text-sm"
                   >
                     Course Details
                   </Link>

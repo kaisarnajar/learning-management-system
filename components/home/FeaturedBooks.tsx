@@ -11,17 +11,21 @@ export async function FeaturedBooks() {
   }
 
   return (
-    <section className="bg-background py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
+    <section className="bg-background py-14 sm:py-16 lg:py-20">
+      <div className="page-shell">
+        <div className="flex flex-col items-center justify-between gap-5 sm:flex-row sm:items-end">
           <div className="text-center sm:text-left">
-            <SplitSectionTitle muted="Recommended" accent="Books" />
-            <p className="mt-3 max-w-xl text-sm text-muted sm:text-base">
+            <p className="section-kicker">Bookstore</p>
+            <SplitSectionTitle muted="Recommended" accent="Books" className="mt-3" />
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
               Recommended titles available in the academy bookstore.
             </p>
           </div>
-          <Link href="/bookstore" className="btn-gold-solid inline-flex px-8 py-3 text-sm">
-            View all
+          <Link
+            href="/bookstore"
+            className="btn-gold-outline inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-6 text-sm"
+          >
+            Visit the bookstore
           </Link>
         </div>
         <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

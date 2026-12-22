@@ -9,7 +9,7 @@ type LibraryCardProps = {
 
 export function LibraryCard({ item }: LibraryCardProps) {
   return (
-    <article className="card-elevated flex h-full flex-col overflow-hidden">
+    <article className="surface-card flex h-full flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-1">
       {item.imagePath && (
         <div className="relative aspect-video w-full overflow-hidden bg-accent-muted/30">
           <Image
@@ -41,7 +41,7 @@ export function LibraryCard({ item }: LibraryCardProps) {
               href={item.pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex min-h-11 w-full items-center justify-center rounded-full bg-primary-solid px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-solid-hover"
+              className="mt-4 flex min-h-11 w-full items-center justify-center rounded-lg bg-primary-solid px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover"
             >
               View PDF
             </Link>

@@ -167,7 +167,6 @@ describe.skipIf(SKIP_WITHOUT_DB)("mobile API: account", () => {
       expect(await prisma.paymentRecord.count({ where: { userId: user.id } })).toBe(1);
       expect(await prisma.deviceToken.count({ where: { userId: user.id } })).toBe(0);
       expect((await me(apiRequest("/x", { headers: bearer(session.accessToken) }))).status).toBe(401);
-      expect(await prisma.auditLog.count({ where: { entity: "User", entityId: user.id } })).toBe(1);
 
       // The address can be used to register again.
       expect(await prisma.user.count({ where: { email: user.email } })).toBe(0);

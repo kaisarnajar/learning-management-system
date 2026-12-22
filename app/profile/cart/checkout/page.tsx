@@ -132,7 +132,7 @@ export default async function CartCheckoutPage({
         Back to Cart
       </Link>
 
-      <h2 className="mt-3 font-serif text-lg font-semibold text-foreground">Checkout</h2>
+      <h2 className="mt-3 font-serif text-2xl font-semibold text-foreground">Checkout</h2>
       <p className="mt-1 text-sm text-muted">
         Review your order, transfer the payment, then fill in the details below.
       </p>
@@ -150,7 +150,7 @@ export default async function CartCheckoutPage({
           paymentNote="Bookstore order"
         />
 
-        <div className="card-elevated p-6 sm:p-8">
+        <div className="surface-card p-6 sm:p-8">
           <BookCheckoutClient
             items={resolvedItems}
             totalAmountInrPaise={totalAmountInrPaise}

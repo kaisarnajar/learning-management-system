@@ -3,7 +3,7 @@ import { formatPrice } from "@/utils/money";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Section } from "@/components/site/Section";
+import { PageHero } from "@/components/shared/PageHero";
 import { BookStatusBadge } from "@/components/bookstore/BookStatusBadge";
 import { AddToCartButton } from "@/components/bookstore/AddToCartButton";
 import { getBookById } from "@/services/bookstore";
@@ -82,101 +82,107 @@ export default async function BookDetailPage({ params }: BookPageProps) {
   ]);
 
   return (
-    <Section>
-      <JsonLd data={[bookSchema, breadcrumbSchema]} />
-      <Link href="/bookstore" className="text-sm font-medium text-gold hover:underline">
-        ← Back to Bookstore
-      </Link>
+    <>
+      <PageHero title={book.title} description={`by ${book.author}`} />
 
-      <article className="mx-auto mt-6 max-w-4xl">
-        <div className="flex flex-col gap-8 md:flex-row">
-          {/* Left Column: Image & Add to Cart */}
-          <div className="flex-shrink-0 md:w-1/3">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border bg-accent-muted/30 shadow-sm">
-              {book.imagePath ? (
-                <Image
-                  src={book.imagePath}
-                  alt={book.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  priority
+      <div className="bg-background py-10 sm:py-12">
+        <div className="page-shell">
+          <JsonLd data={[bookSchema, breadcrumbSchema]} />
+          <Link
+            href="/bookstore"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary transition-colors hover:text-gold"
+          >
+            ← Back to Bookstore
+          </Link>
+
+          <article className="surface-card mx-auto mt-5 grid max-w-4xl gap-8 p-6 sm:p-8 md:grid-cols-[minmax(0,18rem)_1fr]">
+            {/* Book cover */}
+            <div>
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border bg-accent-muted/30 shadow-sm">
+                {book.imagePath ? (
+                  <Image
+                    src={book.imagePath}
+                    alt={book.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    priority
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-accent-muted to-gold/10 p-6">
+                    <svg
+                      className="h-16 w-16 text-primary/40"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.2}
+                      aria-hidden
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                      />
+                    </svg>
+                    <p className="text-center text-sm font-medium text-primary/60">{book.title}</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-6 hidden md:block">
+                <AddToCartButton
+                  bookId={book.id}
+                  title={book.title}
+                  author={book.author}
+                  priceInrPaise={book.priceInrPaise}
+                  mrpInrPaise={book.mrpInrPaise}
+                  imagePath={book.imagePath}
+                  status={book.status}
                 />
-              ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 to-gold/10 p-6">
-                  <svg
-                    className="h-16 w-16 text-primary/40"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.2}
-                    aria-hidden
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                    />
-                  </svg>
-                  <p className="text-center text-sm font-medium text-primary/50">{book.title}</p>
-                </div>
-              )}
-            </div>
-            
-            <div className="mt-6 hidden md:block">
-              <AddToCartButton
-                bookId={book.id}
-                title={book.title}
-                author={book.author}
-                priceInrPaise={book.priceInrPaise}
-                mrpInrPaise={book.mrpInrPaise}
-                imagePath={book.imagePath}
-                status={book.status}
-              />
-            </div>
-          </div>
-
-          {/* Right Column: Details */}
-          <div className="flex-1">
-            <div className="mb-3 flex items-center gap-3">
-              <BookStatusBadge status={book.status} />
-            </div>
-
-            <h1 className="font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-              {book.title}
-            </h1>
-            <p className="mt-2 text-lg text-muted">by {book.author}</p>
-
-            <div className="mt-6 flex items-baseline gap-3">
-              <span className="text-3xl font-bold text-primary">{formatPrice(book.priceInrPaise, { exact: true })}</span>
-              {book.mrpInrPaise > book.priceInrPaise && (
-                <span className="text-lg text-muted line-through">{formatPrice(book.mrpInrPaise, { exact: true })}</span>
-              )}
-            </div>
-
-            <div className="mt-8">
-              <h2 className="text-lg font-semibold text-foreground">Description</h2>
-              <div className="mt-3 space-y-4 text-base leading-relaxed text-muted">
-                {book.description.split('\\n').map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
               </div>
             </div>
 
-            <div className="mt-8 md:hidden">
-              <AddToCartButton
-                bookId={book.id}
-                title={book.title}
-                author={book.author}
-                priceInrPaise={book.priceInrPaise}
-                mrpInrPaise={book.mrpInrPaise}
-                imagePath={book.imagePath}
-                status={book.status}
-              />
+            {/* Details */}
+            <div className="min-w-0">
+              <div className="mb-3 flex items-center gap-3">
+                <BookStatusBadge status={book.status} />
+              </div>
+
+              <div className="flex items-baseline gap-3">
+                <span className="font-serif text-4xl font-semibold text-primary">
+                  {formatPrice(book.priceInrPaise, { exact: true })}
+                </span>
+                {book.mrpInrPaise > book.priceInrPaise && (
+                  <span className="text-lg text-muted line-through">
+                    {formatPrice(book.mrpInrPaise, { exact: true })}
+                  </span>
+                )}
+              </div>
+
+              <div className="mt-8 border-t border-border pt-6">
+                <h2 className="section-kicker">Description</h2>
+                <div className="mt-3 space-y-4 text-base leading-relaxed text-muted">
+                  {book.description.split('\\n').map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-8 md:hidden">
+                <AddToCartButton
+                  bookId={book.id}
+                  title={book.title}
+                  author={book.author}
+                  priceInrPaise={book.priceInrPaise}
+                  mrpInrPaise={book.mrpInrPaise}
+                  imagePath={book.imagePath}
+                  status={book.status}
+                />
+              </div>
             </div>
-          </div>
+          </article>
         </div>
-      </article>
-    </Section>
+      </div>
+    </>
   );
 }

@@ -20,16 +20,33 @@ export const REPORTING_ENDPOINTS_HEADER = `${CSP_REPORT_GROUP}="${CSP_REPORT_PAT
 
 export function buildContentSecurityPolicy(nonce: string, options?: { enforce?: boolean }): string {
   const isDev = process.env.NODE_ENV !== "production";
-  const imgSources = ["'self'", "data:", "blob:", "https://*.googleusercontent.com"];
+  const imgSources = [
+    "'self'",
+    "data:",
+    "blob:",
+    "https://*.googleusercontent.com",
+    "https://www.googletagmanager.com",
+    "https://www.google-analytics.com",
+    "https://*.google-analytics.com",
+  ];
   for (const host of publicStorageHosts()) imgSources.push(`https://${host}`);
 
   // Direct uploads PUT files to the R2 S3 endpoint (services/direct-upload.ts).
-  const connectSources = ["'self'", "https://vitals.vercel-insights.com"];
+  // GA4 beacons go to google-analytics.com (and regional subdomains).
+  const connectSources = [
+    "'self'",
+    "https://vitals.vercel-insights.com",
+    "https://www.google-analytics.com",
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+    "https://*.googletagmanager.com",
+  ];
   const r2AccountId = process.env.R2_ACCOUNT_ID?.trim();
   if (r2AccountId && /^[A-Za-z0-9]+$/.test(r2AccountId)) connectSources.push(`https://${r2AccountId}.r2.cloudflarestorage.com`);
 
-  // No third-party script hosts: Google Analytics was removed until a consent banner exists (plan D4).
-  const scriptSources = ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'"];
+  // GA loads only after consent (components/site/GoogleAnalytics.tsx); the
+  // nonce + strict-dynamic covers the tag, with the host as a fallback.
+  const scriptSources = ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", "https://www.googletagmanager.com"];
   if (isDev) scriptSources.push("'unsafe-eval'");
 
   const directives: Record<string, string[]> = {

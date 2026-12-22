@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Poppins, Amiri } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { indoPakArabic } from "@/utils/fonts/indo-pak-arabic";
@@ -6,6 +7,7 @@ import { CartProvider } from "@/components/bookstore/CartProvider";
 import { SessionProvider } from "@/components/providers/SessionProvider";
 import { ToastProvider } from "@/components/shared/ToastProvider";
 import { Footer } from "@/components/site/Footer";
+import { GoogleAnalytics } from "@/components/site/GoogleAnalytics";
 import { Header } from "@/components/site/Header";
 import { PwaRegister } from "@/components/site/PwaRegister";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
@@ -51,11 +53,13 @@ export const metadata: Metadata = {
   }
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html lang="en" className={`${poppins.variable} ${amiri.variable} ${indoPakArabic.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col overflow-x-hidden font-sans" suppressHydrationWarning>
@@ -67,6 +71,7 @@ export default function RootLayout({
               <Footer />
               <WhatsAppButton />
               <PwaRegister />
+              <GoogleAnalytics nonce={nonce} />
               <Analytics />
             </CartProvider>
           </ToastProvider>

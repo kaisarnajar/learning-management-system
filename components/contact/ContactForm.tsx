@@ -46,7 +46,7 @@ export function ContactForm({ defaultName = "", defaultEmail = "", isLoggedIn = 
     <form
       action={formAction}
 
-      className="card-elevated space-y-5 p-6 sm:p-8"
+      className="surface-card space-y-5 p-6 sm:p-8"
     >
       {state.error && (
         <p className="rounded-lg bg-destructive-bg px-4 py-3 text-sm text-destructive-text" role="alert">

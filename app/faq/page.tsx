@@ -28,30 +28,34 @@ export default function FaqPage() {
         ]}
       />
       <PageHero title="Frequently asked questions" description="How our online classes, fees and enrollment work." />
-      <section className="bg-surface py-12 sm:py-16">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          {FAQ_GROUPS.map((group) => (
-            <section key={group.heading} className="mt-10 first:mt-0">
-              <h2 className="font-serif text-2xl font-semibold text-foreground">{group.heading}</h2>
-              <div className="mt-4 space-y-3">
-                {group.items.map((item) => (
-                  <details key={item.question} className="card-elevated rounded-lg p-4">
-                    <summary className="cursor-pointer font-semibold text-foreground">
-                      <h3 className="inline">{item.question}</h3>
-                    </summary>
-                    <p className="mt-2 leading-relaxed text-muted">{item.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          ))}
-          <p className="mt-12 text-center text-muted">
-            Another question?{" "}
-            <Link href="/contact" className="font-medium text-gold hover:underline">
-              Contact us
-            </Link>
-            .
-          </p>
+      <section className="bg-background py-12 sm:py-16">
+        <div className="page-shell">
+          <div className="mx-auto max-w-3xl">
+            {FAQ_GROUPS.map((group) => (
+              <section key={group.heading} className="mt-10 first:mt-0">
+                <p className="section-kicker">Questions &amp; answers</p>
+                <h2 className="mt-2 font-serif text-2xl font-semibold text-foreground sm:text-3xl">{group.heading}</h2>
+                <div className="mt-5 space-y-3">
+                  {group.items.map((item) => (
+                    <details key={item.question} className="surface-card group p-4 sm:p-5">
+                      <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold text-foreground">
+                        <h3 className="inline">{item.question}</h3>
+                        <span className="text-lg text-gold transition-transform group-open:rotate-45" aria-hidden>+</span>
+                      </summary>
+                      <p className="mt-3 leading-relaxed text-muted">{item.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ))}
+            <p className="mt-12 text-center text-muted">
+              Another question?{" "}
+              <Link href="/contact" className="font-medium text-gold hover:underline">
+                Contact us
+              </Link>
+              .
+            </p>
+          </div>
         </div>
       </section>
     </>

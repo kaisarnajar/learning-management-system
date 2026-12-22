@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { sourceSerif } from "@/utils/fonts/source-serif-4";
 import { BRAND_CONFIG } from "@/config/brand";
+import { PageHero } from "@/components/shared/PageHero";
 
 const pageUrl = `${BRAND_CONFIG.websiteUrl.replace(/\/$/, "")}/terms-and-conditions`;
 
@@ -281,30 +281,14 @@ const termsSections = [
 
 export default function TermsAndConditionsPage() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#003527] via-teal-900 to-[#002117] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="pattern-islamic absolute inset-0 opacity-10 mix-blend-overlay pointer-events-none" />
-        <div className="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-[#cca72f]/0 via-[#cca72f] to-[#cca72f]/0 opacity-50"></div>
-        <div className="mx-auto max-w-4xl text-center">
-          <span className="inline-block rounded-full bg-brand-gold-alt/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-gold-alt border border-brand-gold-alt/20">
-            Legal Agreement
-          </span>
-          <h1 className={`${sourceSerif.className} mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl`}>
-            Terms &amp; Conditions
-          </h1>
-          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-brand-gold-alt"></div>
-          <p className="mt-4 text-sm text-white/80 sm:text-base">
-            Effective Date: <strong className="text-white">April 4, 2026</strong>
-          </p>
-        </div>
-      </section>
+    <div className="bg-background">
+      <PageHero title="Terms & Conditions" description="Legal Agreement · Effective Date: April 4, 2026" />
 
       {/* Main Content Area */}
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="page-shell py-10 sm:py-12">
         {/* Preamble Card */}
-        <div className="card-elevated p-6 sm:p-8 mb-10 border-l-4 border-l-brand-gold-alt">
-          <h2 className={`${sourceSerif.className} text-xl font-bold text-foreground mb-3`}>
+        <div className="surface-card mb-8 border-l-4 border-l-gold p-6 sm:p-8">
+          <h2 className={`font-serif text-xl font-semibold text-foreground mb-3`}>
             Welcome to {BRAND_CONFIG.name}
           </h2>
           <p className="leading-relaxed text-muted text-sm sm:text-base">
@@ -318,14 +302,14 @@ export default function TermsAndConditionsPage() {
             <article
               key={sec.id}
               id={sec.id}
-              className="card-elevated p-6 sm:p-8 scroll-mt-24 transition-shadow hover:shadow-md"
+              className="surface-card scroll-mt-24 p-6 transition-shadow hover:shadow-md sm:p-8"
             >
               <div className="flex items-start gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-solid/10 text-primary font-bold text-sm">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-muted text-gold font-bold text-sm">
                   {sec.number}
                 </span>
                 <div className="flex-1">
-                  <h2 className={`${sourceSerif.className} text-xl font-bold text-foreground mb-4`}>
+                  <h2 className={`font-serif text-xl font-semibold text-foreground mb-4`}>
                     {sec.title}
                   </h2>
                   <div className="text-sm sm:text-base text-muted">

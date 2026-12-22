@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { BRAND_CONFIG } from "@/config/brand";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { auth } from "@/services/auth";
-import { sourceSerif } from "@/utils/fonts/source-serif-4";
 import { PageHero } from "@/components/shared/PageHero";
 
 const baseUrl = BRAND_CONFIG.websiteUrl.replace(/\/$/, "");
@@ -48,29 +47,30 @@ export default async function ContactPage({
       <PageHero tall title="Send a Message" description="We would love to hear from you. Please fill out the form below and our team will get back to you within 2-3 business days." />
 
       {/* Form Section */}
-      <section className="relative bg-surface py-20 sm:py-24">
-        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
-          
-          {params.submitted === "1" && (
-            <div className="motion-safe:animate-fade-up mb-8 rounded-xl border border-brand-gold-alt/30 bg-gold/5 p-6 text-center">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gold/20 text-gold">
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
+      <section className="bg-background py-12 sm:py-16">
+        <div className="page-shell">
+          <div className="mx-auto max-w-2xl">
+            {params.submitted === "1" && (
+              <div className="surface-card motion-safe:animate-fade-up mb-6 p-6 text-center">
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-success-bg text-success-text">
+                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 className="font-serif text-xl font-semibold text-foreground">Message Sent Successfully</h3>
+                <p className="mt-2 text-muted">
+                  Thank you. Your message has been received. We aim to respond within 2–3 business days.
+                </p>
               </div>
-              <h3 className={`${sourceSerif.className} text-xl font-semibold text-primary`}>Message Sent Successfully</h3>
-              <p className="mt-2 text-muted">
-                Thank you. Your message has been received. We aim to respond within 2–3 business days.
-              </p>
-            </div>
-          )}
+            )}
 
-          <div className="motion-safe:animate-fade-up" style={{ animationDelay: '150ms', animationFillMode: 'both' }}>
-            <ContactForm
-              defaultName={session?.user?.name ?? ""}
-              defaultEmail={session?.user?.email ?? ""}
-              isLoggedIn={Boolean(session?.user)}
-            />
+            <div className="motion-safe:animate-fade-up">
+              <ContactForm
+                defaultName={session?.user?.name ?? ""}
+                defaultEmail={session?.user?.email ?? ""}
+                isLoggedIn={Boolean(session?.user)}
+              />
+            </div>
           </div>
         </div>
       </section>

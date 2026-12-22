@@ -71,77 +71,93 @@ export default async function LearnPage({ params }: PageProps) {
       <JsonLd data={schemas} />
       <PageHero title={page.heading} description={page.intro} />
 
-      <section className="bg-surface py-12 sm:py-16">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <nav aria-label="Breadcrumb" className="text-sm text-muted">
-            <Link href="/" className="hover:underline">Home</Link> /{" "}
-            <Link href="/learn" className="hover:underline">Learn</Link> / <span>{page.label}</span>
+      <section className="bg-background py-12 sm:py-16">
+        <div className="page-shell">
+          <nav aria-label="Breadcrumb" className="mx-auto max-w-3xl text-sm text-muted">
+            <Link href="/" className="hover:text-gold hover:underline">Home</Link> /{" "}
+            <Link href="/learn" className="hover:text-gold hover:underline">Learn</Link> / <span>{page.label}</span>
           </nav>
 
-          {page.sections.map((section) => (
-            <section key={section.heading} className="mt-10">
-              <h2 className="font-serif text-2xl font-semibold text-foreground">{section.heading}</h2>
-              <BlogMarkdown markdown={section.body} />
-            </section>
-          ))}
-        </div>
-
-        {courses.length > 0 && (
-          <div className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="text-center font-serif text-2xl font-semibold text-foreground">Courses open now</h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {courses.map((course) => (
-                <CourseCard key={course.id} course={course} />
-              ))}
-            </div>
-            <p className="mt-8 text-center">
-              <Link href="/courses" className="font-medium text-gold hover:underline">
-                See all courses →
-              </Link>
-            </p>
-          </div>
-        )}
-
-        <div className="mx-auto mt-14 max-w-3xl px-4 sm:px-6">
-          <h2 className="font-serif text-2xl font-semibold text-foreground">Frequently asked questions</h2>
-          <div className="mt-6 space-y-3">
-            {page.faqs.map((faq) => (
-              <details key={faq.question} className="card-elevated group rounded-lg p-4" open>
-                <summary className="cursor-pointer font-semibold text-foreground">
-                  <h3 className="inline">{faq.question}</h3>
-                </summary>
-                <p className="mt-2 leading-relaxed text-muted">{faq.answer}</p>
-              </details>
+          <div className="mx-auto mt-6 max-w-3xl space-y-6">
+            {page.sections.map((section) => (
+              <section key={section.heading} className="surface-card p-6 sm:p-8">
+                <h2 className="font-serif text-2xl font-semibold text-foreground">{section.heading}</h2>
+                <BlogMarkdown markdown={section.body} />
+              </section>
             ))}
           </div>
 
-          <div className="mt-12 rounded-xl border border-border bg-accent-muted/30 p-6 text-center">
-            <h2 className="font-serif text-xl font-semibold text-foreground">Ready to start?</h2>
-            <p className="mt-2 text-muted">Pick a course, or message us on WhatsApp and we will help you choose.</p>
-            <div className="mt-4 flex flex-wrap justify-center gap-3">
-              <Link href="/courses" className="rounded bg-brand-gold-alt px-6 py-2.5 text-sm font-semibold text-brand-gold-dark-text hover:bg-brand-gold-light">
-                Browse courses
-              </Link>
-              <Link href="/contact" className="rounded border border-border px-6 py-2.5 text-sm font-semibold text-foreground hover:bg-surface">
-                Contact us
-              </Link>
-            </div>
-          </div>
-
-          {related.length > 0 && (
-            <nav aria-label="Related subjects" className="mt-12">
-              <h2 className="font-serif text-xl font-semibold text-foreground">Related subjects</h2>
-              <ul className="mt-3 flex flex-wrap gap-3">
-                {related.map((item) => (
-                  <li key={item.slug}>
-                    <Link href={`/learn/${item.slug}`} className="inline-block rounded-full border border-border px-4 py-1.5 text-sm text-foreground hover:border-gold/50">
-                      {item.heading}
-                    </Link>
-                  </li>
+          {courses.length > 0 && (
+            <div className="mx-auto mt-14 max-w-6xl">
+              <p className="section-kicker text-center">Start learning</p>
+              <h2 className="mt-2 text-center font-serif text-2xl font-semibold text-foreground sm:text-3xl">Courses open now</h2>
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {courses.map((course) => (
+                  <CourseCard key={course.id} course={course} />
                 ))}
-              </ul>
-            </nav>
+              </div>
+              <p className="mt-8 text-center">
+                <Link
+                  href="/courses"
+                  className="inline-flex min-h-11 items-center font-semibold text-gold hover:underline"
+                >
+                  See all courses →
+                </Link>
+              </p>
+            </div>
           )}
+
+          <div className="mx-auto mt-14 max-w-3xl">
+            <h2 className="font-serif text-2xl font-semibold text-foreground">Frequently asked questions</h2>
+            <div className="mt-6 space-y-3">
+              {page.faqs.map((faq) => (
+                <details key={faq.question} className="surface-card group p-4 sm:p-5" open>
+                  <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold text-foreground">
+                    <h3 className="inline">{faq.question}</h3>
+                    <span className="text-lg text-gold transition-transform group-open:rotate-45" aria-hidden>+</span>
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-muted">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+
+            <div className="surface-card mt-12 p-6 text-center sm:p-8">
+              <h2 className="font-serif text-2xl font-semibold text-foreground">Ready to start?</h2>
+              <p className="mt-2 text-muted">Pick a course, or message us on WhatsApp and we will help you choose.</p>
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                <Link
+                  href="/courses"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover"
+                >
+                  Browse courses
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-gold/40 hover:bg-accent-muted/50"
+                >
+                  Contact us
+                </Link>
+              </div>
+            </div>
+
+            {related.length > 0 && (
+              <nav aria-label="Related subjects" className="mt-12">
+                <h2 className="font-serif text-xl font-semibold text-foreground">Related subjects</h2>
+                <ul className="mt-4 flex flex-wrap gap-3">
+                  {related.map((item) => (
+                    <li key={item.slug}>
+                      <Link
+                        href={`/learn/${item.slug}`}
+                        className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 text-sm text-foreground transition-colors hover:border-gold/50 hover:bg-accent-muted/40"
+                      >
+                        {item.heading}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
         </div>
       </section>
     </>

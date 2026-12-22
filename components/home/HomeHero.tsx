@@ -69,16 +69,63 @@ export function HomeHero() {
           </ul>
         </div>
 
-        <div className="relative min-w-0">
+        <div className="relative min-w-0 animate-fade-up [animation-delay:150ms]">
           <div
             className="pointer-events-none absolute -inset-3 -z-10 rounded-t-[7rem] rounded-b-[2rem] border border-gold-bright/20"
             aria-hidden
           />
-          <div className="overflow-hidden rounded-[1.75rem] border border-gold-bright/45 bg-[#fffdf8] text-foreground shadow-[0_30px_70px_-28px_rgba(0,0,0,0.55)]">
-            <div className="h-1.5 bg-gradient-to-r from-gold-bright/30 via-gold-bright to-gold-bright/30" aria-hidden />
-            <div className="p-6 sm:p-8">
+          <div
+            className="pointer-events-none absolute -right-10 -top-10 -z-10 h-64 w-64 rounded-full bg-gold-bright/20 blur-3xl animate-glow"
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute -bottom-12 -left-10 -z-10 h-56 w-56 rounded-full bg-[#11634b]/50 blur-3xl animate-glow [animation-delay:1.5s]"
+            aria-hidden
+          />
+
+          <svg
+            className="pointer-events-none absolute -left-6 top-10 -z-10 hidden h-8 w-8 animate-float text-gold-light/60 sm:block"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden
+          >
+            <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
+          </svg>
+          <svg
+            className="pointer-events-none absolute -right-5 bottom-14 -z-10 hidden h-5 w-5 animate-float text-gold-light/50 [animation-delay:1.6s] [animation-duration:5s] sm:block"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden
+          >
+            <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
+          </svg>
+
+          <article className="group relative overflow-hidden rounded-[1.75rem] border border-gold-bright/45 bg-gradient-to-br from-[#0f5a43] via-[#0a4936] to-[#042a1f] text-white shadow-[0_30px_70px_-28px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/5 transition-[border-color,box-shadow] duration-500 hover:border-gold-bright/70 hover:shadow-[0_35px_80px_-25px_rgba(0,0,0,0.75),0_0_50px_-18px_rgba(216,174,69,0.45)]">
+            <div className="pattern-islamic pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden />
+            <div
+              className="pointer-events-none absolute -top-24 left-1/2 h-52 w-[130%] -translate-x-1/2 rounded-full bg-gold-bright/10 blur-2xl"
+              aria-hidden
+            />
+            <div className="relative h-1.5 overflow-hidden" aria-hidden>
+              <div className="h-full w-full bg-[linear-gradient(110deg,rgba(216,174,69,0.25)_20%,#e7c76a_45%,#fff3c4_50%,#e7c76a_55%,rgba(216,174,69,0.25)_80%)] bg-[length:200%_100%] animate-shimmer" />
+            </div>
+
+            <div className="relative p-7 sm:p-9">
+              <span
+                className="pointer-events-none absolute left-5 top-5 h-8 w-8 rounded-tl-xl border-l border-t border-gold-light/25"
+                aria-hidden
+              />
+              <span
+                className="pointer-events-none absolute bottom-5 right-5 h-8 w-8 rounded-br-xl border-b border-r border-gold-light/25"
+                aria-hidden
+              />
+
               <div className="text-center">
-                <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-accent-muted text-gold">
+                <span className="relative mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold-light/30 bg-gold-light/10 text-gold-light shadow-[0_0_30px_-8px_rgba(231,199,106,0.7)]">
+                  <span
+                    className="pointer-events-none absolute -inset-2 rounded-full border border-gold-light/15 animate-soft-pulse"
+                    aria-hidden
+                  />
                   <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
                     <path
                       strokeLinecap="round"
@@ -88,7 +135,7 @@ export function HomeHero() {
                     />
                   </svg>
                 </span>
-                <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">
+                <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-gold-light">
                   Seek knowledge
                 </p>
               </div>
@@ -96,42 +143,27 @@ export function HomeHero() {
               <p
                 lang="ar"
                 dir="rtl"
-                className={`${indoPakArabic.className} indo-pak-arabic mt-6 text-center text-[1.75rem] leading-[2] text-[#073d2d] sm:text-[2rem]`}
+                className={`${indoPakArabic.className} indo-pak-arabic mt-6 text-center text-[1.75rem] leading-[2] text-[#f6e7bd] sm:text-[2rem]`}
               >
                 خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
               </p>
 
               <div className="my-5 flex items-center justify-center gap-3" aria-hidden>
-                <span className="h-px w-12 bg-gold/35" />
-                <span className="h-2 w-2 rotate-45 bg-gold" />
-                <span className="h-px w-12 bg-gold/35" />
+                <span className="h-px w-12 bg-gold-light/30" />
+                <span className="h-2 w-2 rotate-45 bg-gold-light animate-soft-pulse" />
+                <span className="h-px w-12 bg-gold-light/30" />
               </div>
 
               <blockquote className="text-center">
-                <p className="font-serif text-lg leading-relaxed text-foreground sm:text-xl">
+                <p className="font-serif text-lg leading-relaxed text-white/90 sm:text-xl">
                   &ldquo;The best among you are those who learn the Quran and teach it.&rdquo;
                 </p>
-                <footer className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                <footer className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-gold-light/70">
                   Sahih al-Bukhari · 5027
                 </footer>
               </blockquote>
-
-              <div className="mt-7 rounded-2xl bg-[#073d2d] p-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-5">
-                <div>
-                  <h2 className="font-serif text-lg font-semibold">Start your journey today</h2>
-                  <p className="mt-1 text-xs leading-relaxed text-white/70">
-                    Find the right course for your level and routine.
-                  </p>
-                </div>
-                <Link
-                  href="/courses"
-                  className="mt-4 inline-flex min-h-10 shrink-0 items-center justify-center rounded-full bg-gold-bright px-5 text-sm font-semibold text-[#073d2d] transition-colors hover:bg-gold-light sm:mt-0"
-                >
-                  View courses
-                </Link>
-              </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>

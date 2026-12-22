@@ -37,22 +37,21 @@ export default async function AnnouncementsPage({
       <PageHero title="Announcements" description="Stay updated with the latest events, programs, and notices from the academy." />
 
       {/* Main Content Area */}
-      <section className="bg-surface py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
+      <section className="bg-background py-12 sm:py-16">
+        <div className="page-shell">
           {/* Search Form */}
-          <div className="motion-safe:animate-fade-up mx-auto mb-12 max-w-2xl">
-            <div className="card-elevated rounded-xl bg-surface p-4 shadow-md sm:p-5">
+          <div className="motion-safe:animate-fade-up mx-auto mb-10 max-w-2xl">
+            <div className="surface-card p-4 sm:p-5">
               <ListSearchForm action="/announcements" query={q} placeholder="Search announcements..." />
             </div>
           </div>
 
           {totalCount === 0 ? (
-            <p className="motion-safe:animate-fade-up mt-12 rounded-lg border border-dashed border-border bg-surface px-6 py-16 text-center text-muted">
+            <p className="surface-card motion-safe:animate-fade-up border-dashed px-6 py-16 text-center text-muted">
               No announcements at the moment. Please check again soon.
             </p>
           ) : (
-            <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {announcements.map((announcement, index) => {
                 const animationDelay = `${(index % GRID_PAGE_SIZE) * 100}ms`;
                 return (

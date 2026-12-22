@@ -56,22 +56,21 @@ export default async function BlogPage({
       <PageHero title="Blog" description="Articles, guidance, and updates from our teachers and scholars." />
 
       {/* Main Content Area */}
-      <section className="bg-surface py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
+      <section className="bg-background py-12 sm:py-16">
+        <div className="page-shell">
           {/* Search Form */}
-          <div className="motion-safe:animate-fade-up mx-auto mb-12 max-w-2xl">
-            <div className="card-elevated rounded-xl bg-surface p-4 shadow-md sm:p-5">
+          <div className="motion-safe:animate-fade-up mx-auto mb-10 max-w-2xl">
+            <div className="surface-card p-4 sm:p-5">
               <ListSearchForm action="/blog" query={q} placeholder="Search blog posts..." />
             </div>
           </div>
 
           {totalCount === 0 ? (
-            <p className="motion-safe:animate-fade-up mt-10 text-center text-muted py-12">
+            <p className="surface-card motion-safe:animate-fade-up px-6 py-12 text-center text-muted">
               {q ? "No blogs found matching your search." : "No blog posts published yet. Check back soon."}
             </p>
           ) : (
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((post, index) => {
                 const animationDelay = `${(index % GRID_PAGE_SIZE) * 100}ms`;
                 return (

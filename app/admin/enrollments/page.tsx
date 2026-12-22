@@ -76,7 +76,7 @@ async function AdminEnrollmentsList({ params, q }: { params: PageParams; q?: str
               href={href}
               className={`inline-flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-primary text-white"
+                  ? "bg-primary-solid text-white"
                   : "bg-surface text-foreground hover:bg-background/80 border border-border"
               }`}
               aria-current={active ? "page" : undefined}
@@ -134,7 +134,7 @@ async function AdminEnrollmentsList({ params, q }: { params: PageParams; q?: str
               </p>
               <Link
                 href="/admin/payments#enrollment-fees"
-                className="inline-flex shrink-0 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90"
+                className="inline-flex shrink-0 items-center justify-center rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white hover:bg-primary-solid/90"
               >
                 Go to enrollment fee approvals
               </Link>

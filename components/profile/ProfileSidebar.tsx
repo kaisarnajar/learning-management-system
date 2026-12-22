@@ -96,7 +96,7 @@ export function ProfileSidebar({ unreadCount = 0 }: { unreadCount?: number }) {
                 data-active={active}
                 className={`relative flex shrink-0 snap-start items-center rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-300 ease-out md:justify-start md:rounded-lg md:px-3 md:py-2 md:font-medium ${
                   active
-                    ? "scale-[1.02] bg-primary text-white shadow-md shadow-primary/25 md:scale-100 md:shadow-sm"
+                    ? "scale-[1.02] bg-primary-solid text-white shadow-md shadow-primary/25 md:scale-100 md:shadow-sm"
                     : "text-foreground/70 hover:scale-[1.02] hover:bg-surface-muted-hover hover:text-foreground md:text-foreground md:hover:scale-100 md:hover:bg-accent-muted/50"
                 }`}
               >
@@ -106,7 +106,7 @@ export function ProfileSidebar({ unreadCount = 0 }: { unreadCount?: number }) {
                 {link.href === "/profile/notifications" && unreadCount > 0 && (
                   <span
                     className={`ml-2 inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-ui-nano font-bold tracking-wide transition-colors ${
-                      active ? "bg-white/25 text-white" : "bg-primary text-white"
+                      active ? "bg-white/25 text-white" : "bg-primary-solid text-white"
                     }`}
                   >
                     {unreadCount > 99 ? "99+" : unreadCount}

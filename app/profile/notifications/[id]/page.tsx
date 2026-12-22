@@ -74,11 +74,11 @@ export default async function NotificationDetailsPage({
           </span>
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
-              unread ? "bg-primary/10 text-primary" : "bg-accent-muted text-muted"
+              unread ? "bg-primary-solid/10 text-primary" : "bg-accent-muted text-muted"
             }`}
           >
             <span
-              className={`h-1.5 w-1.5 rounded-full ${unread ? "bg-primary" : "bg-muted"}`}
+              className={`h-1.5 w-1.5 rounded-full ${unread ? "bg-primary-solid" : "bg-muted"}`}
               aria-hidden
             />
             {unread ? "Unread" : "Read"}
@@ -111,7 +111,7 @@ export default async function NotificationDetailsPage({
           <div className="mt-8 border-t border-border/60 pt-6">
             <Link
               href={notification.href}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary-solid px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover"
             >
               {relatedLabel}
               <svg

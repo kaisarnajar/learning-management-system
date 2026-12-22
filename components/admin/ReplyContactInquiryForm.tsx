@@ -45,7 +45,7 @@ export function ReplyContactInquiryForm({ inquiry, action }: ReplyContactInquiry
 
       <SubmitButton
         type="submit"
-        className="min-h-11 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-light"
+        className="min-h-11 rounded-full bg-primary-solid px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover"
       >
         {isReplied ? "Update reply & resend email" : "Send reply"}
       </SubmitButton>

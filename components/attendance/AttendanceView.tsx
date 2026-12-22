@@ -101,7 +101,7 @@ export function AttendanceView({ courseId, baseUrl, date, records }: AttendanceV
         </Link>
         <Link
           href={`${baseUrl}/${courseId}/attendance/${toDateInputValue(date)}/edit`}
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
         >
           Edit Records
         </Link>

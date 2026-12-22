@@ -57,8 +57,8 @@ export function AuthNav({ mobile = false, onLinkClick }: { mobile?: boolean; onL
         href="/register"
         className={
           mobile
-            ? "flex min-h-11 items-center rounded-full bg-primary px-3 text-base font-medium text-white"
-            : "whitespace-nowrap rounded-full bg-primary px-2 py-2 text-ui-xs font-semibold text-white transition-colors hover:bg-primary-light 2xl:px-3 2xl:text-sm"
+            ? "flex min-h-11 items-center rounded-full bg-primary-solid px-3 text-base font-medium text-white"
+            : "whitespace-nowrap rounded-full bg-primary-solid px-2 py-2 text-ui-xs font-semibold text-white transition-colors hover:bg-primary-solid-hover 2xl:px-3 2xl:text-sm"
         }
         onClick={onLinkClick}
       >

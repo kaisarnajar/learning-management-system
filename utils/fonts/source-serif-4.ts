@@ -11,4 +11,5 @@ export const sourceSerif = localFont({
   style: "normal",
   display: "swap",
   adjustFontFallback: "Times New Roman",
+  variable: "--font-source-serif",
 });

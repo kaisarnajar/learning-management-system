@@ -103,7 +103,7 @@ export function ShippingSlabForm() {
         type="submit"
         disabled={loading}
         isSubmitting={loading}
-        className="w-full min-h-11 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60 transition-colors"
+        className="w-full min-h-11 rounded-full bg-primary-solid px-4 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60 transition-colors"
       >
         {loading ? "Adding…" : "Add Slab"}
       </SubmitButton>

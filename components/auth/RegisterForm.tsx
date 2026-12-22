@@ -254,7 +254,7 @@ export function RegisterForm({ googleEnabled }: { googleEnabled: boolean }) {
           <SubmitButton isSubmitting={loading}
             type="submit"
             disabled={loading || !isValid}
-            className="min-h-11 w-full rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:opacity-60"
+            className="min-h-11 w-full rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover disabled:opacity-60"
           >
             {loading ? "Creating account…" : "Register with Email"}
           </SubmitButton>

@@ -160,7 +160,7 @@ export function CartPageClient({
           <p className="mt-1 text-sm text-muted">Browse our bookstore to add books.</p>
           <Link
             href="/bookstore"
-            className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light transition-colors"
+            className="mt-4 inline-flex rounded-full bg-primary-solid px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors"
           >
             Browse Bookstore
           </Link>
@@ -169,10 +169,10 @@ export function CartPageClient({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex gap-2">
-              <button type="button" onClick={selectAll} className="min-h-11 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60 transition-colors">
+              <button type="button" onClick={selectAll} className="min-h-11 rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60 transition-colors">
                 Select all
               </button>
-              <button type="button" onClick={deselectAll} className="min-h-11 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60 transition-colors">
+              <button type="button" onClick={deselectAll} className="min-h-11 rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60 transition-colors">
                 Deselect all
               </button>
             </div>
@@ -274,7 +274,7 @@ export function CartPageClient({
                 aria-disabled={selectedItems.length === 0}
                 className={`mt-4 flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-semibold text-white transition-colors ${
                   selectedItems.length > 0
-                    ? "bg-primary hover:bg-primary-light"
+                    ? "bg-primary-solid hover:bg-primary-solid-hover"
                     : "cursor-not-allowed bg-border"
                 }`}
               >

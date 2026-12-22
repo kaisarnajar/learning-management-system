@@ -56,7 +56,7 @@ export function AdminCertificatesTable({
               </td>
               <td className="px-4 py-3 text-foreground">{cert.course.title}</td>
               <td className="px-4 py-3">
-                <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                <span className="inline-flex items-center rounded-full bg-primary-solid/10 px-2 py-0.5 text-xs font-medium text-primary">
                   {cert.certificateType === "APPRECIATION" ? "Appreciation" : "Completion"}
                 </span>
               </td>
@@ -74,7 +74,7 @@ export function AdminCertificatesTable({
                 <div className="flex items-center justify-end gap-2">
                   <Link
                     href={`/admin/certificates/${cert.id}`}
-                    className="inline-flex min-h-8 items-center justify-center rounded-md border border-primary bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors"
+                    className="inline-flex min-h-8 items-center justify-center rounded-md border border-primary bg-primary-solid/5 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary-solid/10 transition-colors"
                   >
                     View
                   </Link>

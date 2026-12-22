@@ -136,7 +136,7 @@ export function PaymentApprovalsTable({
                         const result = await confirmMonthlyPayment(submission.id, returnTo); 
                         if (result?.error) addToast(result.error, "error"); 
                       }} 
-                      trigger={<button type="button" className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-light transition-colors">Confirm</button>} 
+                      trigger={<button type="button" className="rounded-md bg-primary-solid px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-solid-hover transition-colors">Confirm</button>}
                     />
                     <ConfirmationModal 
                       title="Decline Payment" 

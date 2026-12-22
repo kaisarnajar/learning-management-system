@@ -106,7 +106,7 @@ export default async function LibraryItemPage({ params }: LibraryItemPageProps) 
               href={item.pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+              className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover"
             >
               View / download PDF
             </Link>

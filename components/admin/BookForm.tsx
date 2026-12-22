@@ -150,7 +150,7 @@ export function BookForm({ book, featuredCount, action, submitLabel }: BookFormP
           type="file"
           accept="image/jpeg,image/png,image/webp,image/gif"
           onChange={handleImageChange}
-          className="mt-2 w-full text-sm text-muted file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-primary-light"
+          className="mt-2 w-full text-sm text-muted file:mr-3 file:rounded-md file:border-0 file:bg-primary-solid file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-primary-light"
         />
         <input
           type="hidden"
@@ -400,7 +400,7 @@ export function BookForm({ book, featuredCount, action, submitLabel }: BookFormP
         type="submit"
         disabled={loading || !isValid}
         isSubmitting={loading}
-        className="min-h-11 rounded-full bg-primary px-8 py-2.5 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60 transition-colors"
+        className="min-h-11 rounded-full bg-primary-solid px-8 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60 transition-colors"
       >
         {loading ? "Saving…" : submitLabel}
       </SubmitButton>

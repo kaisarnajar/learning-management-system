@@ -27,7 +27,7 @@ export function FatwaCategoryFilter({ activeCategory }: FatwaCategoryFilterProps
             href={href}
             className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
               isActive
-                ? "bg-primary text-white shadow-sm"
+                ? "bg-primary-solid text-white shadow-sm"
                 : "border border-border bg-surface text-foreground hover:bg-accent-muted/50"
             }`}
           >

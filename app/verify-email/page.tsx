@@ -103,7 +103,7 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
           <div className="text-center">
           <button
             type="submit"
-            className="inline-block rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+            className="inline-block rounded-full bg-primary-solid px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover"
           >
             Confirm email
           </button>
@@ -143,7 +143,7 @@ function VerificationResult({ success, message }: { success: boolean; message: s
         <div className="mt-6">
           <Link
             href={success ? "/profile" : "/login"}
-            className="inline-block rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+            className="inline-block rounded-full bg-primary-solid px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover"
           >
             {success ? "Go to Dashboard" : "Back to Login"}
           </Link>

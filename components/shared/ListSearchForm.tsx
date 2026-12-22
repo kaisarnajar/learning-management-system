@@ -53,7 +53,7 @@ export function ListSearchForm({
 
         <button
           type="submit"
-          className="w-full sm:w-auto rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90"
+          className="w-full sm:w-auto rounded-md bg-primary-solid px-4 py-2 text-sm font-medium text-white hover:bg-primary-solid/90"
         >
           Search
         </button>

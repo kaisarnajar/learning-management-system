@@ -115,7 +115,7 @@ export default async function AdminBookOrdersPage({
               href={href}
               className={`inline-flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-primary text-white"
+                  ? "bg-primary-solid text-white"
                   : "bg-surface text-foreground hover:bg-accent-muted/50"
               }`}
               aria-current={active ? "page" : undefined}
@@ -124,7 +124,7 @@ export default async function AdminBookOrdersPage({
               {item.count > 0 && (
                 <span
                   className={`ml-2 inline-flex items-center justify-center rounded-full px-2 py-0.5 text-xs font-semibold ${
-                    active ? "bg-surface/20 text-white" : "bg-primary/10 text-primary"
+                    active ? "bg-surface/20 text-white" : "bg-primary-solid/10 text-primary"
                   }`}
                 >
                   {item.count}

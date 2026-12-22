@@ -427,7 +427,7 @@ export function CourseForm({ course, teachers, featuredCount, action, submitLabe
       <SubmitButton
         type="submit"
         disabled={!isValid}
-        className="min-h-11 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60"
+        className="min-h-11 rounded-md bg-primary-solid px-6 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitLabel}
       </SubmitButton>

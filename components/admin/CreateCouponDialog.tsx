@@ -38,7 +38,7 @@ export function CreateCouponDialog({ courses }: { courses: CourseOption[] }) {
     <>
       <button
         onClick={openDialog}
-        className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-light transition-colors"
+        className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-solid-hover transition-colors"
       >
         + Create Default Coupon
       </button>
@@ -159,7 +159,7 @@ export function CreateCouponDialog({ courses }: { courses: CourseOption[] }) {
             >
               Cancel
             </button>
-            <SubmitButton className="min-h-10 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors">
+            <SubmitButton className="min-h-10 rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors">
               Create Coupon
             </SubmitButton>
           </div>

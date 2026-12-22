@@ -29,7 +29,7 @@ export function TabPills({
           href={item.href}
           className={`rounded-full px-4 py-2 text-sm font-medium${transition ? " transition-colors" : ""} ${
             item.active
-              ? "bg-primary text-white"
+              ? "bg-primary-solid text-white"
               : "border border-border text-foreground hover:bg-accent-muted/50"
           }`}
         >

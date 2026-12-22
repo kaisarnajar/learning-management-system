@@ -47,7 +47,7 @@ export default async function AdminDailyInspirationPage({
         </div>
         <Link
           href="/admin/daily-inspiration/new"
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover"
         >
           New post
         </Link>

@@ -50,7 +50,7 @@ export function SignOutButton({ className, children = "Sign Out" }: SignOutButto
             type="button"
             onClick={handleConfirmSignOut}
             disabled={isLoading}
-            className="min-h-10 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-70 disabled:cursor-not-allowed"
+            className="min-h-10 rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {isLoading ? "Signing out..." : "Sign out"}
           </button>

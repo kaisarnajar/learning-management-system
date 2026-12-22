@@ -1,28 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f4f4;
-  --foreground: #1a1a1a;
-  --gold: #d4a017;
-  --gold-light: #f0c14a;
-  --gold-dark: #b8860b;
-  --teal: #0d4a4a;
-  --teal-dark: #083333;
-  --teal-pattern: #0f5252;
-  --primary: var(--gold);
-  --primary-light: var(--gold-light);
-  --accent: var(--gold);
-  --accent-warm: var(--gold-dark);
-  --accent-muted: #fef9e7;
-  --surface: #ffffff;
-  --surface-muted: #f9fafb;
-  --surface-muted-hover: #f3f4f6;
-  --muted: #5c5c5c;
-  --border: #e5e5e5;
-  --input-bg: #ffffff;
-  --input-border: #e5e5e5;
-  --ring: var(--gold);
-  
+  /* Modern Islamic academy: deep emerald, warm gold, and ivory. */
+  --background: #f7f4ec;
+  --foreground: #18251f;
+  --gold: #96700f;
+  --gold-light: #e7c76a;
+  --gold-dark: #765508;
+  --gold-bright: #d8ae45;
+  --gold-foreground: #ffffff;
+  --teal: #0a4936;
+  --teal-dark: #073d2d;
+  --teal-pattern: #0f5540;
+
+  /* Text/accent primary changes with the colour scheme; solid surfaces do not. */
+  --primary: #0a4936;
+  --primary-light: #11634b;
+  --primary-solid: #0a4936;
+  --primary-solid-hover: #11634b;
+  --primary-foreground: #ffffff;
+  --accent: #96700f;
+  --accent-warm: #765508;
+  --accent-muted: #f1ead8;
+  --surface: #fffdf8;
+  --surface-muted: #f4f0e5;
+  --surface-muted-hover: #ebe5d6;
+  --muted: #59665f;
+  --border: #e2dac6;
+  --input-bg: #fffdf8;
+  --input-border: #d8cfb9;
+  --ring: #0a4936;
+
   /* Status Colors (Light Mode) */
   --success-bg: #d1fae5;
   --success-text: #064e3b;
@@ -39,17 +47,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #121212;
-    --foreground: #e5e5e5;
-    --surface: #1e1e1e;
-    --surface-muted: #262626;
-    --surface-muted-hover: #333333;
-    --muted: #a3a3a3;
-    --border: #333333;
-    --accent-muted: #2d2612;
-    --input-bg: #1e1e1e;
-    --input-border: #333333;
-    --card-shadow: 0 8px 30px -8px rgb(0 0 0 / 0.5);
+    --background: #0d1713;
+    --foreground: #edf3ee;
+    --gold: #e2bd58;
+    --gold-light: #f0d587;
+    --gold-dark: #c79b36;
+    --gold-bright: #d8ae45;
+    --gold-foreground: #073d2d;
+    --primary: #b7d9c8;
+    --primary-light: #d3e9dd;
+    --primary-solid: #0a4936;
+    --primary-solid-hover: #11634b;
+    --primary-foreground: #ffffff;
+    --accent: #e2bd58;
+    --accent-warm: #f0d587;
+    --accent-muted: #292515;
+    --surface: #14221b;
+    --surface-muted: #1a2a22;
+    --surface-muted-hover: #24382e;
+    --muted: #aab8b0;
+    --border: #30463a;
+    --input-bg: #14221b;
+    --input-border: #3a5044;
+    --ring: #b7d9c8;
+    --card-shadow: 0 12px 34px -12px rgb(0 0 0 / 0.55);
 
     /* Status Colors (Dark Mode) */
     --success-bg: #064e3b;
@@ -68,6 +89,9 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-light: var(--primary-light);
+  --color-primary-solid: var(--primary-solid);
+  --color-primary-solid-hover: var(--primary-solid-hover);
+  --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-warm: var(--accent-warm);
   --color-accent-muted: var(--accent-muted);
@@ -91,21 +115,23 @@
 
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-foreground: var(--gold-foreground);
   --color-teal: var(--teal);
   --color-teal-dark: var(--teal-dark);
 
   /* Centralized Brand Colors */
-  --color-brand-primary: #0f3d2e;
-  --color-brand-primary-light: #1a4d2e;
-  --color-brand-gold: #d4af37;
-  --color-surface-cream: #fdfaf3;
+  --color-brand-primary: #0a4936;
+  --color-brand-primary-light: #11634b;
+  --color-brand-gold: #d8ae45;
+  --color-surface-cream: #fbf8f0;
 
   /* Typography Fonts */
   --font-sans: var(--font-poppins);
-  --font-serif: var(--font-poppins);
-  
+  --font-serif: var(--font-source-serif), Georgia, serif;
+
   /* Radius */
-  --radius-card: 0.5rem;
+  --radius-card: 0.875rem;
   --radius-pdf-lg: 36px;
   
   /* PDF Specialized Spacing / Dimensions */
@@ -156,7 +182,8 @@
   --color-brand-gold-dark-text: #4e3d00;
   
   /* Centralized UI Shadows */
-  --shadow-card-elevated: 0 2px 10px rgba(0,0,0,0.28);
+  --shadow-card-elevated: 0 14px 34px -18px rgba(7, 61, 45, 0.24);
+  --shadow-card-hover: 0 20px 42px -20px rgba(7, 61, 45, 0.3);
   --shadow-gold-glow: 0 0 20px rgba(212,175,55,0.08);
   --shadow-inset-soft: inset 0 0 20px rgba(0,0,0,0.1);
   --shadow-modal-deep: 0 25px 60px rgba(0,0,0,0.65);
@@ -202,12 +229,40 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-poppins), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--gold-bright);
+  color: #073d2d;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Islamic geometric pattern (subtle) */
 .pattern-islamic {
-  background-color: var(--surface-muted-hover);
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a017' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-color: var(--surface-muted);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d8ae45' fill-opacity='0.09'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
 .pattern-teal {
@@ -216,7 +271,7 @@ body {
 }
 
 .hero-gradient {
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.25) 100%);
+  background: linear-gradient(90deg, rgba(7, 61, 45, 0.94) 0%, rgba(7, 61, 45, 0.72) 48%, rgba(7, 61, 45, 0.38) 100%);
 }
 
 .card-elevated {
@@ -227,30 +282,29 @@ body {
 }
 
 .btn-gold-outline {
-  border: 2px solid var(--gold);
+  border: 1.5px solid var(--gold);
   color: var(--gold);
   background: transparent;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  transition: background 0.2s, color 0.2s;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .btn-gold-outline:hover {
   background: var(--gold);
-  color: #fff;
+  color: var(--gold-foreground);
 }
 
 .btn-gold-solid {
   background: var(--gold);
-  color: #fff;
+  color: var(--gold-foreground);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
 
 .btn-gold-solid:hover {
   background: var(--gold-dark);
+  color: var(--gold-foreground);
 }
 
 .section-title-split .title-muted {

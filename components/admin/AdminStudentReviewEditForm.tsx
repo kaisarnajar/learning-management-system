@@ -156,7 +156,7 @@ export function AdminStudentReviewEditForm({
             trigger={
               <button
                 type="button"
-                className="min-h-11 rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60"
+                className="min-h-11 rounded-md bg-primary-solid px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60"
               >
                 Approve
               </button>
@@ -186,7 +186,7 @@ export function AdminStudentReviewEditForm({
           type="button"
           onClick={handleSaveHomepage}
           disabled={pending}
-          className="min-h-11 rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60"
+          className="min-h-11 rounded-md bg-primary-solid px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60"
         >
           {pending ? "…" : "Save changes"}
         </button>

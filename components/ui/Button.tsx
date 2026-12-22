@@ -16,7 +16,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     
     // Variant styles
     const variants = {
-      primary: "bg-primary text-white hover:bg-primary-light shadow-sm",
+      primary: "bg-primary-solid text-white hover:bg-primary-solid-hover shadow-sm",
       secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
       destructive: "bg-destructive-bg text-destructive-text hover:bg-destructive-bg/90 border border-red-300 shadow-sm",
       outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground shadow-sm",

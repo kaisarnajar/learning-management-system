@@ -112,7 +112,7 @@ export default async function FatwaDetailPage({ params }: FatwaDetailPageProps) 
         <p className="mt-8 text-center">
           <Link
             href="/fatwa/ask"
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-light"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover"
           >
             Ask another question
           </Link>

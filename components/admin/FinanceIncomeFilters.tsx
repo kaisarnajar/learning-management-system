@@ -114,7 +114,7 @@ export function FinanceIncomeFilters({ filters, courses, students, action = "/ad
 
       <button
         type="submit"
-        className="min-h-11 w-full sm:w-auto rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light"
+        className="min-h-11 w-full sm:w-auto rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover"
       >
         Apply filters
       </button>

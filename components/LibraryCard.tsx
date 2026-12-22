@@ -41,7 +41,7 @@ export function LibraryCard({ item }: LibraryCardProps) {
               href={item.pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-light"
+              className="mt-4 flex min-h-11 w-full items-center justify-center rounded-full bg-primary-solid px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-solid-hover"
             >
               View PDF
             </Link>

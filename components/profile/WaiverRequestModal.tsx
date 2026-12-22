@@ -207,7 +207,7 @@ export function WaiverRequestModal({
           >
             Cancel
           </button>
-          <SubmitButton className="min-h-10 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors">
+          <SubmitButton className="min-h-10 rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors">
             Submit Request
           </SubmitButton>
         </div>

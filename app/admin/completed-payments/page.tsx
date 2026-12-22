@@ -75,7 +75,7 @@ function TabLink({
       href={tabHref(value)}
       className={`inline-flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors ${
         active
-          ? "bg-primary text-white"
+          ? "bg-primary-solid text-white"
           : "bg-surface text-foreground hover:bg-accent-muted/50 border border-border"
       }`}
       aria-current={active ? "page" : undefined}

@@ -65,7 +65,7 @@ export function ProfileDetailsCard({
               />
             ) : (
               <div
-                className="flex h-28 w-28 items-center justify-center rounded-xl bg-primary text-3xl font-bold text-white shadow-sm"
+                className="flex h-28 w-28 items-center justify-center rounded-xl bg-primary-solid text-3xl font-bold text-white shadow-sm"
                 aria-hidden
               >
                 {initials}

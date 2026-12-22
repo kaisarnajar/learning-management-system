@@ -25,7 +25,7 @@ export function GradeList({ courseId, baseUrl, grades }: GradeListProps) {
         <h2 className="text-xl font-semibold">Grade Cards</h2>
         <Link
           href={`${baseUrl}/${courseId}/grades/new`}
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors"
         >
           Add Test Report
         </Link>

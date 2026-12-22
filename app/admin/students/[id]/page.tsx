@@ -72,7 +72,7 @@ export default async function AdminStudentDetailPage({
                 unoptimized
               />
             ) : (
-              <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-primary text-2xl font-bold text-white shadow-sm">
+              <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-primary-solid text-2xl font-bold text-white shadow-sm">
                 {getInitialsFromName(student.name ?? "Student")}
               </div>
             )}
@@ -86,7 +86,7 @@ export default async function AdminStudentDetailPage({
         {profileComplete ? (
           <Link
             href={`/admin/students/${id}/id-card`}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-light"
+            className="inline-flex items-center gap-2 rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-solid-hover"
           >
             <ExternalLink className="h-4 w-4" />
             View ID Card

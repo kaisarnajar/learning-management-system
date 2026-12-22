@@ -30,7 +30,7 @@ export function ErrorState({ eyebrow, title, message, homeHref = "/", homeLabel 
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-light"
+              className="inline-flex h-10 items-center justify-center rounded-md bg-primary-solid px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-solid-hover"
             >
               Try again
             </button>

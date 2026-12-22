@@ -321,7 +321,7 @@ export default function TermsAndConditionsPage() {
               className="card-elevated p-6 sm:p-8 scroll-mt-24 transition-shadow hover:shadow-md"
             >
               <div className="flex items-start gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-solid/10 text-primary font-bold text-sm">
                   {sec.number}
                 </span>
                 <div className="flex-1">

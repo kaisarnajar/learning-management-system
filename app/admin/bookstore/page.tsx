@@ -161,7 +161,7 @@ export default async function AdminBookstorePage({
         </div>
         <Link
           href="/admin/bookstore/new"
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover"
         >
           Add book
         </Link>

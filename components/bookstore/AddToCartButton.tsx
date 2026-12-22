@@ -45,7 +45,7 @@ export function AddToCartButton({
         <button
           type="button"
           onClick={() => removeItem(bookId)}
-          className="flex-1 rounded-full border border-primary px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5 transition-colors"
+          className="flex-1 rounded-full border border-primary px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary-solid/5 transition-colors"
         >
           Remove from Cart
         </button>
@@ -57,7 +57,7 @@ export function AddToCartButton({
     <button
       type="button"
       onClick={() => addItem({ bookId, title, author, priceInrPaise, mrpInrPaise, imagePath })}
-      className="w-full rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-light transition-colors"
+      className="w-full rounded-full bg-primary-solid px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors"
     >
       Add to Cart
     </button>

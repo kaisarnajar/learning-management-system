@@ -86,7 +86,7 @@ export function AdminReceiptsTable({
                 <div className="flex items-center justify-end gap-2">
                   <Link
                     href={`/admin/receipts/${receipt.id}`}
-                    className="inline-flex min-h-8 items-center justify-center rounded-md border border-primary bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors"
+                    className="inline-flex min-h-8 items-center justify-center rounded-md border border-primary bg-primary-solid/5 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary-solid/10 transition-colors"
                   >
                     View
                   </Link>

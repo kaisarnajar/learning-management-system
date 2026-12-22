@@ -59,7 +59,7 @@ export default async function AdminTransactionsPage({
               href={href}
               className={`inline-flex min-h-10 items-center justify-center rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
                 active
-                  ? "bg-primary text-white shadow-sm"
+                  ? "bg-primary-solid text-white shadow-sm"
                   : "bg-surface text-foreground hover:bg-accent-muted/50 border border-border"
               }`}
               aria-current={active ? "page" : undefined}

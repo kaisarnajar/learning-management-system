@@ -196,7 +196,7 @@ export function AnnouncementForm({
           type="file"
           accept=".pdf,.doc,.docx,image/jpeg,image/png,image/webp,image/gif"
           onChange={(e) => setHasFile((e.target.files?.length ?? 0) > 0)}
-          className="mt-1 block w-full text-sm text-foreground file:mr-4 file:rounded-full file:border-0 file:bg-primary/10 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary hover:file:bg-primary/20"
+          className="mt-1 block w-full text-sm text-foreground file:mr-4 file:rounded-full file:border-0 file:bg-primary-solid/10 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary hover:file:bg-primary-solid/20"
         />
         <p className="mt-1.5 text-xs text-muted">
           PDF, Word (.doc, .docx), or image — up to 10 MB. Leave empty if you only need a text announcement.
@@ -206,7 +206,7 @@ export function AnnouncementForm({
       <SubmitButton
         type="submit"
         disabled={!isValid}
-        className="min-h-11 w-full rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="min-h-11 w-full rounded-md bg-primary-solid px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {submitLabel}
       </SubmitButton>

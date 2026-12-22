@@ -60,7 +60,7 @@ export function AnswerTeacherFatwaForm({ question, action }: AnswerTeacherFatwaF
       {!isDisabled && (
         <SubmitButton
           type="submit"
-          className="min-h-11 rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light"
+          className="min-h-11 rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover"
         >
           {question.answer ? "Update draft" : "Submit draft"}
         </SubmitButton>

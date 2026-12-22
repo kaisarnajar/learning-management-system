@@ -55,7 +55,7 @@ export function AdminSidebar({ title = "Admin Panel", showDeveloperItems = false
           href="/admin"
           className={`rounded-lg px-3 py-2 text-sm font-medium mb-1 ${
             pathname === "/admin"
-              ? "bg-primary text-white shadow-sm"
+              ? "bg-primary-solid text-white shadow-sm"
               : "text-foreground hover:bg-accent-muted/50"
           }`}
         >
@@ -96,7 +96,7 @@ export function AdminSidebar({ title = "Admin Panel", showDeveloperItems = false
                         href={link.href}
                         className={`rounded-lg px-3 pl-4 py-2 text-sm font-medium transition-colors ${
                           active
-                            ? "bg-primary text-white shadow-sm"
+                            ? "bg-primary-solid text-white shadow-sm"
                             : "text-muted-foreground hover:bg-accent-muted/50 hover:text-foreground"
                         }`}
                       >

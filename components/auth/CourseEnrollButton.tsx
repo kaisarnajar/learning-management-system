@@ -50,7 +50,7 @@ export function CourseEnrollButton({
       <div className="mt-4">
         <Link
           href="/profile/courses"
-          className="flex min-h-11 w-full items-center justify-center rounded-full border border-primary bg-primary/5 px-4 py-3 text-sm font-medium text-primary"
+          className="flex min-h-11 w-full items-center justify-center rounded-full border border-primary bg-primary-solid/5 px-4 py-3 text-sm font-medium text-primary"
         >
           Completed — View My Courses
         </Link>
@@ -63,7 +63,7 @@ export function CourseEnrollButton({
       <div className="mt-4">
         <Link
           href="/profile/courses"
-          className="flex min-h-11 w-full items-center justify-center rounded-full border border-primary bg-primary/5 px-4 py-3 text-sm font-medium text-primary"
+          className="flex min-h-11 w-full items-center justify-center rounded-full border border-primary bg-primary-solid/5 px-4 py-3 text-sm font-medium text-primary"
         >
           Enrolled — View My Courses
         </Link>
@@ -175,7 +175,7 @@ export function CourseEnrollButton({
     return (
       <Link
         href={`/login?callbackUrl=${encodeURIComponent("/courses")}`}
-        className="mt-4 flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-light"
+        className="mt-4 flex min-h-11 w-full items-center justify-center rounded-full bg-primary-solid px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-solid-hover"
       >
         Sign in to request enrollment
       </Link>
@@ -215,7 +215,7 @@ export function CourseEnrollButton({
         type="button"
         onClick={handleEnroll}
         disabled={loading}
-        className="flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-light disabled:opacity-60"
+        className="flex min-h-11 w-full items-center justify-center rounded-full bg-primary-solid px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-primary-solid-hover disabled:opacity-60"
       >
         {loading ? "Submitting…" : "Request enrollment"}
       </button>

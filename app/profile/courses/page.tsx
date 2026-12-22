@@ -42,7 +42,7 @@ async function CoursesContent({ params, userId }: { params: PageParams; userId: 
         {totalCount > 0 && (
           <Link
             href="/courses"
-            className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors shrink-0 self-start"
+            className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors shrink-0 self-start"
           >
             View All Courses
           </Link>
@@ -56,7 +56,7 @@ async function CoursesContent({ params, userId }: { params: PageParams; userId: 
           <p className="text-muted">You have not enrolled in any courses yet.</p>
           <Link
             href="/courses"
-            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-light"
+            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover"
           >
             Browse Courses
           </Link>
@@ -123,7 +123,7 @@ async function CoursesContent({ params, userId }: { params: PageParams; userId: 
                   course.monthlyFeeInrPaise > 0 ? (
                     <Link
                       href={`/profile/courses/${course.id}/pay`}
-                      className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-light"
+                      className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover"
                     >
                       Pay Fee
                     </Link>

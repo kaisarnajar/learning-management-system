@@ -271,7 +271,7 @@ export function StudentForm({ student, action, submitLabel, error }: StudentForm
         <SubmitButton
           loadingText="Saving..."
           disabled={!canSubmit}
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light w-full sm:w-auto"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover w-full sm:w-auto"
         >
           {submitLabel}
         </SubmitButton>

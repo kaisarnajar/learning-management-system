@@ -28,7 +28,7 @@ export function TeacherSidebar({ teacherName }: { teacherName: string }) {
               href={link.href}
               className={`rounded-lg px-3 py-2 text-sm font-medium ${
                 active
-                  ? "bg-primary text-white shadow-sm"
+                  ? "bg-primary-solid text-white shadow-sm"
                   : "text-foreground hover:bg-accent-muted/50"
               }`}
             >

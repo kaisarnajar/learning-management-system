@@ -78,7 +78,7 @@ export default async function PayFeePage({
             <p className="text-sm text-muted mb-2">Are you unable to afford the fee?</p>
             <Link 
               href={`/profile/waiver-requests?courseId=${course.id}&type=course`} 
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-light transition-colors"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors"
             >
               Request a Fee Waiver
             </Link>

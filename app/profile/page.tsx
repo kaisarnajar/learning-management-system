@@ -87,7 +87,7 @@ export default async function ProfilePage({
           </p>
           <Link
             href={callbackUrl && callbackUrl.startsWith("/courses") ? callbackUrl : "/courses"}
-            className="mt-3 inline-flex min-h-10 items-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light"
+            className="mt-3 inline-flex min-h-10 items-center rounded-full bg-primary-solid px-4 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover"
           >
             Browse courses
           </Link>

@@ -128,7 +128,7 @@ export default async function AdminAnalyticsPage({
             href={analyticsHref(option, userKey)}
             className={`rounded-full border px-3 py-1.5 font-medium ${
               option === range
-                ? "border-primary bg-primary text-white"
+                ? "border-primary bg-primary-solid text-white"
                 : "border-border text-muted hover:border-primary hover:text-foreground"
             }`}
           >

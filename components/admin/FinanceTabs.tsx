@@ -16,7 +16,7 @@ export function FinanceTabs() {
         href="/admin/finance"
         className={`rounded-full px-5 py-2 text-sm font-medium ${
           !isBookStore
-            ? "bg-primary text-white"
+            ? "bg-primary-solid text-white"
             : "border border-border text-foreground hover:bg-accent-muted/50"
         }`}
       >
@@ -26,7 +26,7 @@ export function FinanceTabs() {
         href="/admin/finance/bookstore"
         className={`rounded-full px-5 py-2 text-sm font-medium ${
           isBookStore
-            ? "bg-primary text-white"
+            ? "bg-primary-solid text-white"
             : "border border-border text-foreground hover:bg-accent-muted/50"
         }`}
       >

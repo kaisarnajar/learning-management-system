@@ -79,7 +79,7 @@ export function Pagination({
                 {showEllipsis && <span className="px-1 text-muted">…</span>}
                 {pageNum === page ? (
                   <span
-                    className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-md bg-primary px-2 py-1.5 text-sm font-semibold text-white"
+                    className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-md bg-primary-solid px-2 py-1.5 text-sm font-semibold text-white"
                     aria-current="page"
                   >
                     {pageNum}

@@ -226,7 +226,7 @@ export function BookCheckoutClient({
             <SubmitButton isSubmitting={loading}
               type="submit"
               disabled={loading}
-              className="min-h-11 w-full rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60 transition-colors"
+              className="min-h-11 w-full rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60 transition-colors"
             >
               {loading ? "Submitting…" : "Submit Order for Approval"}
             </SubmitButton>

@@ -50,7 +50,7 @@ export default async function AdminTeacherDetailPage({
                 unoptimized
               />
             ) : (
-              <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-primary text-2xl font-bold text-white shadow-sm">
+              <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-primary-solid text-2xl font-bold text-white shadow-sm">
                 {getInitialsFromName(teacher.name ?? "Teacher")}
               </div>
             )}

@@ -138,8 +138,8 @@ export function NotificationCard({ notification }: { notification: StudentNotifi
               <NotificationIcon type={notification.type} />
             </div>
             {unread && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-ui-xs font-semibold text-primary">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary-solid/10 px-2 py-0.5 text-ui-xs font-semibold text-primary">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary-solid" aria-hidden />
                 New
               </span>
             )}

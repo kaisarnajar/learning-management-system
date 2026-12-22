@@ -136,7 +136,7 @@ export function RecordPaymentForm({ courses }: RecordPaymentFormProps) {
       <SubmitButton
         type="submit"
         disabled={pending || !canSubmit}
-        className="min-h-11 rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60"
+        className="min-h-11 rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Saving…" : "Add payment"}
       </SubmitButton>

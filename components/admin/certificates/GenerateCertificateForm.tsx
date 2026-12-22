@@ -181,7 +181,7 @@ export function GenerateCertificateForm({ courses, selectedCourseId, enrollments
         <SubmitButton
           disabled={isPending || enrollments.length === 0 || !enrollmentId}
           isSubmitting={isPending}
-          className="min-h-11 px-6 rounded-md bg-primary text-white font-semibold hover:bg-primary-light transition-colors disabled:opacity-60"
+          className="min-h-11 px-6 rounded-md bg-primary-solid text-white font-semibold hover:bg-primary-solid-hover transition-colors disabled:opacity-60"
         >
           Generate Certificate
         </SubmitButton>

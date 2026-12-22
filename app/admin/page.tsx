@@ -19,12 +19,19 @@ function DashboardCountCard({ stat }: { stat: DashboardStat }) {
   return (
     <Link
       href={stat.href}
-      className={`rounded-lg border bg-surface p-5 shadow-sm transition-shadow hover:shadow-md ${
-        stat.highlight ? "border-warning-text/30 ring-1 ring-amber-200" : "border-border"
+      className={`surface-card group p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/35 hover:shadow-md ${
+        stat.highlight ? "border-warning-text/40 ring-1 ring-warning-text/15" : ""
       }`}
     >
-      <p className="text-sm text-muted">{stat.label}</p>
-      <p className="mt-1 text-3xl font-bold text-foreground">{stat.count}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{stat.label}</p>
+      <p className="mt-2 font-serif text-3xl font-semibold text-foreground transition-colors group-hover:text-primary">
+        {stat.count}
+      </p>
+      {stat.highlight && (
+        <span className="mt-3 inline-flex rounded-full bg-warning-bg px-2.5 py-0.5 text-xs font-semibold text-warning-text">
+          Action needed
+        </span>
+      )}
     </Link>
   );
 }
@@ -33,10 +40,10 @@ function DashboardLinkCard({ link }: { link: DashboardLink }) {
   return (
     <Link
       href={link.href}
-      className="rounded-lg border border-border bg-surface p-5 shadow-sm transition-shadow hover:shadow-md"
+      className="surface-card group p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/35 hover:shadow-md"
     >
-      <p className="text-sm text-muted">{link.label}</p>
-      <p className="mt-2 text-sm font-semibold text-primary">Manage →</p>
+      <p className="text-sm font-medium text-foreground">{link.label}</p>
+      <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold">Manage →</p>
     </Link>
   );
 }
@@ -74,12 +81,13 @@ export default async function AdminDashboardPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary sm:text-3xl">Dashboard</h1>
+      <p className="section-kicker">Admin overview</p>
+      <h1 className="mt-2 font-serif text-3xl font-semibold text-foreground">Dashboard</h1>
       <p className="mt-2 text-sm text-muted">Manage academy content and pending approvals.</p>
 
       {actionRequiredStats.length > 0 && (
         <section className="mt-8">
-          <h2 className="font-serif text-lg font-semibold text-amber-600 dark:text-amber-500">Action Required</h2>
+          <h2 className="font-serif text-xl font-semibold text-warning-text">Action Required</h2>
           <p className="mt-1 text-sm text-muted">Items that need your immediate attention.</p>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {actionRequiredStats.map((stat) => (
@@ -103,7 +111,7 @@ export default async function AdminDashboardPage() {
 
         return (
           <section key={group.title} className="mt-10">
-            <h2 className="font-serif text-lg font-semibold text-foreground">{group.title}</h2>
+            <h2 className="font-serif text-xl font-semibold text-foreground">{group.title}</h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {group.links.map((link) => {
                 const countStat = groupCountStats.find((s) => s.href === link.href);

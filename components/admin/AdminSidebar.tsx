@@ -45,18 +45,20 @@ export function AdminSidebar({ title = "Admin Panel", showDeveloperItems = false
   };
 
   return (
-    <aside className="border-b border-border bg-surface md:w-56 md:shrink-0 md:border-b-0 md:border-r overflow-y-auto">
-      <div className="p-4">
-        <p className="font-serif text-lg font-bold text-primary">{title}</p>
-        <p className="text-xs text-muted">{BRAND_CONFIG.name}</p>
+    <aside className="relative isolate overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#073d2d] via-[#0a4936] to-[#042a1f] text-white md:sticky md:top-[4.5rem] md:h-[calc(100vh-4.5rem)] md:w-64 md:shrink-0 md:overflow-y-auto md:border-b-0 md:border-r md:border-r-white/10">
+      <div className="pattern-islamic pointer-events-none absolute inset-0 -z-10 opacity-[0.07]" aria-hidden />
+      <div className="p-5">
+        <p className="font-serif text-xl font-semibold text-white">{title}</p>
+        <p className="mt-0.5 text-xs text-white/60">{BRAND_CONFIG.name}</p>
       </div>
-      <nav className="flex flex-col gap-1 px-2 pb-6 md:px-3" aria-label={showDeveloperItems ? "Developer navigation" : "Admin navigation"}>
+      <nav className="flex flex-col gap-1 px-3 pb-6" aria-label={showDeveloperItems ? "Developer navigation" : "Admin navigation"}>
         <Link
           href="/admin"
-          className={`rounded-lg px-3 py-2 text-sm font-medium mb-1 ${
+          aria-current={pathname === "/admin" ? "page" : undefined}
+          className={`mb-1 flex min-h-11 items-center rounded-xl px-3.5 text-sm font-medium transition-colors ${
             pathname === "/admin"
-              ? "bg-primary-solid text-white shadow-sm"
-              : "text-foreground hover:bg-accent-muted/50"
+              ? "bg-gold-bright text-[#0a4936] font-semibold shadow-sm"
+              : "text-white/80 hover:bg-white/10 hover:text-white"
           }`}
         >
           Dashboard
@@ -65,20 +67,21 @@ export function AdminSidebar({ title = "Admin Panel", showDeveloperItems = false
         {ADMIN_NAV_GROUPS.map((group) => {
           const isExpanded = expandedGroups[group.title];
           return (
-            <div key={group.title} className="flex flex-col gap-0.5">
+            <div key={group.title} className="mt-2 flex flex-col gap-0.5">
               <button
                 type="button"
                 onClick={() => toggleGroup(group.title)}
-                className="group flex w-full items-center justify-between rounded-lg px-3 py-2 mt-2 text-left text-xs font-semibold text-muted hover:text-foreground transition-colors"
+                aria-expanded={isExpanded}
+                className="group flex min-h-10 w-full items-center justify-between rounded-lg px-3 text-left text-[0.7rem] font-semibold text-white/55 transition-colors hover:text-gold-bright"
               >
-                <span className="uppercase tracking-wider">{group.title}</span>
+                <span className="uppercase tracking-[0.14em]">{group.title}</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
                   strokeWidth={2}
                   stroke="currentColor"
-                  className={`h-3 w-3 text-muted/70 transition-transform group-hover:text-foreground ${
+                  className={`h-3 w-3 transition-transform group-hover:text-gold-bright ${
                     isExpanded ? "rotate-180" : ""
                   }`}
                 >
@@ -87,17 +90,18 @@ export function AdminSidebar({ title = "Admin Panel", showDeveloperItems = false
               </button>
 
               {isExpanded && (
-                <div className="flex flex-col gap-0.5">
+                <div className="ml-3 flex flex-col gap-0.5 border-l border-white/10 pl-2">
                   {group.links.map((link) => {
                     const active = link.href === activePath;
                     return (
                       <Link
                         key={link.href}
                         href={link.href}
-                        className={`rounded-lg px-3 pl-4 py-2 text-sm font-medium transition-colors ${
+                        aria-current={active ? "page" : undefined}
+                        className={`flex min-h-11 items-center rounded-xl px-3.5 text-sm font-medium transition-colors ${
                           active
-                            ? "bg-primary-solid text-white shadow-sm"
-                            : "text-muted-foreground hover:bg-accent-muted/50 hover:text-foreground"
+                            ? "bg-gold-bright text-[#0a4936] font-semibold shadow-sm"
+                            : "text-white/75 hover:bg-white/10 hover:text-white"
                         }`}
                       >
                         {link.label}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ScreenshotPreview } from "@/components/admin/BookOrdersTable";
 import { requireAdmin } from "@/services/auth-actions";
-import { bookOrderAuditActionLabel, getBookOrderDetail } from "@/services/book-order-detail";
+import { getBookOrderDetail } from "@/services/book-order-detail";
 import { bookOrderStatusClass, bookOrderStatusLabel } from "@/services/bookstore";
 import { formatPrice } from "@/utils/money";
 
@@ -28,7 +28,7 @@ export default async function AdminBookOrderDetailPage({
 
   if (!detail) notFound();
 
-  const { order, timeline } = detail;
+  const { order } = detail;
   const subtotalPaise = order.items.reduce(
     (sum, item) => sum + item.priceAtPurchaseInrPaise * item.quantity,
     0,
@@ -179,32 +179,6 @@ export default async function AdminBookOrderDetailPage({
         </div>
       </section>
 
-      <section className="mt-8" aria-labelledby="order-timeline">
-        <h2 id="order-timeline" className="font-serif text-lg font-semibold text-foreground">
-          Timeline
-        </h2>
-        <ol className="mt-3 space-y-3 border-l border-border pl-5 text-sm">
-          <li>
-            <p className="font-medium text-foreground">Order placed</p>
-            <p className="text-xs text-muted">{dateTimeFormat.format(order.createdAt)}</p>
-          </li>
-          {timeline.map((entry) => (
-            <li key={entry.id}>
-              <p className="font-medium text-foreground">
-                {bookOrderAuditActionLabel(entry.action)}
-                {entry.actorEmail ? <span className="font-normal text-muted"> by {entry.actorEmail}</span> : null}
-              </p>
-              {entry.reason && <p className="text-xs text-muted">Reason: {entry.reason}</p>}
-              <p className="text-xs text-muted">{dateTimeFormat.format(entry.createdAt)}</p>
-            </li>
-          ))}
-        </ol>
-        {timeline.length === 0 && (
-          <p className="mt-3 text-xs text-muted">
-            No admin actions recorded for this order yet. Status changes made before the audit log was introduced are not listed.
-          </p>
-        )}
-      </section>
-    </div>
+      </div>
   );
 }

@@ -2,7 +2,6 @@ import type { Session } from "next-auth";
 import { revalidatePath } from "next/cache";
 import type { BookOrderStatus } from "@prisma/client";
 
-import { recordAudit } from "@/services/audit";
 import { findStockShortages, formatShortages, lockBooksForUpdate, writeOffUnreturnedStockTx } from "@/services/inventory";
 import {
   notifyBookOrderApproved,
@@ -231,12 +230,12 @@ export async function refundOrder(
     await prisma.$transaction(async (tx) => {
       // From the status read above only: whether the books left depends on it.
       await transitionOrder(tx, orderId, order.status, "REFUNDED");
-      const writtenOff = order.status === "SHIPPED" && !booksReturned
-        ? await writeOffUnreturnedStockTx(tx, orderId, actor.user.id)
-        : 0;
+      if (order.status === "SHIPPED" && !booksReturned) {
+        await writeOffUnreturnedStockTx(tx, orderId, actor.user.id);
+      }
 
       const shortId = orderId.slice(-6).toUpperCase();
-      const voided = await tx.paymentRecord.updateMany({
+      await tx.paymentRecord.updateMany({
         where: {
           paymentTypeEnum: "BOOK_PURCHASE",
           userId: order.userId,
@@ -244,18 +243,6 @@ export async function refundOrder(
           OR: [{ bookOrderId: orderId }, { bookOrderId: null, description: `Book order #${shortId}` }],
         },
         data: { voidedAt: new Date(), voidReason: `Refunded book order ${shortId}`, voidedById: actor.user.id },
-      });
-
-      await recordAudit(tx, actor, {
-        action: "refund",
-        entity: "BookOrder",
-        entityId: orderId,
-        before: { status: order.status, totalAmountInrPaise: order.totalAmountInrPaise },
-        after: {
-          status: "REFUNDED",
-          voidedPaymentRecords: voided.count,
-          ...(order.status === "SHIPPED" ? { booksReturned, booksWrittenOff: writtenOff } : {}),
-        },
       });
     });
   } catch (error) {
@@ -312,14 +299,6 @@ export async function voidOrder(
     await tx.bookOrder.update({
       where: { id: orderId },
       data: { deletedAt: new Date() },
-    });
-
-    await recordAudit(tx, actor, {
-      action: "soft_delete",
-      entity: "BookOrder",
-      entityId: orderId,
-      reason: normalizedReason,
-      before: { status: order.status, totalAmountInrPaise: order.totalAmountInrPaise, userId: order.userId },
     });
   }), "Database operation failed");
 

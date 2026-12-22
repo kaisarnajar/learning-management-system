@@ -15,7 +15,7 @@ export const ADMIN_DASHBOARD_LINK_HREFS = new Set<string>([
   "/admin/finance",
   "/admin/transactions",
   "/admin/coupons/finance",
-  "/admin/audit-log",
+  "/admin/analytics",
 ]);
 
 /** Admin sidebar groups for collapsible navigation. */
@@ -75,7 +75,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     title: "System Settings",
     links: [
       { href: "/admin/contact-inquiries", label: "Contact inquiries" },
-      { href: "/admin/audit-log", label: "Audit log" },
+      { href: "/admin/analytics", label: "Site analytics" },
     ],
   },
 ];

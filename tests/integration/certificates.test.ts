@@ -40,11 +40,6 @@ describe.skipIf(SKIP_WITHOUT_DB)("certificates: delete and regenerate", () => {
     const second = await generateCertificate(enrollment.id, "COMPLETION", 9);
     expect(second.certificateNumber).toBe(first.certificateNumber);
     expect(await prisma.documentSequence.findMany()).toEqual([expect.objectContaining({ kind: "certificate", next: 1 })]);
-
-    const audit = await prisma.auditLog.findMany({ where: { entity: "Certificate", entityId: enrollment.id }, orderBy: { createdAt: "asc" } });
-    expect(audit.map((e) => e.action)).toEqual(["delete", "generate"]);
-    expect(audit[0]!.before).toMatchObject({ certificateNumber: first.certificateNumber, certificateGrade: 8 });
-    expect(audit[1]!.after).toMatchObject({ certificateNumber: first.certificateNumber, reissued: true, certificateGrade: 9 });
   });
 });
 

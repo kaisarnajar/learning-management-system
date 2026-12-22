@@ -108,10 +108,13 @@ const privacySections = [
     content: (
       <div className="space-y-2">
         <p className="leading-relaxed text-muted">
-          Our website may use cookies and similar technologies to improve website functionality, remember user preferences, analyze traffic, and enhance user experience.
+          Our website uses cookies and similar technologies to keep you signed in, remember preferences, and improve the site. With your consent, we also use Google Analytics 4, which sets cookies such as <span className="font-mono text-xs">_ga</span> and <span className="font-mono text-xs">_ga_*</span> to measure pages visited, approximate location, device and browser information, and website usage.
         </p>
         <p className="leading-relaxed text-muted">
-          You may disable cookies through your browser settings. However, some features of the website may not function properly.
+          If you are signed in, we send Google an internal, opaque account identifier so we can understand how the site is used. We never send your name or e-mail address to Google Analytics. Google processes this data under its own privacy policy.
+        </p>
+        <p className="leading-relaxed text-muted">
+          You can accept or decline analytics cookies in the consent banner and change your choice at any time through the Cookie settings link in the footer. You may also disable cookies in your browser; some features of the website may then not function properly.
         </p>
       </div>
     ),
@@ -189,7 +192,7 @@ const privacySections = [
     content: (
       <div className="space-y-2 text-muted">
         <p className="leading-relaxed">
-          Our website may use third-party services including payment gateways, analytics providers, communication platforms, and social media integrations.
+          Our website may use third-party services including payment gateways, analytics providers, communication platforms, and social media integrations. We use Google Analytics 4, provided by Google, to understand which pages are visited and how visitors use the website. It receives the information described in the Cookies section, including an opaque account identifier for signed-in users; it does not receive your name or e-mail address from us.
         </p>
         <p className="leading-relaxed">
           These third-party services operate under their own privacy policies, and {BRAND_CONFIG.name} is not responsible for their privacy practices.
@@ -285,7 +288,7 @@ export default function PrivacyPolicyPage() {
           </h1>
           <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-brand-gold-alt"></div>
           <p className="mt-4 text-sm text-white/80 sm:text-base">
-            Effective Date: <strong className="text-white">April 4, 2026</strong>
+            Effective Date: <strong className="text-white">December 22, 2026</strong>
           </p>
         </div>
       </section>

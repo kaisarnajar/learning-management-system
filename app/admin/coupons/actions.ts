@@ -52,9 +52,9 @@ export async function updateCoupon(couponId: string, formData: FormData) {
 
 /** Deletes an unused coupon; a used one is deactivated instead (see removeCoupon). */
 export async function deleteCoupon(couponId: string) {
-  const session = await requireAdmin();
+  await requireAdmin();
 
-  const result = await removeCoupon(session, couponId);
+  const result = await removeCoupon(couponId);
   if (!result.ok) return { error: result.error };
 
   revalidateCouponPaths();
@@ -83,9 +83,9 @@ export async function rejectCouponRequest(requestId: string) {
 
 /** Deletes a waiver request and its unused coupons (see removeWaiverRequest). */
 export async function deleteCouponRequest(requestId: string) {
-  const session = await requireAdmin();
+  await requireAdmin();
 
-  const result = await removeWaiverRequest(session, requestId);
+  const result = await removeWaiverRequest(requestId);
   if (!result.ok) return { error: result.error };
 
   revalidateWaiverDeletionPaths();

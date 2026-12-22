@@ -9,7 +9,7 @@ import {
   removeWaiverRequest,
   type CouponInput,
 } from "@/services/coupon-admin-actions";
-import { createUser, resetDb, sessionFor, SKIP_WITHOUT_DB } from "../helpers/db";
+import { resetDb, SKIP_WITHOUT_DB } from "../helpers/db";
 
 /**
  * The service behind the admin coupon actions answers with typed results;
@@ -38,11 +38,10 @@ describe.skipIf(SKIP_WITHOUT_DB)("coupon admin service", () => {
   });
 
   it("answers missing coupons and requests with 404", async () => {
-    const session = sessionFor(await createUser({ email: "admin@example.test" }), "ADMIN") as never;
     expect(await editCoupon("missing", input())).toMatchObject({ ok: false, status: 404 });
-    expect(await removeCoupon(session, "missing")).toMatchObject({ ok: false, status: 404 });
+    expect(await removeCoupon("missing")).toMatchObject({ ok: false, status: 404 });
     expect(await rejectWaiverRequest("missing")).toMatchObject({ ok: false, status: 404 });
-    expect(await removeWaiverRequest(session, "missing")).toMatchObject({ ok: false, status: 404 });
+    expect(await removeWaiverRequest("missing")).toMatchObject({ ok: false, status: 404 });
     expect(await approveWaiverRequest("missing", 50, "2036-01-01")).toMatchObject({ ok: false, status: 404 });
   });
 
@@ -51,11 +50,10 @@ describe.skipIf(SKIP_WITHOUT_DB)("coupon admin service", () => {
   });
 
   it("deletes an unused coupon and reports it was not deactivated", async () => {
-    const session = sessionFor(await createUser({ email: "admin@example.test" }), "ADMIN") as never;
     await createCoupon(input());
     const coupon = await prisma.coupon.findUniqueOrThrow({ where: { code: "SPRING10" } });
 
-    expect(await removeCoupon(session, coupon.id)).toEqual({ ok: true, deactivated: false });
+    expect(await removeCoupon(coupon.id)).toEqual({ ok: true, deactivated: false });
     expect(await prisma.coupon.count()).toBe(0);
   });
 });

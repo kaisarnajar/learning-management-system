@@ -1,11 +1,9 @@
 import { randomInt } from "node:crypto";
-import type { Session } from "next-auth";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { Prisma } from "@prisma/client";
 import { BRAND_CONFIG } from "@/config/brand";
 import { BUSINESS_TIMEZONE } from "@/config/constants/business";
-import { recordAudit } from "@/services/audit";
 import { couponDayEnd, couponDayStart } from "@/services/coupon-dates";
 import { sendFeeWaiverApprovedEmail, sendFeeWaiverRejectedEmail } from "@/services/email";
 import { createStudentNotification } from "@/services/notifications";
@@ -200,9 +198,9 @@ export async function editCoupon(couponId: string, input: CouponInput): Promise<
 
 /**
  * A coupon that has ever been applied is part of the financial history: it is
- * deactivated (and audited) instead of deleted. Unused coupons may be deleted.
+ * deactivated instead of deleted. Unused coupons may be deleted.
  */
-export async function removeCoupon(actor: Session, couponId: string): Promise<CouponActionResult<{ deactivated: boolean }>> {
+export async function removeCoupon(couponId: string): Promise<CouponActionResult<{ deactivated: boolean }>> {
   try {
     const coupon = await prisma.coupon.findUnique({
       where: { id: couponId },
@@ -215,24 +213,10 @@ export async function removeCoupon(actor: Session, couponId: string): Promise<Co
     await prisma.$transaction(async (tx) => {
       if (hasHistory) {
         await tx.coupon.update({ where: { id: couponId }, data: { isActive: false } });
-        await recordAudit(tx, actor, {
-          action: "update",
-          entity: "Coupon",
-          entityId: couponId,
-          reason: "Deactivated instead of deleted: coupon has been used",
-          before: { code: coupon.code, isActive: coupon.isActive },
-          after: { isActive: false },
-        });
       } else {
         await tx.coupon.delete({ where: { id: couponId } });
         // A coupon issued straight to a student (createSpecialCoupon) notified them; that notice goes too.
         await tx.studentNotification.deleteMany({ where: { sourceType: "Coupon", sourceId: couponId } });
-        await recordAudit(tx, actor, {
-          action: "delete",
-          entity: "Coupon",
-          entityId: couponId,
-          before: { code: coupon.code, percentage: coupon.percentage, type: coupon.type },
-        });
       }
     });
 
@@ -551,7 +535,7 @@ export async function rejectWaiverRequest(requestId: string): Promise<CouponActi
  * submissions exist) the request is kept: payment records and submissions are
  * financial history and are never deleted from here.
  */
-export async function removeWaiverRequest(actor: Session, requestId: string): Promise<CouponActionResult> {
+export async function removeWaiverRequest(requestId: string): Promise<CouponActionResult> {
   const request = await prisma.couponRequest.findUnique({
     where: { id: requestId },
     select: { id: true, couponId: true, userId: true, courseId: true, status: true, reason: true },
@@ -591,13 +575,6 @@ export async function removeWaiverRequest(actor: Session, requestId: string): Pr
         // Unused coupons: safe to remove together with the request.
         await tx.coupon.deleteMany({ where: { id: { in: couponIds } } });
       }
-
-      await recordAudit(tx, actor, {
-        action: "delete",
-        entity: "CouponRequest",
-        entityId: requestId,
-        before: { status: request.status, couponId: request.couponId, couponIds, userId: request.userId, courseId: request.courseId },
-      });
 
       // Delete student notifications associated with this request
       await tx.studentNotification.deleteMany({

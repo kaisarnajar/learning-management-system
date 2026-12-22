@@ -135,10 +135,5 @@ describe.skipIf(SKIP_WITHOUT_DB)("deleting a receipt", () => {
     const second = await generateReceipt(record.id);
     expect(second.invoiceNumber).toBe(first.invoiceNumber);
     expect(await prisma.documentSequence.findMany()).toEqual([expect.objectContaining({ kind: "invoice", next: 1 })]);
-
-    const audit = await prisma.auditLog.findMany({ where: { entity: "Receipt", entityId: record.id }, orderBy: { createdAt: "asc" } });
-    expect(audit.map((e) => e.action)).toEqual(["delete", "generate"]);
-    expect(audit[0]!.before).toMatchObject({ invoiceNumber: first.invoiceNumber, receiptFeeAmountPaise: 10000 });
-    expect(audit[1]!.after).toMatchObject({ invoiceNumber: first.invoiceNumber, reissued: true });
   });
 });

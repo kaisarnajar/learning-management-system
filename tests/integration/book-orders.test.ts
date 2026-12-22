@@ -223,8 +223,6 @@ describe.skipIf(SKIP_WITHOUT_DB)("book order state machine", () => {
     await runAction(() => markBookOrderRefunded(returned.id, undefined, true));
     expect(await available()).toBe(5);
     expect(await prisma.bookStockMovement.count()).toBe(0);
-    const audit = await prisma.auditLog.findFirstOrThrow({ where: { entity: "BookOrder", entityId: returned.id, action: "refund" } });
-    expect(audit.after).toMatchObject({ booksReturned: true, booksWrittenOff: 0 });
   });
 
   it("only moves orders along the allowed transitions", async () => {
@@ -287,7 +285,7 @@ describe.skipIf(SKIP_WITHOUT_DB)("book order state machine", () => {
     expect(await getIncomeTotal({ ...filters, paymentType: "book_purchase" as never })).toBe(0);
   });
 
-  it("voids only declined or refunded orders, with a reason, and records an audit entry", async () => {
+  it("voids only declined or refunded orders, with a reason", async () => {
     const student = await createUser();
     const book = await createBook();
     const order = await placeOrder(student.id, [{ bookId: book.id, quantity: 1 }]);
@@ -300,21 +298,6 @@ describe.skipIf(SKIP_WITHOUT_DB)("book order state machine", () => {
 
     const row = await prisma.bookOrder.findUniqueOrThrow({ where: { id: order.id } });
     expect(row.deletedAt).not.toBeNull();
-    const audit = await prisma.auditLog.findFirstOrThrow({ where: { entity: "BookOrder", entityId: order.id } });
-    expect(audit).toMatchObject({ action: "soft_delete", reason: "duplicate order", actorEmail: "admin@example.test" });
     expect((await voidBookOrder(order.id, "again please"))?.error).toBe("Order not found.");
-  });
-
-  it("writes a refund audit entry with the number of voided payment records", async () => {
-    const student = await createUser();
-    const book = await createBook();
-    const order = await placeOrder(student.id, [{ bookId: book.id, quantity: 1 }]);
-    await runAction(() => approveBookOrder(order.id));
-
-    await runAction(() => markBookOrderRefunded(order.id));
-
-    const audit = await prisma.auditLog.findFirstOrThrow({ where: { entity: "BookOrder", action: "refund" } });
-    expect(audit.after).toMatchObject({ status: "REFUNDED", voidedPaymentRecords: 1 });
-    expect(audit.before).toMatchObject({ status: "APPROVED" });
   });
 });

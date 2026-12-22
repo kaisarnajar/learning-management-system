@@ -133,15 +133,12 @@ describe.skipIf(SKIP_WITHOUT_DB)("delete guards", () => {
       expect(await prisma.teacher.count()).toBe(1);
     });
 
-    it("audits an expense delete with the removed row", async () => {
+    it("deletes an expense", async () => {
       const expense = await prisma.expense.create({ data: { category: "rent", amountInrPaise: 120000, paidAt: new Date() } });
 
       expect((await deleteExpenseById(expense.id)).redirectTo).toContain("deleted=1");
 
       expect(await prisma.expense.count()).toBe(0);
-      const audit = await prisma.auditLog.findFirstOrThrow({ where: { entity: "Expense", entityId: expense.id } });
-      expect(audit).toMatchObject({ action: "delete", actorEmail: "admin@example.test" });
-      expect(audit.before).toMatchObject({ amountInrPaise: 120000, category: "rent" });
     });
   });
 
@@ -210,7 +207,7 @@ describe.skipIf(SKIP_WITHOUT_DB)("delete guards", () => {
       expect((await deleteStudentUser(teacherUser.id)).error).toContain("belongs to a teacher");
     });
 
-    it("soft-deletes a clean student, anonymises the email, drops sessions and writes an audit entry", async () => {
+    it("soft-deletes a clean student, anonymises the email and drops sessions", async () => {
       const student = await createUser({ email: "leaving@example.test", password: "hash" });
       await prisma.session.create({ data: { sessionToken: "tok", userId: student.id, expires: new Date(Date.now() + 86_400_000) } });
 
@@ -222,9 +219,6 @@ describe.skipIf(SKIP_WITHOUT_DB)("delete guards", () => {
       expect(row.email).toBe(`deleted+${student.id}@invalid.local`);
       expect(row.password).toBeNull();
       expect(await prisma.session.count({ where: { userId: student.id } })).toBe(0);
-      const audit = await prisma.auditLog.findFirstOrThrow({ where: { entity: "User", entityId: student.id } });
-      expect(audit).toMatchObject({ action: "soft_delete", actorEmail: "admin@example.test" });
-      expect(audit.before).toMatchObject({ email: "leaving@example.test" });
 
       // The address can be registered again.
       await expect(createUser({ email: "leaving@example.test" })).resolves.toBeTruthy();
@@ -305,7 +299,6 @@ describe.skipIf(SKIP_WITHOUT_DB)("delete guards", () => {
 
       expect(result.error).toContain("cannot be removed");
       expect(await prisma.enrollment.count({ where: { id: enrollment.id } })).toBe(1);
-      expect(await prisma.auditLog.count()).toBe(0);
     });
 
     it.each(["a grade", "attendance"] as const)("the database keeps %s when an enrollment delete skips the check (P2003)", async (history) => {
@@ -318,7 +311,7 @@ describe.skipIf(SKIP_WITHOUT_DB)("delete guards", () => {
       expect(await prisma.courseGradeRecord.count() + await prisma.courseAttendanceRecord.count()).toBe(1);
     });
 
-    it("removes an enrollment without history and audits it", async () => {
+    it("removes an enrollment without history", async () => {
       const course = await createCourse();
       const student = await createUser();
       const enrollment = await createEnrollment(student.id, course.id, { status: "pending_approval", statusEnum: "PENDING_APPROVAL" });
@@ -326,9 +319,6 @@ describe.skipIf(SKIP_WITHOUT_DB)("delete guards", () => {
       expect(await removeEnrollmentFromCourse(enrollment.id, course.id)).toEqual({ success: "Enrollment removed successfully." });
 
       expect(await prisma.enrollment.count({ where: { id: enrollment.id } })).toBe(0);
-      const audit = await prisma.auditLog.findFirstOrThrow({ where: { entity: "Enrollment", entityId: enrollment.id } });
-      expect(audit).toMatchObject({ action: "delete", actorEmail: "admin@example.test" });
-      expect(audit.before).toMatchObject({ userId: student.id, courseId: course.id, status: "PENDING_APPROVAL" });
     });
   });
 });

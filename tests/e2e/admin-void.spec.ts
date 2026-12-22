@@ -5,7 +5,7 @@ import { confirmDialog, rowWith } from "./support/ui";
 test.skip(!hasDatabase, "DATABASE_URL_TEST is not set");
 test.use({ storageState: AUTH_STATE.admin });
 
-test("voiding an approved payment keeps the record, drops it from finance and writes the audit log", async ({ page }) => {
+test("voiding an approved payment keeps the record and drops it from finance", async ({ page }) => {
   test.setTimeout(180_000);
   const classmate = await db().user.findUniqueOrThrow({ where: { email: FIXTURES.classmate.email } });
   const enrollment = await db().enrollment.findFirstOrThrow({ where: { userId: classmate.id } });
@@ -43,14 +43,8 @@ test("voiding an approved payment keeps the record, drops it from finance and wr
     expect((await db().coursePaymentSubmission.findUniqueOrThrow({ where: { id: submission.id } })).deletedAt).not.toBeNull();
   });
 
-  await test.step("it no longer appears in finance, but the audit log shows who voided it and why", async () => {
+  await test.step("it no longer appears in finance", async () => {
     await page.goto("/admin/finance?preset=all_time");
     await expect(page.getByText("Monthly fee — E2E void")).toHaveCount(0);
-
-    await page.goto("/admin/audit-log");
-    const entry = rowWith(page, record.id);
-    await expect(entry).toContainText(/void/i);
-    await expect(entry).toContainText(FIXTURES.admin.email);
-    await expect(entry).toContainText("Entered by mistake during the end-to-end run");
   });
 });

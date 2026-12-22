@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/site/CookieSettingsButton";
 import { SiteLogo } from "@/components/site/SiteLogo";
 import {
   EmailIcon,
@@ -212,6 +213,12 @@ export async function Footer() {
               <Link href="/privacy-policy" className="transition-colors hover:text-brand-gold-alt hover:underline font-medium">
                 Privacy Policy
               </Link>
+              {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+                <>
+                  <span className="opacity-40">•</span>
+                  <CookieSettingsButton className="font-medium transition-colors hover:text-brand-gold-alt hover:underline" />
+                </>
+              )}
             </div>
           </div>
           {shouldShowDeveloperCredits() && (

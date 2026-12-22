@@ -75,8 +75,6 @@ test("buy a book, then the admin approves, ships and refunds the order", async (
 
     const record = await db().paymentRecord.findFirstOrThrow({ where: { bookOrder: { upiTransactionId: "BOOKUTR0001" } } });
     expect(record.voidedAt).not.toBeNull();
-    const audit = await db().auditLog.findFirstOrThrow({ where: { entity: "BookOrder", action: "refund" } });
-    expect(audit.actorEmail).toBe(FIXTURES.admin.email);
   });
 
   await buyer.close();

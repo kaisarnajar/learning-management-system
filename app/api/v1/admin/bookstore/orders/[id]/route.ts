@@ -1,18 +1,18 @@
 import { NextRequest } from "next/server";
 import { notFound } from "next/navigation";
 import { ADMIN_ROLES, staffRead } from "@/services/api-staff";
-import { bookOrderAuditActionLabel, getBookOrderDetail } from "@/services/book-order-detail";
+import { getBookOrderDetail } from "@/services/book-order-detail";
 import { bookOrderStatusLabel } from "@/services/bookstore";
 
 type Params = { params: Promise<{ id: string }> };
 
-/** One order as on /admin/bookstore/orders/[id]: customer and delivery, payment and shipment, items, timeline. */
+/** One order as on /admin/bookstore/orders/[id]: customer and delivery, payment and shipment, items. */
 export async function GET(request: NextRequest, { params }: Params) {
   const { id } = await params;
   return staffRead(request, ADMIN_ROLES, "api/v1/admin/bookstore/orders/[id]", async () => {
     const detail = await getBookOrderDetail(id);
     if (!detail) notFound();
-    const { order, timeline } = detail;
+    const { order } = detail;
     const subtotalInrPaise = order.items.reduce((sum, item) => sum + item.priceAtPurchaseInrPaise * item.quantity, 0);
     return {
       order: {
@@ -47,14 +47,6 @@ export async function GET(request: NextRequest, { params }: Params) {
         shippingChargeInrPaise: order.shippingChargeInrPaise,
         totalAmountInrPaise: order.totalAmountInrPaise,
       },
-      timeline: timeline.map((entry) => ({
-        id: entry.id,
-        action: entry.action,
-        label: bookOrderAuditActionLabel(entry.action),
-        actorEmail: entry.actorEmail,
-        reason: entry.reason,
-        createdAt: entry.createdAt,
-      })),
     };
   });
 }

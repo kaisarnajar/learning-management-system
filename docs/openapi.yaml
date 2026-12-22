@@ -1998,45 +1998,6 @@ paths:
                   actionRequired: { type: array, items: { $ref: "#/components/schemas/DashboardLink" } }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-  /admin/audit-log:
-    get:
-      tags: ["Admin: Dashboard"]
-      summary: The audit log, newest first
-      parameters:
-        - { $ref: "#/components/parameters/Page" }
-        - { $ref: "#/components/parameters/PageSize" }
-        - { name: entity, in: query, description: One of `entities`, schema: { type: string } }
-        - { name: entityId, in: query, schema: { type: string } }
-        - { name: actor, in: query, description: Part of the actor's e-mail, schema: { type: string } }
-      responses:
-        "200":
-          description: Entries, and every entity name for the filter
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: "#/components/schemas/Page"
-                  - type: object
-                    properties:
-                      entities: { type: array, items: { type: string } }
-                      data:
-                        items:
-                          type: object
-                          properties:
-                            id: { type: string }
-                            createdAt: { type: string, format: date-time }
-                            actorId: { type: [string, "null"] }
-                            actorEmail: { type: [string, "null"] }
-                            actor: { type: string, description: 'E-mail, id or "system"' }
-                            action: { type: string }
-                            entity: { type: string }
-                            entityId: { type: [string, "null"] }
-                            reason: { type: [string, "null"] }
-                            before: { description: JSON snapshot }
-                            after: { description: JSON snapshot }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-
   # ------------------------------------------------------- Admin: Students
   /admin/students:
     get:

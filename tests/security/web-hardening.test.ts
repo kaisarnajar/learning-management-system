@@ -134,6 +134,9 @@ describe("response headers", () => {
     expect(directive("script-src")).toContain("'strict-dynamic'");
     expect(directive("script-src")).not.toContain("'unsafe-inline'");
     expect(directive("script-src")).not.toContain("'unsafe-eval'");
+    // GA4 is consent-gated in the browser; the policy only allow-lists its hosts.
+    expect(directive("script-src")).toContain("https://www.googletagmanager.com");
+    expect(directive("connect-src")).toContain("https://www.google-analytics.com");
     expect(directive("object-src")).toBe("object-src 'none'");
     // Same-origin only: the receipt/certificate/card previews embed /api/* PDFs.
     expect(directive("frame-ancestors")).toBe("frame-ancestors 'self'");

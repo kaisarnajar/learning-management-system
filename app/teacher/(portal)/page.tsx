@@ -26,49 +26,52 @@ export default async function TeacherDashboardPage({
 
   return (
     <div>
-      <div className="rounded-lg border border-border bg-surface p-6 sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-wide text-primary">Welcome back</p>
-        <h1 className="mt-2 font-serif text-2xl font-bold text-foreground sm:text-3xl">{teacher.name}</h1>
-        <p className="mt-2 max-w-xl text-sm text-muted">{teacher.specialization}</p>
-        <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-          <div className="rounded-lg border border-border bg-surface px-4 py-3">
-            <dt className="text-xs text-muted">Courses</dt>
-            <dd className="mt-1 text-2xl font-bold text-foreground">{stats.totalCourses}</dd>
-          </div>
-          <div className="rounded-lg border border-border bg-surface px-4 py-3">
-            <dt className="text-xs text-muted">Students</dt>
-            <dd className="mt-1 text-2xl font-bold text-foreground">{stats.totalStudents}</dd>
-          </div>
-          <div className="col-span-2 rounded-lg border border-border bg-surface px-4 py-3 sm:col-span-1">
-            <dt className="text-xs text-muted">Login email</dt>
-            <dd className="mt-1 truncate text-sm font-medium text-foreground">{teacher.email}</dd>
-          </div>
-        </dl>
+      <div className="surface-card relative overflow-hidden p-6 sm:p-8">
+        <div className="pattern-islamic pointer-events-none absolute inset-0 opacity-[0.04]" aria-hidden />
+        <div className="relative">
+          <p className="section-kicker">Welcome back</p>
+          <h1 className="mt-2 font-serif text-3xl font-semibold text-foreground">{teacher.name}</h1>
+          <p className="mt-2 max-w-xl text-sm text-muted">{teacher.specialization}</p>
+          <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <div className="rounded-xl border border-border bg-background/70 px-4 py-4">
+              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Courses</dt>
+              <dd className="mt-1 font-serif text-3xl font-semibold text-foreground">{stats.totalCourses}</dd>
+            </div>
+            <div className="rounded-xl border border-border bg-background/70 px-4 py-4">
+              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Students</dt>
+              <dd className="mt-1 font-serif text-3xl font-semibold text-foreground">{stats.totalStudents}</dd>
+            </div>
+            <div className="col-span-2 rounded-xl border border-border bg-background/70 px-4 py-4 sm:col-span-1">
+              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Login email</dt>
+              <dd className="mt-2 truncate text-sm font-medium text-foreground">{teacher.email}</dd>
+            </div>
+          </dl>
+        </div>
       </div>
 
-      <h2 className="mt-10 font-serif text-xl font-semibold text-foreground">Your courses</h2>
+      <h2 className="mt-10 font-serif text-2xl font-semibold text-foreground">Your courses</h2>
       <p className="mt-1 text-sm text-muted">
         View students, post announcements, and track course status.
       </p>
 
       {totalCount === 0 ? (
-        <p className="mt-8 rounded-lg border border-dashed border-border bg-surface px-6 py-12 text-center text-sm text-muted">
+        <p className="surface-card mt-8 border-dashed px-6 py-12 text-center text-sm text-muted">
           No courses are assigned to you yet. Contact the academy admin.
         </p>
       ) : (
-        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => (
             <li key={course.id}>
-              <article className="card-elevated overflow-hidden">
+              <article className="surface-card overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/35 hover:shadow-lg">
                 <CourseThumbnail category={course.category} size="sm" />
-                <div className="p-4">
+                <div className="p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <CourseStatusBadge status={course.status} />
                     <span className="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs font-medium text-muted">
                       {course.level}
                     </span>
                   </div>
-                  <h3 className="mt-2 text-base font-bold text-foreground">{course.title}</h3>
+                  <h3 className="mt-2 font-serif text-lg font-semibold text-foreground">{course.title}</h3>
                   <p className="mt-1 text-sm text-muted">
                     {course.category} · Starts {course.startDate}
                   </p>
@@ -78,16 +81,16 @@ export default async function TeacherDashboardPage({
                     <span className="font-semibold text-foreground">{course.studentCount}</span>{" "}
                     student{course.studentCount === 1 ? "" : "s"} enrolled
                   </p>
-                  <div className="mt-3 flex flex-col gap-2">
+                  <div className="mt-4 flex flex-col gap-2">
                     <Link
                       href={`/teacher/courses/${course.id}`}
-                      className="btn-gold-solid inline-flex flex-1 items-center justify-center py-2.5 text-xs"
+                      className="btn-gold-solid inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-4 text-sm"
                     >
                       Students
                     </Link>
                     <Link
                       href={`/teacher/courses/${course.id}/announcements`}
-                      className="inline-flex flex-1 items-center justify-center rounded-md border border-border bg-surface py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-accent-muted/50"
+                      className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors hover:bg-accent-muted/50"
                     >
                       Announcements
                     </Link>

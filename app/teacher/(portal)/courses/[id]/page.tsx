@@ -31,7 +31,7 @@ export default async function TeacherCourseStudentsPage({
         {totalCount} student{totalCount === 1 ? "" : "s"} enrolled
       </p>
 
-      <div className="mt-6 overflow-x-auto rounded-lg border border-border bg-surface shadow-sm">
+      <div className="mt-6 overflow-x-auto surface-card shadow-sm">
         {totalCount === 0 ? (
           <p className="px-4 py-10 text-center text-sm text-muted">No students enrolled in this course yet.</p>
         ) : (

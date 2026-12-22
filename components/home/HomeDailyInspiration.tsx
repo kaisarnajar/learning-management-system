@@ -1,107 +1,73 @@
 import {
   type DailyInspirationRecord,
+  dailyInspirationKindLabel,
 } from "@/services/daily-inspiration";
-import { sourceSerif } from "@/utils/fonts/source-serif-4";
 import { indoPakArabic } from "@/utils/fonts/indo-pak-arabic";
 
 type HomeDailyInspirationProps = {
   inspiration: DailyInspirationRecord | null;
 };
 
-function RosetteIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2.5" className={className}>
-      <circle cx="50" cy="50" r="15" />
-      <circle cx="50" cy="25" r="12" />
-      <circle cx="50" cy="75" r="12" />
-      <circle cx="25" cy="50" r="12" />
-      <circle cx="75" cy="50" r="12" />
-      <circle cx="32.3" cy="32.3" r="12" />
-      <circle cx="67.7" cy="67.7" r="12" />
-      <circle cx="32.3" cy="67.7" r="12" />
-      <circle cx="67.7" cy="32.3" r="12" />
-    </svg>
-  );
-}
-
 export function HomeDailyInspiration({ inspiration }: HomeDailyInspirationProps) {
   if (!inspiration) return null;
 
   return (
-    <section className="relative overflow-hidden bg-brand-primary-light-alt py-10 sm:py-12" aria-labelledby="daily-inspiration-heading">
-      {/* Soft decorative glow */}
-      <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 h-96 w-96 rounded-full bg-gold/15 blur-[100px]" aria-hidden="true"></div>
-      <div className="absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 h-96 w-96 rounded-full bg-gold/10 blur-[100px]" aria-hidden="true"></div>
-
-      {/* Gold top and bottom borders */}
-      <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-gold/0 via-gold/40 to-gold/0" />
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-gold/0 via-gold/40 to-gold/0" />
-
-      {/* Rosette Ornaments in Corners */}
-      <div className="absolute top-6 left-6 text-brand-gold-alt pointer-events-none select-none hidden md:block">
-        <RosetteIcon className="w-12 h-12" />
-      </div>
-      <div className="absolute bottom-6 right-6 text-brand-gold-alt pointer-events-none select-none hidden md:block">
-        <RosetteIcon className="w-12 h-12" />
-      </div>
-
-      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <div className="flex flex-col items-center">
-          {/* Title Header with Lines */}
-          <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-brand-gold-alt sm:text-xs">
-            <div className="h-[1.5px] w-5 bg-brand-gold-alt/40 sm:w-8"></div>
-            <h2 id="daily-inspiration-heading">DAILY WISDOM</h2>
-            <div className="h-[1.5px] w-5 bg-brand-gold-alt/40 sm:w-8"></div>
+    <section
+      className="relative overflow-hidden border-y border-border bg-surface-muted py-14 sm:py-16"
+      aria-labelledby="daily-inspiration-heading"
+      data-testid="daily-wisdom"
+    >
+      <div className="pattern-islamic pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden />
+      <div className="page-shell relative">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center">
+            <h2 id="daily-inspiration-heading" className="section-kicker">
+              Daily wisdom
+            </h2>
+            <p className="mt-3 font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              A moment of reflection
+            </p>
           </div>
 
-          {/* Main Card with Double Border */}
-          <div className="relative mt-7 w-full max-w-xl mx-auto rounded-2xl border-2 border-gold/40 bg-brand-primary-hover/95 p-1.5 shadow-modal-deep ring-1 ring-gold/10">
-            <div className="border border-gold/20 rounded-xl px-5 py-6 sm:px-8 sm:py-8">
-              
-              {/* Badge Icon Overlap */}
-              <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full border-2 border-gold bg-brand-primary-hover text-brand-gold-alt flex items-center justify-center shadow-lg">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499c.195-.561.986-.561 1.18 0l1.838 5.279a.5.5 0 00.477.347h5.539c.596 0 .843.769.362 1.129l-4.482 3.32a.5.5 0 00-.178.547l1.838 5.279c.196.56-.449 1.03-1.077.569l-4.482-3.32a.5.5 0 00-.58 0l-4.482 3.32c-.628.461-1.273-.01-1.077-.569l1.838-5.279a.5.5 0 00-.178-.547l-4.482-3.32c-.48-.36-.233-1.129.362-1.129h5.539a.5.5 0 00.477-.347L11.48 3.499z" />
-                </svg>
+          <figure className="relative mt-7 overflow-hidden rounded-[1.75rem] border border-gold/25 bg-surface shadow-[var(--card-shadow)]">
+            <div
+              className="h-1.5 bg-gradient-to-r from-gold/25 via-gold-bright to-gold/25"
+              aria-hidden
+            />
+            <div className="p-6 sm:p-9 lg:p-10">
+              <div className="flex justify-center">
+                <span className="rounded-full bg-accent-muted px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                  {dailyInspirationKindLabel(inspiration.kind)}
+                </span>
               </div>
 
-              {/* Arabic Text */}
-              <p
-                className={`${indoPakArabic.className} indo-pak-arabic !text-center text-xl leading-relaxed text-white drop-shadow-md sm:text-2xl md:text-3xl md:leading-[1.7]`}
-                dir="rtl"
-                lang="ar"
-              >
-                {inspiration.arabicText}
-              </p>
+              <blockquote className="mt-6 text-center">
+                <p
+                  className={`${indoPakArabic.className} indo-pak-arabic text-[1.65rem] leading-[2.1] text-primary sm:text-3xl lg:text-[2rem]`}
+                  dir="rtl"
+                  lang="ar"
+                >
+                  {inspiration.arabicText}
+                </p>
 
-              {/* Small Rosette Divider */}
-              <div className="flex justify-center items-center my-4">
-                <svg className="w-5 h-5 text-gold/60" fill="currentColor" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="3" />
-                  <circle cx="12" cy="6" r="2" />
-                  <circle cx="12" cy="18" r="2" />
-                  <circle cx="6" cy="12" r="2" />
-                  <circle cx="18" cy="12" r="2" />
-                  <circle cx="7.76" cy="7.76" r="2.2" />
-                  <circle cx="16.24" cy="16.24" r="2.2" />
-                  <circle cx="7.76" cy="16.24" r="2.2" />
-                  <circle cx="16.24" cy="7.76" r="2.2" />
-                </svg>
-              </div>
+                <div className="my-6 flex items-center justify-center gap-3" aria-hidden>
+                  <span className="h-px w-12 bg-gold/35" />
+                  <span className="h-2 w-2 rotate-45 bg-gold" />
+                  <span className="h-px w-12 bg-gold/35" />
+                </div>
 
-              {/* English Translation */}
-              <div className={`${sourceSerif.className} mx-auto max-w-lg text-center text-sm leading-relaxed text-zinc-100 sm:text-base md:text-lg italic font-light`}>
-                &ldquo;{inspiration.englishTranslation}&rdquo;
-              </div>
+                <p className="mx-auto max-w-2xl font-serif text-lg leading-relaxed text-foreground text-balance sm:text-xl">
+                  &ldquo;{inspiration.englishTranslation}&rdquo;
+                </p>
+              </blockquote>
 
-              {/* Reference */}
-              {inspiration.reference && (
-                <footer className="mt-5 text-center text-xs font-bold tracking-[0.25em] text-brand-gold-alt uppercase">
+              {inspiration.reference ? (
+                <figcaption className="mt-5 text-center text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                   {inspiration.reference}
-                </footer>
-              )}
+                </figcaption>
+              ) : null}
             </div>
-          </div>
+          </figure>
         </div>
       </div>
     </section>

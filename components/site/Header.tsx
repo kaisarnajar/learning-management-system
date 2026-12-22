@@ -2,39 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AuthNav } from "@/components/auth/AuthNav";
 import { SiteLogo } from "@/components/site/SiteLogo";
 
-const contactLink = { href: "/contact", label: "Contact" };
-
-const primaryLinks = [
+const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About Us" },
   { href: "/courses", label: "Courses" },
+  { href: "/announcements", label: "Announcements" },
+  { href: "/blog", label: "Blog" },
   { href: "/teachers", label: "Teachers" },
   { href: "/fatwa", label: "Fatwa" },
   { href: "/library", label: "Library" },
-  contactLink,
-];
-
-const moreLinks = [
   { href: "/bookstore", label: "Bookstore" },
-  { href: "/blog", label: "Blog" },
-  { href: "/announcements", label: "Announcements" },
-];
-
-const navLinks = [
-  ...primaryLinks.slice(0, 6),
-  ...moreLinks,
-  contactLink,
+  { href: "/contact", label: "Contact Us" },
 ];
 
 function HeaderContent({ pathname }: { pathname: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [hash, setHash] = useState("");
-  const moreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const syncHash = () => setHash(window.location.hash);
@@ -50,24 +37,6 @@ function HeaderContent({ pathname }: { pathname: string }) {
     };
   }, [menuOpen]);
 
-  useEffect(() => {
-    if (!moreOpen) return;
-
-    const closeOnOutsideClick = (event: PointerEvent) => {
-      if (!moreRef.current?.contains(event.target as Node)) setMoreOpen(false);
-    };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMoreOpen(false);
-    };
-
-    document.addEventListener("pointerdown", closeOnOutsideClick);
-    document.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.removeEventListener("pointerdown", closeOnOutsideClick);
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [moreOpen]);
-
   const isActive = (href: string) => {
     if (href.includes("#")) {
       const [path, fragment] = href.split("#");
@@ -78,8 +47,6 @@ function HeaderContent({ pathname }: { pathname: string }) {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  const moreActive = moreLinks.some((link) => isActive(link.href));
-
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-surface/95 shadow-[0_1px_0_rgba(7,61,45,0.03)] backdrop-blur-md">
       <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center gap-4 px-4 sm:px-6 lg:px-8">
@@ -88,14 +55,14 @@ function HeaderContent({ pathname }: { pathname: string }) {
         </div>
 
         <nav className="hidden min-w-0 flex-1 items-center justify-end gap-1 xl:flex" aria-label="Main navigation">
-          {primaryLinks.map((link) => {
+          {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors ${
                   active
                     ? "bg-accent-muted text-primary"
                     : "text-foreground/75 hover:bg-accent-muted/60 hover:text-primary"
@@ -105,60 +72,6 @@ function HeaderContent({ pathname }: { pathname: string }) {
               </Link>
             );
           })}
-
-          <div ref={moreRef} className="relative">
-            <button
-              type="button"
-              aria-expanded={moreOpen}
-              aria-controls="desktop-more-menu"
-              onClick={() => setMoreOpen((open) => !open)}
-              className={`inline-flex min-h-10 items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-colors ${
-                moreActive || moreOpen
-                  ? "bg-accent-muted text-primary"
-                  : "text-foreground/75 hover:bg-accent-muted/60 hover:text-primary"
-              }`}
-            >
-              More
-              <svg
-                className={`h-4 w-4 transition-transform ${moreOpen ? "rotate-180" : ""}`}
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                aria-hidden
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </button>
-
-            {moreOpen ? (
-              <div
-                id="desktop-more-menu"
-                className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-border bg-surface p-2 shadow-xl"
-              >
-                {moreLinks.map((link) => {
-                  const active = isActive(link.href);
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      aria-current={active ? "page" : undefined}
-                      onClick={() => setMoreOpen(false)}
-                      className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors ${
-                        active
-                          ? "bg-accent-muted text-primary"
-                          : "text-foreground/80 hover:bg-accent-muted/60 hover:text-primary"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  );
-                })}
-              </div>
-            ) : null}
-          </div>
 
           <div className="ml-2 shrink-0 border-l border-border pl-3">
             <AuthNav />

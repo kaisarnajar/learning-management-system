@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/site/PageHeader";
-import { Section } from "@/components/site/Section";
+import { PageHero } from "@/components/shared/PageHero";
 import { getAnsweredFatwaById } from "@/services/fatwa";
 import { sanitizeRichText } from "@/services/rich-text";
 
@@ -77,47 +76,50 @@ export default async function FatwaDetailPage({ params }: FatwaDetailPageProps) 
   ]);
 
   return (
-    <Section>
-      <JsonLd data={[fatwaSchema, breadcrumbSchema]} />
-      <p className="text-sm text-muted">
-        <Link href="/fatwa" className="font-medium text-primary hover:underline">
-          ← Fatwa Section
-        </Link>
-      </p>
+    <>
+      <PageHero title={fatwa.title} description={`Category: ${fatwa.category}`} />
 
-      <article className="mx-auto mt-6 max-w-3xl">
-        <PageHeader title={fatwa.title} description={`Category: ${fatwa.category}`} />
-
-        <div className="mt-8 space-y-8">
-          <section className="card-elevated p-6 sm:p-8">
-            <h2 className="font-serif text-lg font-semibold text-primary">Question</h2>
-            <p className="mt-1 text-xs text-muted">
-              {[
-                fatwa.askerName !== "Anonymous" ? `Asked by ${fatwa.askerName}` : null,
-                answeredDate ? `Answered ${answeredDate}` : null
-              ].filter(Boolean).join(" · ")}
-            </p>
-            <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-foreground">{fatwa.question}</p>
-          </section>
-
-          <section id="answer" className="card-elevated border-l-4 border-l-accent p-6 sm:p-8">
-            <h2 className="font-serif text-lg font-semibold text-primary">Answer</h2>
-            <div
-              className="blog-content mt-4 text-base leading-relaxed text-foreground"
-              dangerouslySetInnerHTML={{ __html: sanitizeRichText(fatwa.answer) }}
-            />
-          </section>
-        </div>
-
-        <p className="mt-8 text-center">
+      <div className="bg-background py-10 sm:py-12">
+        <div className="page-shell">
+          <JsonLd data={[fatwaSchema, breadcrumbSchema]} />
           <Link
-            href="/fatwa/ask"
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover"
+            href="/fatwa"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary transition-colors hover:text-gold"
           >
-            Ask another question
+            ← Fatwa Section
           </Link>
-        </p>
-      </article>
-    </Section>
+
+          <article className="mx-auto mt-5 max-w-3xl space-y-6">
+            <section className="surface-card p-6 sm:p-8">
+              <p className="section-kicker">Question</p>
+              <p className="mt-2 text-xs text-muted">
+                {[
+                  fatwa.askerName !== "Anonymous" ? `Asked by ${fatwa.askerName}` : null,
+                  answeredDate ? `Answered ${answeredDate}` : null
+                ].filter(Boolean).join(" · ")}
+              </p>
+              <p className="mt-4 whitespace-pre-wrap text-base leading-relaxed text-foreground">{fatwa.question}</p>
+            </section>
+
+            <section id="answer" className="surface-card border-l-4 border-l-gold p-6 sm:p-8">
+              <p className="section-kicker">Answer</p>
+              <div
+                className="blog-content mt-4 text-base leading-relaxed text-foreground"
+                dangerouslySetInnerHTML={{ __html: sanitizeRichText(fatwa.answer) }}
+              />
+            </section>
+
+            <p className="text-center">
+              <Link
+                href="/fatwa/ask"
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover"
+              >
+                Ask another question
+              </Link>
+            </p>
+          </article>
+        </div>
+      </div>
+    </>
   );
 }

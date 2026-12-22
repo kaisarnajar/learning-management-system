@@ -52,7 +52,7 @@ export function StudentReviewForm({
   });
 
   return (
-    <form action={action} className="space-y-4 rounded-lg border border-border bg-surface p-5">
+    <form action={action} className="space-y-4 surface-card p-5">
       <div>
         <StarRatingInput
           value={values.rating}

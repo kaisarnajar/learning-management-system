@@ -74,7 +74,7 @@ export default async function PayFeePage({
         />
         
         {paymentSettings?.feeWaiverEnabled && (
-          <div className="card-elevated p-6 text-center">
+          <div className="surface-card p-6 text-center">
             <p className="text-sm text-muted mb-2">Are you unable to afford the fee?</p>
             <Link 
               href={`/profile/waiver-requests?courseId=${course.id}&type=course`} 

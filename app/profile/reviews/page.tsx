@@ -121,7 +121,7 @@ export default async function ProfileReviewsPage({
               const deletable = canStudentDeleteReview(review, session.user.id);
               return (
                 <li key={review.id} className="h-full">
-                  <article className="card-elevated flex h-full flex-col p-4">
+                  <article className="surface-card flex h-full flex-col p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <span
                       className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${reviewStatusClass(review.status)}`}

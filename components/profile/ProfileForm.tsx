@@ -159,7 +159,7 @@ export function ProfileForm({
   }
 
   return (
-    <form action={formAction} encType="multipart/form-data" className="card-elevated w-full space-y-8 p-6 sm:p-8">
+    <form action={formAction} encType="multipart/form-data" className="surface-card w-full space-y-8 p-6 sm:p-8">
       <div>
         <h2 className="font-serif text-xl font-semibold text-foreground">Registration details</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">

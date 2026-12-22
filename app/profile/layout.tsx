@@ -16,15 +16,15 @@ export default async function ProfileLayout({ children }: { children: React.Reac
 
 
   return (
-    <div className="bg-background min-h-screen pb-12 pt-6">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[calc(100vh-4.5rem)] bg-background pb-12 pt-6">
+      <div className="page-shell">
         {!session.user.emailVerified && (
-          <div className="mb-8">
+          <div className="mb-6">
             <VerificationBanner />
           </div>
         )}
-        
-        <div className="flex flex-col gap-8 md:flex-row md:items-start">
+
+        <div className="flex flex-col gap-6 md:flex-row md:items-start">
           <ProfileSidebar unreadCount={unreadCount} />
           <div className="min-w-0 flex-1">
             {children}

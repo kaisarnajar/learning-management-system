@@ -86,7 +86,7 @@ async function PaymentsContent({ params, userId }: { params: PageParams; userId:
 
       {currentTab === "pending" && (
         <section className="mt-6">
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+          <div className="overflow-x-auto surface-card">
             {pendingSubmissions.length === 0 ? (
               <p className="px-4 py-8 text-center text-sm text-muted">No pending payment submissions.</p>
             ) : (
@@ -131,7 +131,7 @@ async function PaymentsContent({ params, userId }: { params: PageParams; userId:
 
       {currentTab === "history" && (
         <section className="mt-6">
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+          <div className="overflow-x-auto surface-card">
             {paymentTotalCount === 0 ? (
               <p className="px-4 py-8 text-center text-sm text-muted">No approved payments recorded yet.</p>
             ) : (

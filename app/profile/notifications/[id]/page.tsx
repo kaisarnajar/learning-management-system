@@ -63,7 +63,7 @@ export default async function NotificationDetailsPage({
         Back to notifications
       </Link>
 
-      <article className="card-elevated mt-6 p-6 sm:p-8">
+      <article className="surface-card mt-6 p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
           <span
             className={`inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-medium leading-tight ${notificationTypeClass(

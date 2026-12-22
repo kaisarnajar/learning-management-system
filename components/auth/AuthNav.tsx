@@ -9,8 +9,8 @@ export function AuthNav({ mobile = false, onLinkClick }: { mobile?: boolean; onL
   const { data: session, status } = useSession();
 
   const linkClass = mobile
-    ? "flex min-h-11 items-center rounded-md px-3 text-base font-medium text-foreground active:bg-accent-muted/50"
-    : "whitespace-nowrap rounded-md px-1.5 py-2 text-ui-xs font-semibold text-foreground transition-colors hover:bg-accent-muted/50 hover:text-primary 2xl:px-2.5 2xl:text-sm";
+    ? "flex min-h-12 items-center rounded-lg px-4 text-sm font-semibold text-foreground/80 transition-colors hover:bg-accent-muted/50 hover:text-primary"
+    : "whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-accent-muted/60 hover:text-primary";
 
   if (status === "loading") {
     return (
@@ -57,8 +57,8 @@ export function AuthNav({ mobile = false, onLinkClick }: { mobile?: boolean; onL
         href="/register"
         className={
           mobile
-            ? "flex min-h-11 items-center rounded-full bg-primary-solid px-3 text-base font-medium text-white"
-            : "whitespace-nowrap rounded-full bg-primary-solid px-2 py-2 text-ui-xs font-semibold text-white transition-colors hover:bg-primary-solid-hover 2xl:px-3 2xl:text-sm"
+            ? "flex min-h-12 items-center rounded-lg bg-gold px-4 text-sm font-semibold text-gold-foreground"
+            : "inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-gold px-4 text-sm font-semibold text-gold-foreground transition-colors hover:bg-gold-dark"
         }
         onClick={onLinkClick}
       >

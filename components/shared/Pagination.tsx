@@ -56,13 +56,13 @@ export function Pagination({
         {prevHref ? (
           <Link
             href={prevHref}
-            className="inline-flex min-h-9 items-center rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground hover:bg-background/80"
+            className="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground hover:bg-accent-muted/50"
           >
             Previous
           </Link>
         ) : (
           <span
-            className="inline-flex min-h-9 cursor-not-allowed items-center rounded-md border border-border bg-background/50 px-3 py-1.5 text-sm font-medium text-muted"
+            className="inline-flex min-h-11 cursor-not-allowed items-center rounded-lg border border-border bg-background/50 px-3 py-1.5 text-sm font-medium text-muted"
             aria-disabled="true"
           >
             Previous
@@ -79,7 +79,7 @@ export function Pagination({
                 {showEllipsis && <span className="px-1 text-muted">…</span>}
                 {pageNum === page ? (
                   <span
-                    className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-md bg-primary px-2 py-1.5 text-sm font-semibold text-white"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-primary-solid px-2 py-1.5 text-sm font-semibold text-white"
                     aria-current="page"
                   >
                     {pageNum}
@@ -87,7 +87,7 @@ export function Pagination({
                 ) : (
                   <Link
                     href={buildPageHref(basePath, params, pageNum, { pageParam })}
-                    className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-md border border-border bg-surface px-2 py-1.5 text-sm font-medium text-foreground hover:bg-background/80"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-surface px-2 py-1.5 text-sm font-medium text-foreground hover:bg-accent-muted/50"
                   >
                     {pageNum}
                   </Link>
@@ -100,13 +100,13 @@ export function Pagination({
         {nextHref ? (
           <Link
             href={nextHref}
-            className="inline-flex min-h-9 items-center rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground hover:bg-background/80"
+            className="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground hover:bg-accent-muted/50"
           >
             Next
           </Link>
         ) : (
           <span
-            className="inline-flex min-h-9 cursor-not-allowed items-center rounded-md border border-border bg-background/50 px-3 py-1.5 text-sm font-medium text-muted"
+            className="inline-flex min-h-11 cursor-not-allowed items-center rounded-lg border border-border bg-background/50 px-3 py-1.5 text-sm font-medium text-muted"
             aria-disabled="true"
           >
             Next

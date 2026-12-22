@@ -19,19 +19,28 @@ export default function LearnIndexPage() {
         title="What you can learn"
         description="Live online classes in Quran reading, Tajweed, Hifz, Arabic and Islamic studies, for kids and adults."
       />
-      <section className="bg-surface py-12 sm:py-16">
-        <ul className="mx-auto grid max-w-5xl gap-6 px-4 sm:grid-cols-2 sm:px-6">
-          {LEARN_PAGES.map((page) => (
-            <li key={page.slug} className="card-elevated rounded-xl p-6">
-              <h2 className="font-serif text-xl font-semibold text-foreground">
-                <Link href={`/learn/${page.slug}`} className="hover:underline">
-                  {page.heading}
-                </Link>
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{page.description}</p>
-            </li>
-          ))}
-        </ul>
+      <section className="bg-background py-12 sm:py-16">
+        <div className="page-shell">
+          <ul className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
+            {LEARN_PAGES.map((page) => (
+              <li
+                key={page.slug}
+                className="surface-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/35 hover:shadow-lg"
+              >
+                <p className="section-kicker">Learning area</p>
+                <h2 className="mt-2 font-serif text-xl font-semibold text-foreground">
+                  <Link href={`/learn/${page.slug}`} className="transition-colors hover:text-gold">
+                    {page.heading}
+                  </Link>
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{page.description}</p>
+                <span className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                  Read more →
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </>
   );

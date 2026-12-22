@@ -14,9 +14,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const isDeveloper = session.user.role === "DEVELOPER";
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] md:flex">
+    <div className="min-h-[calc(100vh-4.5rem)] bg-background md:flex">
       {isDeveloper ? <AdminSidebar title="Developer Panel" showDeveloperItems /> : <AdminSidebar />}
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">{children}</main>
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
     </div>
   );
 }

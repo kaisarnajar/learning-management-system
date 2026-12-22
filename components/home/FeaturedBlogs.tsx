@@ -11,20 +11,24 @@ export function FeaturedBlogs() {
   }
 
   return (
-    <section className="bg-surface py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
+    <section className="bg-surface py-14 sm:py-16 lg:py-20">
+      <div className="page-shell">
+        <div className="flex flex-col items-center justify-between gap-5 sm:flex-row sm:items-end">
           <div className="text-center sm:text-left">
-            <SplitSectionTitle muted="Latest" accent="Articles" />
-            <p className="mt-3 max-w-xl text-sm text-muted sm:text-base">
+            <p className="section-kicker">From the academy</p>
+            <SplitSectionTitle muted="Latest" accent="Articles" className="mt-3" />
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
               Articles and reflections from our teachers and scholars.
             </p>
           </div>
-          <Link href="/blog" className="btn-gold-solid inline-flex px-8 py-3 text-sm">
-            View all
+          <Link
+            href="/blog"
+            className="btn-gold-outline inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-6 text-sm"
+          >
+            View all articles
           </Link>
         </div>
-        <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
+        <ul className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {posts.map((post) => (
             <li key={post.slug}>
               <BlogPostCard post={post} />

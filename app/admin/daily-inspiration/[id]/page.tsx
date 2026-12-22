@@ -29,7 +29,7 @@ export default async function ViewDailyInspirationPage({
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">
+          <h1 className="font-serif text-2xl font-semibold text-foreground">
             View {dailyInspirationKindLabel(item.kind)}
           </h1>
           <p className="mt-1 text-sm text-muted">
@@ -50,7 +50,7 @@ export default async function ViewDailyInspirationPage({
         </div>
       </div>
 
-      <div className="card-elevated p-6 sm:p-8 space-y-6 bg-surface border border-border rounded-xl">
+      <div className="surface-card p-6 sm:p-8 space-y-6 surface-card rounded-xl">
         <div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted mb-2">Kind</h3>
           <p className="text-sm font-semibold text-foreground">

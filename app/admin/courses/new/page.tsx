@@ -23,7 +23,7 @@ export default async function NewCoursePage({
       <Link href="/admin/courses" className="text-sm text-primary hover:underline">
         ← Back to courses
       </Link>
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">Add course</h1>
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">Add course</h1>
       {readFlash(params) && (
         <p className="mt-4 rounded-md bg-destructive-bg px-4 py-3 text-sm text-destructive-text">{readFlash(params)}</p>
       )}

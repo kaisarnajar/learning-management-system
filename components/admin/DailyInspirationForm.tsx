@@ -168,7 +168,7 @@ export function DailyInspirationForm({ action, submitLabel, item, error }: Daily
       <SubmitButton
         type="submit"
         disabled={!isValid}
-        className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60"
+        className="rounded-full bg-primary-solid px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitLabel}
       </SubmitButton>

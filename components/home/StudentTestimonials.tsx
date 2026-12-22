@@ -7,23 +7,24 @@ import { getCachedFeaturedHomepageReviews as getFeaturedHomepageReviews } from "
 
 function TestimonialCard({ item }: { item: HomepageReview }) {
   return (
-    <li>
-      <article className="card-elevated flex h-full flex-col p-6 text-center sm:p-7">
-        <div className="flex justify-center">
-          <StarRating rating={item.rating} />
-        </div>
+    <li className="min-w-0">
+      <article
+        className="surface-card flex h-full flex-col p-6 transition-transform duration-200 hover:-translate-y-1"
+        data-testid="testimonial-card"
+      >
+        <StarRating rating={item.rating} />
         <TestimonialQuote item={item} />
-        <footer className="mt-6 flex flex-col items-center border-t border-border pt-5">
+        <footer className="mt-6 flex items-center gap-3 border-t border-border pt-5">
           <div
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-teal text-sm font-bold text-white"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-solid text-sm font-bold text-white"
             aria-hidden
           >
             {item.initials}
           </div>
-          <cite className="mt-3 not-italic">
-            <span className="block font-semibold text-foreground">{item.name}</span>
+          <cite className="min-w-0 not-italic">
+            <span className="block truncate text-sm font-semibold text-foreground">{item.name}</span>
             <span className="mt-0.5 block text-xs text-muted">{item.location}</span>
-            <span className="mt-1 block text-xs font-medium text-gold">{item.course}</span>
+            <span className="mt-1 block text-xs font-semibold text-gold">{item.course}</span>
           </cite>
         </footer>
       </article>
@@ -37,29 +38,34 @@ export async function StudentTestimonials() {
   const reviews = await getFeaturedHomepageReviews();
 
   return (
-    <section className="pattern-islamic py-16 sm:py-20" aria-labelledby="testimonials-heading">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div id="testimonials-heading" className="text-center">
+    <section
+      className="pattern-islamic py-14 sm:py-16 lg:py-20"
+      aria-labelledby="testimonials-heading"
+      data-testid="testimonials-section"
+    >
+      <div className="page-shell">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="section-kicker">Student stories</p>
           <SplitSectionTitle
             muted="What our"
             accent="students say"
-            className="[&_.title-muted]:text-foreground"
+            className="mt-3"
           />
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            Hear from learners across Jammu &amp; Kashmir and beyond who study Quran, Tajweed, and Islamic
-            sciences with us online.
+            Hear from learners across Jammu &amp; Kashmir and beyond who study Quran, Tajweed, and
+            Islamic sciences with us online.
           </p>
-          <WriteReviewLink className="btn-gold-solid mt-6 inline-flex min-h-11 items-center justify-center px-8 py-3 text-sm font-semibold" />
+          <WriteReviewLink className="btn-gold-solid mt-6 inline-flex min-h-11 items-center justify-center rounded-full px-7 text-sm font-semibold" />
         </div>
 
         {reviews.length > 0 ? (
-          <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
+          <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {reviews.map((item) => (
               <TestimonialCard key={item.id} item={item} />
             ))}
           </ul>
         ) : (
-          <p className="mt-10 text-center text-sm text-muted">
+          <p className="surface-card mx-auto mt-10 max-w-2xl px-6 py-10 text-center text-sm text-muted">
             Be the first to share your experience — your review may appear here after admin approval.
           </p>
         )}

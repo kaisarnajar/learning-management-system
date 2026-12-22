@@ -38,7 +38,7 @@ export function CreateCouponDialog({ courses }: { courses: CourseOption[] }) {
     <>
       <button
         onClick={openDialog}
-        className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-light transition-colors"
+        className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-solid-hover transition-colors"
       >
         + Create Default Coupon
       </button>
@@ -47,7 +47,7 @@ export function CreateCouponDialog({ courses }: { courses: CourseOption[] }) {
         ref={dialogRef}
         className="backdrop:bg-black/50 backdrop:backdrop-blur-sm fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-md p-6 bg-surface rounded-xl shadow-xl border border-border open:animate-in open:fade-in-90 open:zoom-in-95 m-0 overflow-hidden text-left"
       >
-        <h3 className="font-serif text-lg font-bold text-foreground mb-4">
+        <h3 className="font-serif text-lg font-semibold text-foreground mb-4">
           Create Default Coupon
         </h3>
         
@@ -159,7 +159,7 @@ export function CreateCouponDialog({ courses }: { courses: CourseOption[] }) {
             >
               Cancel
             </button>
-            <SubmitButton className="min-h-10 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors">
+            <SubmitButton className="min-h-10 rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors">
               Create Coupon
             </SubmitButton>
           </div>

@@ -44,7 +44,7 @@ export function IdCardPreview({ userId }: { userId?: string }) {
           <button
             onClick={handleSendEmail}
             disabled={isPending}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light shadow-sm disabled:opacity-70 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-solid px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover shadow-sm disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
             <span className="hidden sm:inline">{isPending ? "Sending..." : "Send via Email"}</span>

@@ -69,7 +69,7 @@ export function StudentGradeReport({
         {isAdmin && courseId && enrollmentId && (
           <Link
             href={`/admin/courses/${courseId}/grades/student/${enrollmentId}/grade-card`}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-light self-start sm:self-center"
+            className="inline-flex items-center gap-2 rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-solid-hover self-start sm:self-center"
           >
             View Grade Card
           </Link>

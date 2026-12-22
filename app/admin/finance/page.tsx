@@ -80,7 +80,7 @@ export default async function AdminFinancePage({
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary">Finance</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Finance</h1>
       <p className="mt-1 text-sm text-muted">
         Track student fee income and academy expenses. Summary totals use the selected date range.
       </p>
@@ -130,7 +130,7 @@ export default async function AdminFinancePage({
               />
               <Link
                 href="/admin/transactions?tab=payments"
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover"
               >
                 Record payment
               </Link>
@@ -156,7 +156,7 @@ export default async function AdminFinancePage({
               variant="income"
             />
 
-            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+            <div className="overflow-x-auto surface-card">
               <FinanceIncomeTable records={incomeRecords} />
             </div>
 
@@ -177,7 +177,7 @@ export default async function AdminFinancePage({
               />
               <Link
                 href="/admin/transactions?tab=expenses"
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover"
               >
                 Record expense
               </Link>
@@ -202,7 +202,7 @@ export default async function AdminFinancePage({
               variant="expense"
             />
 
-            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+            <div className="overflow-x-auto surface-card">
               <FinanceExpenseTable expenses={expenses} returnQuery={returnQuery} />
             </div>
 

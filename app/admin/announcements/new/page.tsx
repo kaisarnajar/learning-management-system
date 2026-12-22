@@ -22,7 +22,7 @@ export default async function NewSiteAnnouncementPage({
       <Link href="/admin/announcements" className="text-sm text-primary hover:underline">
         ← Back to announcements
       </Link>
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">New announcement</h1>
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">New announcement</h1>
       <p className="mt-1 text-sm text-muted">
         Share events such as guest scholars at a masjid. Use &quot;Show on homepage&quot; to feature up
         to {HOMEPAGE_FEATURED_ANNOUNCEMENTS_MAX} items in the Featured Announcements section; every

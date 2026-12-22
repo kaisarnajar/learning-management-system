@@ -16,7 +16,7 @@ export default async function AdminPaymentSettingsPage({
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary">Payment details</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Payment details</h1>
       <p className="mt-1 max-w-2xl text-sm text-muted">
         UPI and bank information shown to students when paying course fees. Configure these before
         students enroll or pay monthly fees.

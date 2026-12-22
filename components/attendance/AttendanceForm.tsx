@@ -183,7 +183,7 @@ export function AttendanceForm({ courseId, baseUrl, students, initialDate, initi
                           onClick={() => handleToggle(student.id, true)}
                           className={`relative inline-flex items-center px-4 py-2 rounded-l-md border text-sm font-medium focus:z-10 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary ${
                             isPresent 
-                              ? 'bg-primary border-primary text-white hover:bg-primary-light' 
+                              ? 'bg-primary-solid border-primary text-white hover:bg-primary-solid-hover'
                               : 'bg-surface border-border text-foreground hover:bg-accent-muted/50'
                           }`}
                         >
@@ -194,7 +194,7 @@ export function AttendanceForm({ courseId, baseUrl, students, initialDate, initi
                           onClick={() => handleToggle(student.id, false)}
                           className={`relative inline-flex items-center px-4 py-2 rounded-r-md border-y border-r border-l-0 text-sm font-medium focus:z-10 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary ${
                             !isPresent 
-                              ? 'bg-primary border-primary text-white hover:bg-primary-light' 
+                              ? 'bg-primary-solid border-primary text-white hover:bg-primary-solid-hover'
                               : 'bg-surface border-border text-foreground hover:bg-accent-muted/50'
                           }`}
                         >
@@ -220,7 +220,7 @@ export function AttendanceForm({ courseId, baseUrl, students, initialDate, initi
         <button
           type="submit"
           disabled={isPending || students.length === 0}
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50"
         >
           {isPending ? "Saving..." : "Save Attendance"}
         </button>

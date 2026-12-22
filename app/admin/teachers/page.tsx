@@ -23,7 +23,7 @@ function TeachersSkeleton() {
     <>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Teachers</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Teachers</h1>
           <div className="mt-1 h-4 w-48 rounded bg-border/40 animate-pulse" />
         </div>
         <div className="h-11 w-32 rounded-md bg-border/40 animate-pulse" />
@@ -57,14 +57,14 @@ export default async function AdminTeachersPage({
           <>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h1 className="font-serif text-2xl font-bold text-primary">Teachers</h1>
+                <h1 className="font-serif text-2xl font-semibold text-foreground">Teachers</h1>
                 <p className="mt-1 text-sm text-muted">
                   {totalCount} total — link registered accounts by email to grant the teacher portal.
                 </p>
               </div>
               <Link
                 href="/admin/teachers/new"
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover"
               >
                 Add teacher
               </Link>

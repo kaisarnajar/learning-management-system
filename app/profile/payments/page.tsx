@@ -64,7 +64,7 @@ async function PaymentsContent({ params, userId }: { params: PageParams; userId:
               href={href}
               className={`inline-flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-primary text-white"
+                  ? "bg-primary-solid text-white"
                   : "bg-surface text-foreground hover:bg-accent-muted/50"
               }`}
               aria-current={active ? "page" : undefined}
@@ -86,7 +86,7 @@ async function PaymentsContent({ params, userId }: { params: PageParams; userId:
 
       {currentTab === "pending" && (
         <section className="mt-6">
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+          <div className="overflow-x-auto surface-card">
             {pendingSubmissions.length === 0 ? (
               <p className="px-4 py-8 text-center text-sm text-muted">No pending payment submissions.</p>
             ) : (
@@ -131,7 +131,7 @@ async function PaymentsContent({ params, userId }: { params: PageParams; userId:
 
       {currentTab === "history" && (
         <section className="mt-6">
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+          <div className="overflow-x-auto surface-card">
             {paymentTotalCount === 0 ? (
               <p className="px-4 py-8 text-center text-sm text-muted">No approved payments recorded yet.</p>
             ) : (

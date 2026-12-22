@@ -231,7 +231,7 @@ export function SiteAnnouncementForm({
           multiple
           accept="image/jpeg,image/png,image/webp,image/gif"
           onChange={(e) => setHasFiles((e.target.files?.length ?? 0) > 0)}
-          className="mt-1 block w-full text-sm text-foreground file:mr-4 file:rounded-full file:border-0 file:bg-primary/10 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary"
+          className="mt-1 block w-full text-sm text-foreground file:mr-4 file:rounded-full file:border-0 file:bg-primary-solid/10 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary"
         />
         <p className="mt-1.5 text-xs text-muted">
           JPEG, PNG, WebP, or GIF — up to 5 MB each.{" "}
@@ -295,7 +295,7 @@ export function SiteAnnouncementForm({
       <SubmitButton
         type="submit"
         disabled={!isValid}
-        className="min-h-11 w-full rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-8"
+        className="min-h-11 w-full rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-8"
       >
         {submitLabel}
       </SubmitButton>

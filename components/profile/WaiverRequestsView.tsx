@@ -38,7 +38,7 @@ export function WaiverRequestsView({
     <div className="space-y-6">
       {/* Page Header */}
       <div>
-        <h1 className="font-serif text-2xl font-bold text-primary">Fee Waiver Requests</h1>
+        <h1 className="font-serif text-2xl font-semibold text-foreground">Fee Waiver Requests</h1>
         <p className="mt-1 text-sm text-muted">Track and manage your fee waiver requests.</p>
       </div>
 
@@ -53,12 +53,12 @@ export function WaiverRequestsView({
 
       {/* Requests History Table */}
       {requests.length === 0 ? (
-        <div className="mt-6 rounded-lg border border-border bg-surface p-8 sm:p-12 text-center max-w-xl mx-auto shadow-sm space-y-3">
+        <div className="mt-6 surface-card p-8 sm:p-12 text-center max-w-xl mx-auto shadow-sm space-y-3">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-muted text-primary border border-border/50">
             <Ticket className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="font-serif text-lg font-bold text-foreground">No Fee Waiver Requests</h3>
+            <h3 className="font-serif text-lg font-semibold text-foreground">No Fee Waiver Requests</h3>
             <p className="mt-2 text-sm text-muted leading-relaxed max-w-md mx-auto">
               When you submit a fee waiver request during course enrollment or payment, your submitted requests and approved coupon status will appear here.
             </p>
@@ -67,7 +67,7 @@ export function WaiverRequestsView({
       ) : (
         <div className="space-y-4">
           <h2 className="font-serif text-lg font-semibold text-foreground">Past Requests</h2>
-          <div className="overflow-x-auto rounded-xl border border-border bg-surface shadow-sm">
+          <div className="overflow-x-auto surface-card shadow-sm">
             <table className="w-full min-w-ui-640 text-left text-sm">
               <thead className="border-b border-border bg-background/60 text-muted uppercase text-[11px] tracking-wider font-semibold">
                 <tr>

@@ -144,7 +144,7 @@ export function MarkShippedModal({ orderId }: { orderId: string }) {
                 <button
                   type="submit"
                   disabled={isPending || !courier.trim() || !tracking.trim()}
-                  className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors disabled:opacity-50"
+                  className="rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors disabled:opacity-50"
                 >
                   {isPending ? "Saving..." : "Confirm Shipment"}
                 </button>

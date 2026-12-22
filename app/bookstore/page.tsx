@@ -60,7 +60,7 @@ async function BookstoreList({ params, q }: { params: PageParams; q?: string }) 
 
   if (totalCount === 0) {
     return (
-      <div className="motion-safe:animate-fade-up flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-surface py-20 text-center">
+      <div className="surface-card motion-safe:animate-fade-up flex flex-col items-center justify-center border-dashed py-20 text-center">
         <svg
           className="h-16 w-16 text-muted/40"
           fill="none"
@@ -134,7 +134,7 @@ function BookstoreSkeleton() {
       </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-          <div key={i} className="h-72 w-full rounded-xl bg-border/40 animate-pulse" />
+          <div key={i} className="h-72 w-full animate-pulse rounded-[var(--radius-card)] bg-border/40" />
         ))}
       </div>
     </>
@@ -155,21 +155,18 @@ export default async function BookstorePage({
       <PageHero title="Bookstore" description={<>Browse our collection of physical Islamic books. Add to cart and submit your order — we&apos;ll confirm once payment is verified.</>} />
 
       {/* Main Content Area */}
-      <section className="bg-surface py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
+      <section className="bg-background py-12 sm:py-16">
+        <div className="page-shell">
           {/* Search Form */}
           <div className="motion-safe:animate-fade-up mx-auto mb-10 max-w-2xl">
-            <div className="card-elevated rounded-xl bg-surface p-4 shadow-md sm:p-5">
+            <div className="surface-card p-4 sm:p-5">
               <ListSearchForm action="/bookstore" query={q} placeholder="Search books by title or author..." />
             </div>
           </div>
 
-          <div className="mx-auto max-w-7xl">
-            <Suspense fallback={<BookstoreSkeleton />}>
-              <BookstoreList params={params} q={q} />
-            </Suspense>
-          </div>
+          <Suspense fallback={<BookstoreSkeleton />}>
+            <BookstoreList params={params} q={q} />
+          </Suspense>
         </div>
       </section>
     </>

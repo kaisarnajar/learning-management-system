@@ -29,7 +29,7 @@ export default async function AdminReviewDetailPage({
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Student review</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Student review</h1>
           <p className="mt-1 text-sm text-muted">{review.user.email}</p>
         </div>
         <ReviewDetailActions reviewId={review.id} isPending={isPending} />
@@ -78,7 +78,7 @@ export default async function AdminReviewDetailPage({
         )}
       </dl>
 
-      <div className="mt-8 rounded-lg border border-border bg-surface p-5 shadow-sm sm:p-6 max-w-2xl">
+      <div className="mt-8 surface-card p-5 shadow-sm sm:p-6 max-w-2xl">
         <div className="flex items-center justify-between gap-4">
           <StarRating rating={review.rating} />
           <time className="text-sm text-muted">

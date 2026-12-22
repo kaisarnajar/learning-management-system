@@ -50,7 +50,7 @@ export function AdminCouponRequestsTable({ requests }: { requests: CouponRequest
 
   if (requests.length === 0) {
     return (
-      <div className="mt-4 rounded-lg border border-border bg-surface px-4 py-8 text-center text-sm text-muted">
+      <div className="mt-4 surface-card px-4 py-8 text-center text-sm text-muted">
         No fee waiver requests found.
       </div>
     );
@@ -72,7 +72,7 @@ export function AdminCouponRequestsTable({ requests }: { requests: CouponRequest
 
   return (
     <>
-      <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+      <div className="mt-4 overflow-x-auto surface-card">
         <table className="w-full min-w-[800px] text-left text-sm">
           <thead className="border-b border-border bg-background/50 text-muted">
             <tr>
@@ -167,7 +167,7 @@ export function AdminCouponRequestsTable({ requests }: { requests: CouponRequest
         ref={dialogRef}
         className="backdrop:bg-black/50 backdrop:backdrop-blur-sm fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-md p-6 bg-surface rounded-xl shadow-xl border border-border open:animate-in open:fade-in-90 open:zoom-in-95 m-0 overflow-hidden text-left"
       >
-        <h3 className="font-serif text-lg font-bold text-foreground mb-4">
+        <h3 className="font-serif text-lg font-semibold text-foreground mb-4">
           Approve Fee Waiver
         </h3>
         
@@ -210,7 +210,7 @@ export function AdminCouponRequestsTable({ requests }: { requests: CouponRequest
             >
               Cancel
             </button>
-            <SubmitButton className="min-h-10 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors">
+            <SubmitButton className="min-h-10 rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors">
               Approve & Generate Coupon
             </SubmitButton>
           </div>

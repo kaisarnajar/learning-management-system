@@ -19,7 +19,7 @@ export function ResetPasswordForm() {
   if (!token) {
     return (
       <div className="mx-auto w-full max-w-md text-center">
-        <h1 className="font-serif text-2xl font-bold text-primary sm:text-3xl">Invalid link</h1>
+        <h1 className="font-serif text-2xl font-semibold text-foreground sm:text-3xl">Invalid link</h1>
         <p className="mt-2 text-sm text-muted">
           This password reset link is missing or invalid. Request a new one below.
         </p>
@@ -64,7 +64,7 @@ export function ResetPasswordForm() {
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <h1 className="text-center font-serif text-2xl font-bold text-primary sm:text-3xl">
+      <h1 className="text-center font-serif text-2xl font-semibold text-foreground sm:text-3xl">
         Choose new password
       </h1>
       <p className="mt-2 text-center text-sm text-muted">Enter a new password for your account.</p>
@@ -80,7 +80,7 @@ export function ResetPasswordForm() {
         className="mt-6 space-y-4"
       >
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-foreground">
+          <label htmlFor="password" className="field-label">
             New password
           </label>
           <input
@@ -91,12 +91,12 @@ export function ResetPasswordForm() {
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            className="field-input"
           />
         </div>
 
         <div>
-          <label htmlFor="confirmPassword" className="block text-sm font-medium text-foreground">
+          <label htmlFor="confirmPassword" className="field-label">
             Confirm password
           </label>
           <input
@@ -107,14 +107,14 @@ export function ResetPasswordForm() {
             minLength={8}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            className="field-input"
           />
         </div>
 
         <SubmitButton isSubmitting={loading}
           type="submit"
           disabled={loading}
-          className="min-h-11 w-full rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:opacity-60"
+          className="min-h-11 w-full rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover disabled:opacity-60"
         >
           {loading ? "Saving…" : "Reset password"}
         </SubmitButton>

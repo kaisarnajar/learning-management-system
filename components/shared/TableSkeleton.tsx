@@ -2,8 +2,8 @@
 export function TableSkeleton() {
   return (
     <>
-      <div className="mt-6 h-10 w-full max-w-sm rounded-md bg-border/40 animate-pulse" />
-      <div className="mt-4 h-ui-400 w-full rounded-lg bg-border/40 animate-pulse" />
+      <div className="mt-6 h-11 w-full max-w-sm animate-pulse rounded-lg bg-border/40" />
+      <div className="mt-5 h-ui-400 w-full animate-pulse rounded-xl bg-border/40" />
     </>
   );
 }

@@ -22,9 +22,9 @@ export function LibraryCategoryFilter({ activeCategory }: LibraryCategoryFilterP
           <Link
             key={link.label}
             href={href}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+            className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors ${
               isActive
-                ? "bg-primary text-white shadow-sm"
+                ? "bg-primary-solid text-white shadow-sm"
                 : "border border-border bg-surface text-foreground hover:bg-accent-muted/50"
             }`}
           >

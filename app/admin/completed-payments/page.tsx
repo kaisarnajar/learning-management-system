@@ -75,7 +75,7 @@ function TabLink({
       href={tabHref(value)}
       className={`inline-flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors ${
         active
-          ? "bg-primary text-white"
+          ? "bg-primary-solid text-white"
           : "bg-surface text-foreground hover:bg-accent-muted/50 border border-border"
       }`}
       aria-current={active ? "page" : undefined}
@@ -178,7 +178,7 @@ export default async function AdminCompletedPaymentsPage({
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary">Completed Payments</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Completed Payments</h1>
       <p className="mt-1 text-sm text-muted">
         View all completed payments including approved course fees, enrollment fees, book orders, and manually recorded transactions.
       </p>
@@ -214,7 +214,7 @@ export default async function AdminCompletedPaymentsPage({
           />
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="overflow-x-auto surface-card">
           {isApprovalTab ? (
             <PaymentApprovalsTable
               submissions={activeApprovalResult.items}

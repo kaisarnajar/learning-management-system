@@ -12,7 +12,7 @@ export function SplitSectionTitle({
   as: Tag = "h2",
 }: SplitSectionTitleProps) {
   return (
-    <Tag className={`section-title-split text-2xl sm:text-3xl ${className}`}>
+    <Tag className={`section-title-split text-3xl font-semibold sm:text-4xl ${className}`}>
       <span className="title-muted">{muted} </span>
       <span className="title-accent">{accent}</span>
     </Tag>

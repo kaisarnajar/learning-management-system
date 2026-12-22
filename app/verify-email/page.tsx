@@ -5,6 +5,7 @@ import Link from "next/link";
 import { confirmEmailVerification } from "@/app/verify-email/actions";
 import { findVerificationToken } from "@/services/tokens";
 import { SessionRefresh } from "@/components/auth/SessionRefresh";
+import { AuthShell } from "@/components/auth/AuthShell";
 
 export const metadata: Metadata = {
   title: "Verify Email",
@@ -72,9 +73,9 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md rounded-2xl bg-surface p-8 text-center shadow-sm">
-        <h1 className="text-2xl font-bold text-foreground">Confirm your email</h1>
+    <AuthShell>
+      <div className="text-center">
+        <h1 className="font-serif text-2xl font-semibold text-foreground sm:text-3xl">Confirm your email</h1>
         <p className="mt-2 text-muted">
           Confirm that <span className="font-medium text-foreground">{existingUser.email}</span> is your email address.
         </p>
@@ -82,7 +83,7 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
           <input type="hidden" name="token" value={token} />
           {needsPassword && (
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-foreground">
+              <label htmlFor="password" className="field-label">
                 Your account password
               </label>
               <input
@@ -91,7 +92,7 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
                 type="password"
                 autoComplete="current-password"
                 required
-                className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                className="field-input"
               />
             </div>
           )}
@@ -103,7 +104,7 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
           <div className="text-center">
           <button
             type="submit"
-            className="inline-block rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover"
           >
             Confirm email
           </button>
@@ -119,14 +120,14 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
           </p>
         )}
       </div>
-    </div>
+    </AuthShell>
   );
 }
 
 function VerificationResult({ success, message }: { success: boolean; message: string }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md rounded-2xl bg-surface p-8 shadow-sm text-center">
+    <AuthShell>
+      <div className="py-4 text-center">
         {success ? (
           <svg className="mx-auto h-16 w-16 text-success-text" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
@@ -136,19 +137,19 @@ function VerificationResult({ success, message }: { success: boolean; message: s
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z" />
           </svg>
         )}
-        <h1 className="mt-4 text-2xl font-bold text-foreground">
+        <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground sm:text-3xl">
           {success ? "Email Verified" : "Verification Failed"}
         </h1>
         <p className="mt-2 text-muted">{message}</p>
         <div className="mt-6">
           <Link
             href={success ? "/profile" : "/login"}
-            className="inline-block rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover"
           >
             {success ? "Go to Dashboard" : "Back to Login"}
           </Link>
         </div>
       </div>
-    </div>
+    </AuthShell>
   );
 }

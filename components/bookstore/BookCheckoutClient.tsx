@@ -105,8 +105,8 @@ export function BookCheckoutClient({
         {/* Left — Order Summary */}
         <div className="space-y-6">
           <section>
-            <h3 className="text-sm font-bold uppercase tracking-wide text-primary">Order Summary</h3>
-            <div className="mt-6 rounded-xl border border-border bg-background divide-y divide-border">
+            <h3 className="section-kicker">Order Summary</h3>
+            <div className="mt-4 divide-y divide-border rounded-xl border border-border bg-background">
               {items.map((item) => (
                 <div key={item.bookId} className="flex items-center gap-4 p-4">
                   <div className="h-14 w-10 shrink-0 overflow-hidden rounded border border-border">
@@ -155,7 +155,7 @@ export function BookCheckoutClient({
 
         {/* Right — Payment Confirmation Form */}
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wide text-primary">Submit payment</h3>
+          <h3 className="section-kicker">Submit payment</h3>
           <p className="mt-2 text-sm text-muted">
             After paying by UPI or bank transfer, fill in the details below to submit your order for approval.
           </p>
@@ -183,7 +183,7 @@ export function BookCheckoutClient({
                 placeholder="Enter your full address (Street, City, State)..."
                 value={deliveryAddress}
                 onChange={(e) => setDeliveryAddress(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                className="field-input mt-2"
               />
             </div>
 
@@ -200,7 +200,7 @@ export function BookCheckoutClient({
                   placeholder="e.g. 193402"
                   value={deliveryPinCode}
                   onChange={(e) => setDeliveryPinCode(e.target.value.replace(/[^0-9]/g, ""))}
-                  className="mt-2 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="field-input mt-2"
                 />
               </div>
 
@@ -216,7 +216,7 @@ export function BookCheckoutClient({
                   placeholder="e.g. 9876543210"
                   value={deliveryPhoneNumber}
                   onChange={(e) => setDeliveryPhoneNumber(e.target.value.replace(/[^0-9]/g, ""))}
-                  className="mt-2 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="field-input mt-2"
                 />
               </div>
             </div>
@@ -226,7 +226,7 @@ export function BookCheckoutClient({
             <SubmitButton isSubmitting={loading}
               type="submit"
               disabled={loading}
-              className="min-h-11 w-full rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60 transition-colors"
+              className="min-h-11 w-full rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60 transition-colors"
             >
               {loading ? "Submitting…" : "Submit Order for Approval"}
             </SubmitButton>

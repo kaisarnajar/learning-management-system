@@ -47,7 +47,7 @@ export function CouponSelector({
                 isUsed
                   ? "opacity-60 bg-muted/20 border-border cursor-not-allowed select-none"
                   : isSelected
-                  ? "border-primary bg-primary/5 ring-1 ring-primary cursor-pointer"
+                  ? "border-primary bg-primary-solid/5 ring-1 ring-primary cursor-pointer"
                   : "border-border bg-background hover:bg-accent-muted/40 cursor-pointer"
               }`}
             >
@@ -110,7 +110,7 @@ export function CouponSelector({
           onClick={() => onSelectCoupon("none")}
           className={`flex cursor-pointer items-center justify-between rounded-lg border p-3.5 transition-all ${
             selectedCouponId === "none" || selectedCouponId === ""
-              ? "border-primary bg-primary/5 ring-1 ring-primary"
+              ? "border-primary bg-primary-solid/5 ring-1 ring-primary"
               : "border-border bg-background hover:bg-accent-muted/40"
           }`}
         >

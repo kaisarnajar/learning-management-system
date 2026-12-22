@@ -70,7 +70,9 @@ async function PublicCoursesList({ params, q, userId }: { params: PageParams; q?
 
   if (totalCount === 0) {
     return (
-      <p className="col-span-full py-12 text-center text-lg text-muted motion-safe:animate-fade-up">No courses available at the moment.</p>
+      <p className="surface-card col-span-full px-6 py-12 text-center text-base text-muted motion-safe:animate-fade-up">
+        No courses available at the moment.
+      </p>
     );
   }
 
@@ -116,7 +118,7 @@ function CoursesSkeleton() {
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {[1, 2, 3, 4, 5, 6].map((i) => (
-        <div key={i} className="h-ui-400 w-full rounded-2xl bg-border/40 animate-pulse" />
+        <div key={i} className="h-ui-400 w-full animate-pulse rounded-[var(--radius-card)] bg-border/40" />
       ))}
     </div>
   );
@@ -137,12 +139,11 @@ export default async function CoursesPage({
       <PageHero title="Courses" description="Browse programs and request enrollment. Enrollment and monthly fees are set per course; see each listing for details." />
 
       {/* Main Content Area */}
-      <section className="bg-surface py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
+      <section className="bg-background py-12 sm:py-16">
+        <div className="page-shell">
           {/* Search Form */}
-          <div className="motion-safe:animate-fade-up mx-auto mb-12 max-w-2xl">
-            <div className="card-elevated rounded-xl bg-surface p-4 shadow-md sm:p-5">
+          <div className="motion-safe:animate-fade-up mx-auto mb-10 max-w-2xl">
+            <div className="surface-card p-4 sm:p-5">
               <ListSearchForm action="/courses" query={q} placeholder="Search courses by title, category, or teacher..." />
             </div>
           </div>

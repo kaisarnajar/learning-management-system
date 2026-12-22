@@ -37,7 +37,7 @@ export default async function AdminTransactionsPage({
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary">Record Transactions</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Record Transactions</h1>
       <p className="mt-1 text-sm text-muted">
         Manually log payments received from students or operational expenses.
       </p>
@@ -59,7 +59,7 @@ export default async function AdminTransactionsPage({
               href={href}
               className={`inline-flex min-h-10 items-center justify-center rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
                 active
-                  ? "bg-primary text-white shadow-sm"
+                  ? "bg-primary-solid text-white shadow-sm"
                   : "bg-surface text-foreground hover:bg-accent-muted/50 border border-border"
               }`}
               aria-current={active ? "page" : undefined}

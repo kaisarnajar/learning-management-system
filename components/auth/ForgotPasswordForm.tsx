@@ -55,7 +55,7 @@ export function ForgotPasswordForm() {
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <h1 className="text-center font-serif text-2xl font-bold text-primary sm:text-3xl">
+      <h1 className="text-center font-serif text-2xl font-semibold text-foreground sm:text-3xl">
         Reset password
       </h1>
       <p className="mt-2 text-center text-sm text-muted">
@@ -88,7 +88,7 @@ export function ForgotPasswordForm() {
         className="mt-6 space-y-4"
       >
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-foreground">
+          <label htmlFor="email" className="field-label">
             Email
           </label>
           <input
@@ -98,14 +98,14 @@ export function ForgotPasswordForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            className="field-input"
           />
         </div>
 
         <SubmitButton isSubmitting={loading}
           type="submit"
           disabled={loading}
-          className="min-h-11 w-full rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:opacity-60"
+          className="min-h-11 w-full rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover disabled:opacity-60"
         >
           {loading ? "Sending…" : "Send reset link"}
         </SubmitButton>

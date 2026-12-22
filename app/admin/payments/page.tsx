@@ -41,7 +41,7 @@ function TabLink({
       href={tabHref(value)}
       className={`inline-flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors ${
         active
-          ? "bg-primary text-white"
+          ? "bg-primary-solid text-white"
           : "bg-surface text-foreground hover:bg-accent-muted/50 border border-border"
       }`}
       aria-current={active ? "page" : undefined}
@@ -124,7 +124,7 @@ export default async function AdminPaymentApprovalsPage({
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary">Pending Payments</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Pending Payments</h1>
       <p className="mt-1 text-sm text-muted">
         Verify enrollment and fee payments submitted by students awaiting approval.
       </p>
@@ -178,7 +178,7 @@ export default async function AdminPaymentApprovalsPage({
           />
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="overflow-x-auto surface-card">
           <PaymentApprovalsTable
             submissions={activeApprovalResult.items}
             courseTitleById={titleById}

@@ -234,7 +234,7 @@ export function MonthlyPaymentForm({
         isSubmitting={loading}
         type="submit"
         disabled={loading}
-        className="min-h-11 w-full rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-light transition-colors disabled:opacity-60"
+        className="min-h-11 w-full rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors disabled:opacity-60"
       >
         {loading ? "Submitting…" : isFree ? "Claim Fee Waiver" : "Submit fee payment for verification"}
       </SubmitButton>

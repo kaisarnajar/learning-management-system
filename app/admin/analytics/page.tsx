@@ -23,7 +23,7 @@ function analyticsHref(range: number, userKey?: string | null): string {
 
 function SetupNotice() {
   return (
-    <div className="mt-6 rounded-lg border border-border bg-surface p-6">
+    <div className="mt-6 surface-card p-6">
       <h2 className="font-serif text-lg font-semibold text-foreground">Google Analytics is not connected</h2>
       <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-muted">
         <li>Create a GA4 property and web data stream, then set <code className="font-mono text-xs">NEXT_PUBLIC_GA_MEASUREMENT_ID</code>.</li>
@@ -73,7 +73,7 @@ export default async function AdminAnalyticsPage({
   if (!isGaReportingConfigured()) {
     return (
       <div>
-        <h1 className="font-serif text-2xl font-bold text-foreground">Site analytics</h1>
+        <h1 className="font-serif text-2xl font-semibold text-foreground">Site analytics</h1>
         <p className="mt-1 text-sm text-muted">Google Analytics 4, reported through the Data API.</p>
         <SetupNotice />
       </div>
@@ -91,7 +91,7 @@ export default async function AdminAnalyticsPage({
     console.error("[analytics] failed to load GA4 reports:", error);
     return (
       <div>
-        <h1 className="font-serif text-2xl font-bold text-foreground">Site analytics</h1>
+        <h1 className="font-serif text-2xl font-semibold text-foreground">Site analytics</h1>
         <p className="mt-1 text-sm text-muted">Google Analytics 4, reported through the Data API.</p>
         <div className="mt-6 rounded-lg border border-destructive-text/30 bg-destructive-bg p-6 text-sm text-destructive-text">
           Could not load the reports. Check the service-account credentials, the property id, and that the
@@ -118,7 +118,7 @@ export default async function AdminAnalyticsPage({
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-foreground">Site analytics</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Site analytics</h1>
       <p className="mt-1 text-sm text-muted">Google Analytics 4 · last {range} days.</p>
 
       <div className="mt-4 flex flex-wrap gap-2 text-sm">
@@ -128,7 +128,7 @@ export default async function AdminAnalyticsPage({
             href={analyticsHref(option, userKey)}
             className={`rounded-full border px-3 py-1.5 font-medium ${
               option === range
-                ? "border-primary bg-primary text-white"
+                ? "border-primary bg-primary-solid text-white"
                 : "border-border text-muted hover:border-primary hover:text-foreground"
             }`}
           >
@@ -139,7 +139,7 @@ export default async function AdminAnalyticsPage({
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {summaryCards.map((card) => (
-          <div key={card.label} className="rounded-lg border border-border bg-surface p-5 shadow-sm">
+          <div key={card.label} className="surface-card p-5 shadow-sm">
             <p className="text-sm text-muted">{card.label}</p>
             <p className="mt-1 text-3xl font-bold text-foreground">{numberFormat.format(card.value)}</p>
           </div>

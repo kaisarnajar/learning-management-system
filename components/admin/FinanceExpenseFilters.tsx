@@ -42,7 +42,7 @@ export function FinanceExpenseFilters({ filters, teachers }: FinanceExpenseFilte
     <form
       method="get"
       action="/admin/finance"
-      className="flex flex-wrap items-end gap-3 rounded-lg border border-border bg-surface p-4"
+      className="flex flex-wrap items-end gap-3 surface-card p-4"
     >
       {preserveFields(filters).map((field) => (
         <input key={field.name} type="hidden" name={field.name} value={field.value} />
@@ -91,7 +91,7 @@ export function FinanceExpenseFilters({ filters, teachers }: FinanceExpenseFilte
 
       <button
         type="submit"
-        className="min-h-11 w-full sm:w-auto rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light"
+        className="min-h-11 w-full sm:w-auto rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover"
       >
         Apply filters
       </button>

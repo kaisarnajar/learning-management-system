@@ -47,7 +47,7 @@ export default async function AdminCourseAnnouncementsPage({
         </p>
         <Link
           href={`/admin/courses/${course.id}/announcements/new`}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-primary-solid px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover"
         >
           New announcement
         </Link>

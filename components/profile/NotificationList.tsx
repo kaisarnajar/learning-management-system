@@ -10,7 +10,7 @@ export function NotificationList({
 }) {
   if (notifications.length === 0) {
     return (
-      <div className="card-elevated flex flex-col items-center px-6 py-14 text-center">
+      <div className="surface-card flex flex-col items-center px-6 py-14 text-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-muted/60 text-muted">
           <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
             <path

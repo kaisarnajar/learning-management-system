@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { BRAND_CONFIG } from "@/config/brand";
 import { JsonLd } from "@/components/site/JsonLd";
-import { Section } from "@/components/site/Section";
+import { PageHero } from "@/components/shared/PageHero";
 import { getBreadcrumbSchema } from "@/services/seo-schema";
 import { getLibraryItemById } from "@/services/library";
 import { isHttpUrl } from "@/utils/http-url";
@@ -61,62 +61,68 @@ export default async function LibraryItemPage({ params }: LibraryItemPageProps) 
   ]);
 
   return (
-    <Section>
-      <JsonLd data={[breadcrumbSchema]} />
-      <p className="text-sm text-muted">
-        <Link href="/library" className="font-medium text-primary hover:underline">
-          ← Digital Library
-        </Link>
-      </p>
+    <>
+      <PageHero title={item.title} description={`${item.topic} · by ${item.author}`} />
 
-      <article className="mx-auto mt-6 grid max-w-4xl gap-8 md:grid-cols-[minmax(0,16rem)_1fr]">
-        {item.imagePath && (
-          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-accent-muted/30">
-            <Image
-              src={item.imagePath}
-              alt={item.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 16rem"
-              priority
-            />
-          </div>
-        )}
+      <div className="bg-background py-10 sm:py-12">
+        <div className="page-shell">
+          <JsonLd data={[breadcrumbSchema]} />
+          <Link
+            href="/library"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary transition-colors hover:text-gold"
+          >
+            ← Digital Library
+          </Link>
 
-        <div className={item.imagePath ? "" : "md:col-span-2"}>
-          <span className="inline-flex rounded-full bg-accent-muted px-2.5 py-0.5 text-xs font-semibold text-primary">
-            {item.topic}
-          </span>
-          <h1 className="mt-3 font-serif text-2xl font-bold text-foreground sm:text-3xl">{item.title}</h1>
-          <p className="mt-1 text-base text-muted">by {item.author}</p>
+          <article className="mx-auto mt-5 grid max-w-4xl gap-6 md:grid-cols-[minmax(0,16rem)_1fr]">
+            {item.imagePath && (
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-border bg-accent-muted/30 shadow-sm">
+                <Image
+                  src={item.imagePath}
+                  alt={item.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 16rem"
+                  priority
+                />
+              </div>
+            )}
 
-          <dl className="mt-6 grid max-w-sm grid-cols-2 gap-3 text-sm">
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-muted">Level</dt>
-              <dd className="font-medium text-foreground">{item.level}</dd>
+            <div className={`surface-card p-6 sm:p-8 ${item.imagePath ? "" : "md:col-span-2"}`}>
+              <span className="inline-flex rounded-full bg-accent-muted px-3 py-1 text-xs font-semibold text-primary">
+                {item.topic}
+              </span>
+              <p className="mt-3 text-base text-muted">by {item.author}</p>
+
+              <dl className="mt-6 grid max-w-sm grid-cols-2 gap-4">
+                <div className="rounded-xl border border-border bg-background/60 p-4">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Level</dt>
+                  <dd className="mt-1 font-serif text-lg font-semibold text-foreground">{item.level}</dd>
+                </div>
+                <div className="rounded-xl border border-border bg-background/60 p-4">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Language</dt>
+                  <dd className="mt-1 font-serif text-lg font-semibold text-foreground">{item.language}</dd>
+                </div>
+              </dl>
+
+              {isHttpUrl(item.pdfUrl) ? (
+                <Link
+                  href={item.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover"
+                >
+                  View / download PDF
+                </Link>
+              ) : (
+                <p className="mt-8 rounded-xl border border-dashed border-border bg-background/60 px-4 py-3 text-sm text-muted">
+                  The PDF for this item is not available yet.
+                </p>
+              )}
             </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-muted">Language</dt>
-              <dd className="font-medium text-foreground">{item.language}</dd>
-            </div>
-          </dl>
-
-          {isHttpUrl(item.pdfUrl) ? (
-            <Link
-              href={item.pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
-            >
-              View / download PDF
-            </Link>
-          ) : (
-            <p className="mt-8 rounded-lg border border-dashed border-border bg-surface px-4 py-3 text-sm text-muted">
-              The PDF for this item is not available yet.
-            </p>
-          )}
+          </article>
         </div>
-      </article>
-    </Section>
+      </div>
+    </>
   );
 }

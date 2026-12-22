@@ -27,7 +27,7 @@ export function RecordPaymentForm({ courses }: RecordPaymentFormProps) {
   const canSubmit = !lookupError && (email.trim().length === 0 || Boolean(linkedName));
 
   return (
-    <form action={formAction} className="card-elevated space-y-4 p-5 sm:p-6">
+    <form action={formAction} className="surface-card space-y-4 p-5 sm:p-6">
       {state.error && (
         <p className="rounded-md bg-destructive-bg px-4 py-3 text-sm text-destructive-text" role="alert">
           {state.error}
@@ -136,7 +136,7 @@ export function RecordPaymentForm({ courses }: RecordPaymentFormProps) {
       <SubmitButton
         type="submit"
         disabled={pending || !canSubmit}
-        className="min-h-11 rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60"
+        className="min-h-11 rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Saving…" : "Add payment"}
       </SubmitButton>

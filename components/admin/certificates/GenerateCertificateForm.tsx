@@ -67,7 +67,7 @@ export function GenerateCertificateForm({ courses, selectedCourseId, enrollments
   };
 
   return (
-    <form onSubmit={handleSubmit} className="card-elevated space-y-5 p-5 sm:p-6 bg-surface border border-border rounded-xl">
+    <form onSubmit={handleSubmit} className="surface-card space-y-5 p-5 sm:p-6 surface-card rounded-xl">
       {error && (
         <div className="rounded-md bg-destructive-bg px-4 py-3 text-sm text-destructive-text" role="alert">
           {error}
@@ -181,7 +181,7 @@ export function GenerateCertificateForm({ courses, selectedCourseId, enrollments
         <SubmitButton
           disabled={isPending || enrollments.length === 0 || !enrollmentId}
           isSubmitting={isPending}
-          className="min-h-11 px-6 rounded-md bg-primary text-white font-semibold hover:bg-primary-light transition-colors disabled:opacity-60"
+          className="min-h-11 px-6 rounded-md bg-primary-solid text-white font-semibold hover:bg-primary-solid-hover transition-colors disabled:opacity-60"
         >
           Generate Certificate
         </SubmitButton>

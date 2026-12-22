@@ -52,7 +52,7 @@ export function StudentReviewForm({
   });
 
   return (
-    <form action={action} className="space-y-4 rounded-lg border border-border bg-surface p-5">
+    <form action={action} className="space-y-4 surface-card p-5">
       <div>
         <StarRatingInput
           value={values.rating}
@@ -147,7 +147,7 @@ export function StudentReviewForm({
       <SubmitButton
         type="submit"
         disabled={!isValid}
-        className="min-h-11 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60"
+        className="min-h-11 rounded-full bg-primary-solid px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitLabel ?? (review ? "Resubmit for approval" : "Submit review")}
       </SubmitButton>

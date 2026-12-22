@@ -51,7 +51,7 @@ export default async function FeeWaiverFinancePage({
     <div>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Fee Waiver Finance</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Fee Waiver Finance</h1>
           <p className="mt-1 text-sm text-muted">
             Financial analytics and total claimed fee waivers across courses and students.
           </p>
@@ -73,25 +73,25 @@ export default async function FeeWaiverFinancePage({
 
       {/* ── Summary Statistics Cards ────────────────────── */}
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+        <div className="surface-card p-5 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted">Total Waivers Claimed</p>
           <p className="mt-2 text-2xl font-bold text-foreground">{stats.totalWaiverCount}</p>
           <p className="mt-1 text-xs text-muted">Original total: {formatPrice(stats.totalOriginalFeePaise)}</p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+        <div className="surface-card p-5 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted">Total Sum Waived Off</p>
           <p className="mt-2 text-2xl font-bold text-emerald-600">{formatPrice(stats.totalSumWaivedPaise)}</p>
           <p className="mt-1 text-xs text-muted">Net collected: {formatPrice(stats.totalNetPaidPaise)}</p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+        <div className="surface-card p-5 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted">100% Full Waivers</p>
           <p className="mt-2 text-2xl font-bold text-foreground">{stats.fullWaiverCount}</p>
           <p className="mt-1 text-xs text-emerald-600 font-medium">Waived: {formatPrice(stats.fullWaiverSumPaise)}</p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
+        <div className="surface-card p-5 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted">Partial Waivers</p>
           <p className="mt-2 text-2xl font-bold text-foreground">{stats.partialWaiverCount}</p>
           <p className="mt-1 text-xs text-emerald-600 font-medium">Waived: {formatPrice(stats.partialWaiverSumPaise)}</p>
@@ -116,7 +116,7 @@ export default async function FeeWaiverFinancePage({
         />
 
         {/* ── Claimed Fee Waivers Table ───────────────────── */}
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="overflow-x-auto surface-card">
           {items.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted">
               No claimed fee waivers found for the selected filters.

@@ -13,9 +13,9 @@ export default async function TeacherPortalLayout({ children }: { children: Reac
   const { teacher } = await requireTeacher();
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] md:flex">
+    <div className="min-h-[calc(100vh-4.5rem)] bg-background md:flex">
       <TeacherSidebar teacherName={teacher.name} />
-      <main className="flex-1 min-w-0 bg-background/40 p-4 sm:p-6 lg:p-8">{children}</main>
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
     </div>
   );
 }

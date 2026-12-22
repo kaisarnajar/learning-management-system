@@ -100,7 +100,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <h1 className="text-center font-serif text-2xl font-bold text-primary sm:text-3xl">Sign In</h1>
+      <h1 className="text-center font-serif text-2xl font-semibold text-foreground sm:text-3xl">Sign In</h1>
       <p className="mt-2 text-center text-sm text-muted">
         Students and instructors use the same sign-in. After the academy links your registered email as a
         teacher, you will open the teacher portal when you sign in.
@@ -229,7 +229,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
             isSubmitting={loading}
             type="submit"
             disabled={loading || !isValid}
-            className="min-h-11 w-full rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:opacity-60"
+            className="min-h-11 w-full rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover disabled:opacity-60"
           >
             {loading ? "Signing in…" : "Sign in with Email"}
           </SubmitButton>

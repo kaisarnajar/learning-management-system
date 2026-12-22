@@ -35,11 +35,11 @@ export function CourseKeyFacts({ course }: CourseKeyFactsProps) {
   ];
 
   return (
-    <section aria-labelledby="course-key-facts" className="mt-8 rounded-lg border border-border bg-background/40 p-4">
-      <h2 id="course-key-facts" className="text-lg font-semibold text-foreground">
+    <section aria-labelledby="course-key-facts" className="surface-card mt-8 p-5 sm:p-6">
+      <h2 id="course-key-facts" className="font-serif text-xl font-semibold text-foreground">
         Key facts
       </h2>
-      <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+      <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
         {facts.map((fact) => (
           <div key={fact.label} className="flex gap-2">
             <dt className="min-w-28 font-medium text-foreground">{fact.label}</dt>

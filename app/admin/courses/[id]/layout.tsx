@@ -29,7 +29,7 @@ export default async function AdminCourseLayout({
           <CourseStatusBadge status={course.status} />
           <span className="text-xs font-semibold uppercase tracking-wide text-muted">{course.category}</span>
         </div>
-        <h1 className="mt-2 font-serif text-2xl font-bold text-foreground">{course.title}</h1>
+        <h1 className="mt-2 font-serif text-2xl font-semibold text-foreground">{course.title}</h1>
         <p className="mt-1 text-sm text-muted">
           {course.teacher?.name ? `Instructor: ${course.teacher.name}` : "No instructor assigned"}
         </p>

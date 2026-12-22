@@ -27,10 +27,13 @@ export function TabPills({
         <Link
           key={item.key ?? item.href}
           href={item.href}
-          className={`rounded-full px-4 py-2 text-sm font-medium${transition ? " transition-colors" : ""} ${
+          aria-current={item.active ? "page" : undefined}
+          className={`inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2 text-sm font-semibold${
+            transition ? " transition-colors" : ""
+          } ${
             item.active
-              ? "bg-primary text-white"
-              : "border border-border text-foreground hover:bg-accent-muted/50"
+              ? "bg-primary-solid text-white shadow-sm"
+              : "border border-border bg-surface text-foreground hover:border-primary/35 hover:bg-accent-muted/50"
           }`}
         >
           {item.label}

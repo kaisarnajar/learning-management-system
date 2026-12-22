@@ -30,7 +30,7 @@ export default async function AdminLibraryDetailPage({
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Library item</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Library item</h1>
           <p className="mt-1 text-sm text-muted">
             {item.author} · {item.topic}
           </p>

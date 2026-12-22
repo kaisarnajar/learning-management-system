@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { Poppins, Amiri } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { indoPakArabic } from "@/utils/fonts/indo-pak-arabic";
+import { sourceSerif } from "@/utils/fonts/source-serif-4";
 import { CartProvider } from "@/components/bookstore/CartProvider";
 import { SessionProvider } from "@/components/providers/SessionProvider";
 import { ToastProvider } from "@/components/shared/ToastProvider";
@@ -61,7 +62,7 @@ export default async function RootLayout({
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <html lang="en" className={`${poppins.variable} ${amiri.variable} ${indoPakArabic.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${poppins.variable} ${amiri.variable} ${indoPakArabic.variable} ${sourceSerif.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col overflow-x-hidden font-sans" suppressHydrationWarning>
         <SessionProvider>
           <ToastProvider>

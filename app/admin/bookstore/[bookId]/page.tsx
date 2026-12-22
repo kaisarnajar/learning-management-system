@@ -33,7 +33,7 @@ export default async function AdminBookDetailPage({
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Book details</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Book details</h1>
           <p className="mt-1 text-sm text-muted">
             {book.author}
           </p>

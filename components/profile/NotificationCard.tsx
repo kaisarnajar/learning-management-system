@@ -125,7 +125,7 @@ export function NotificationCard({ notification }: { notification: StudentNotifi
         <button
           type="submit"
           aria-label={`View notification: ${notification.title}`}
-          className={`group card-elevated flex h-full w-full flex-col overflow-hidden p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-md ${
+          className={`group surface-card flex h-full w-full flex-col overflow-hidden p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-md ${
             unread
               ? "ring-2 ring-primary/15 bg-gradient-to-b from-violet-50/90 to-surface dark:from-violet-950/20 dark:to-surface"
               : "opacity-95 hover:opacity-100"
@@ -138,8 +138,8 @@ export function NotificationCard({ notification }: { notification: StudentNotifi
               <NotificationIcon type={notification.type} />
             </div>
             {unread && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-ui-xs font-semibold text-primary">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary-solid/10 px-2 py-0.5 text-ui-xs font-semibold text-primary">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary-solid" aria-hidden />
                 New
               </span>
             )}

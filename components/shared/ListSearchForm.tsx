@@ -46,14 +46,14 @@ export function ListSearchForm({
             name={SEARCH_PARAM}
             defaultValue={query ?? ""}
             placeholder={placeholder}
-            className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            className="field-input"
             aria-label="Search"
           />
         </div>
 
         <button
           type="submit"
-          className="w-full sm:w-auto rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90"
+          className="min-h-11 w-full rounded-lg bg-primary-solid px-5 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover sm:w-auto"
         >
           Search
         </button>
@@ -61,7 +61,7 @@ export function ListSearchForm({
         {query && (
           <Link
             href={buildClearHref(action, preserveParams)}
-            className="rounded-md border border-border px-4 py-2 text-sm text-muted hover:bg-background/50"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-surface px-4 text-sm font-medium text-muted transition-colors hover:bg-accent-muted/50 hover:text-foreground"
           >
             Clear
           </Link>

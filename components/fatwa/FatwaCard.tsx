@@ -8,7 +8,7 @@ type FatwaCardProps = {
 
 export function FatwaCard({ fatwa }: FatwaCardProps) {
   return (
-    <article className="card-elevated flex h-full flex-col p-5 transition-transform hover:-translate-y-0.5 sm:p-6">
+    <article className="surface-card flex h-full flex-col p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <span className="rounded-full bg-accent-muted px-2.5 py-0.5 text-xs font-semibold text-primary">
           {fatwa.category}

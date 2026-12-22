@@ -42,7 +42,7 @@ async function CoursesContent({ params, userId }: { params: PageParams; userId: 
         {totalCount > 0 && (
           <Link
             href="/courses"
-            className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors shrink-0 self-start"
+            className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors shrink-0 self-start"
           >
             View All Courses
           </Link>
@@ -52,11 +52,11 @@ async function CoursesContent({ params, userId }: { params: PageParams; userId: 
       <ActionToast trigger={params.declined === "1"} paramName="declined" message="Your previous payment was declined. Use the payment link below to submit again." variant="error" />
 
       {totalCount === 0 ? (
-        <div className="mt-6 rounded-lg border border-border bg-surface p-6 text-center">
+        <div className="mt-6 surface-card p-6 text-center">
           <p className="text-muted">You have not enrolled in any courses yet.</p>
           <Link
             href="/courses"
-            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-light"
+            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-6 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover"
           >
             Browse Courses
           </Link>
@@ -71,7 +71,7 @@ async function CoursesContent({ params, userId }: { params: PageParams; userId: 
             const hasPendingEnrollmentPayment = pendingEnrollmentPayments.has(course.id);
 
             return (
-              <li key={enrollment.id} className="card-elevated flex flex-col p-5">
+              <li key={enrollment.id} className="surface-card flex flex-col p-5">
                 <span className="w-fit rounded-full bg-accent-muted px-2.5 py-0.5 text-xs font-medium text-primary">
                   {awaitingEnrollmentFee && hasPendingEnrollmentPayment
                     ? "Awaiting payment verification"
@@ -123,7 +123,7 @@ async function CoursesContent({ params, userId }: { params: PageParams; userId: 
                   course.monthlyFeeInrPaise > 0 ? (
                     <Link
                       href={`/profile/courses/${course.id}/pay`}
-                      className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-light"
+                      className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover"
                     >
                       Pay Fee
                     </Link>
@@ -191,7 +191,7 @@ function CoursesSkeleton() {
   return (
     <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
       {[1, 2, 3, 4].map((i) => (
-        <li key={i} className="card-elevated flex flex-col p-5 h-ui-300 bg-border/40 animate-pulse" />
+        <li key={i} className="surface-card flex flex-col p-5 h-ui-300 bg-border/40 animate-pulse" />
       ))}
     </ul>
   );

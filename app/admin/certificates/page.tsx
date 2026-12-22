@@ -35,7 +35,7 @@ export default async function AdminCertificatesPage({
         <div>
           <Link
             href="/admin/certificates/new"
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-light transition-colors"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-solid-hover transition-colors"
           >
             Generate New Certificate
           </Link>
@@ -52,7 +52,7 @@ export default async function AdminCertificatesPage({
       </div>
 
       <section className="mt-6">
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="overflow-x-auto surface-card">
           <AdminCertificatesTable
             certificates={result.items}
             emptyMessage={

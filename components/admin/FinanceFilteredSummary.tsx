@@ -14,7 +14,7 @@ export function FinanceFilteredSummary({
   const amountClass = variant === "income" ? "text-success-text" : "text-destructive-text";
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-4 shadow-sm">
+    <div className="surface-card p-4 shadow-sm">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">Filtered results</p>
       <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>

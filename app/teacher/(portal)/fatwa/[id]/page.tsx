@@ -32,7 +32,7 @@ export default async function TeacherFatwaDetailPage({
         ← Back to Fatwa Q&A
       </Link>
 
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">
         {question.answer ? "Edit draft answer" : "Draft answer"}
       </h1>
       <p className="mt-1 text-sm text-muted">{question.title}</p>

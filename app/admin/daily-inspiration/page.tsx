@@ -40,14 +40,14 @@ export default async function AdminDailyInspirationPage({
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Verse &amp; Hadith of the Day</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Verse &amp; Hadith of the Day</h1>
           <p className="mt-1 text-sm text-muted">
             Post a Quranic verse or Hadith for the homepage. The latest published entry is shown.
           </p>
         </div>
         <Link
           href="/admin/daily-inspiration/new"
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary-solid px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover"
         >
           New post
         </Link>

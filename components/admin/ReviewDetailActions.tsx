@@ -35,7 +35,7 @@ export function ReviewDetailActions({
             trigger={
               <button
                 type="button"
-                className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-light disabled:opacity-60"
+                className="rounded-md bg-primary-solid px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60"
               >
                 Approve
               </button>

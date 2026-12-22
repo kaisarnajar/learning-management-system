@@ -70,7 +70,7 @@ export default async function AdminReviewApprovalsPage({
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary">Review</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Review</h1>
       <p className="mt-1 text-sm text-muted">
         Approve student reviews before they can appear on the homepage. Removing from the homepage does not
         delete a review — manage all approved reviews below.
@@ -92,7 +92,7 @@ export default async function AdminReviewApprovalsPage({
               href={href}
               className={`inline-flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-primary text-white"
+                  ? "bg-primary-solid text-white"
                   : "bg-surface text-foreground hover:bg-background/80 border border-border"
               }`}
               aria-current={active ? "page" : undefined}
@@ -128,7 +128,7 @@ export default async function AdminReviewApprovalsPage({
             <p className="text-sm text-muted">
               Student reviews awaiting your approval before they can be featured.
             </p>
-            <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+            <div className="mt-4 overflow-x-auto surface-card">
               <ReviewTable
                 reviews={activeResult.items}
                 pendingActions
@@ -151,7 +151,7 @@ export default async function AdminReviewApprovalsPage({
               </div>
             </div>
             
-            <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+            <div className="mt-4 overflow-x-auto surface-card">
               <ReviewTable
                 reviews={activeResult.items}
                 showHomepage

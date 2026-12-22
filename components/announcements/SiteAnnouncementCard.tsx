@@ -9,7 +9,7 @@ type SiteAnnouncementCardProps = {
 
 export function SiteAnnouncementCard({ announcement, compact = false }: SiteAnnouncementCardProps) {
   return (
-    <article className="card-elevated flex h-full flex-col overflow-hidden">
+    <article className="surface-card flex h-full flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-0.5">
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         {(announcement.eventDate || announcement.location) && (
           <div className="text-xs font-semibold uppercase tracking-wide text-gold">

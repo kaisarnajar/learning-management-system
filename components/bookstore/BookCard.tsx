@@ -9,7 +9,7 @@ import type { BookWithDetails } from "@/services/bookstore";
 
 export function BookCard({ book }: { book: BookWithDetails }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-shadow hover:shadow-md">
+    <article className="surface-card group flex h-full flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-1">
       <Link
         href={`/bookstore/${book.id}`}
         className="relative block aspect-[4/5] w-full overflow-hidden bg-accent-muted/30"
@@ -68,7 +68,7 @@ export function BookCard({ book }: { book: BookWithDetails }) {
         <div className="mt-auto pt-4 space-y-2">
           <Link
             href={`/bookstore/${book.id}`}
-            className="btn-gold-outline inline-flex w-full items-center justify-center py-2.5 text-xs"
+            className="btn-gold-outline inline-flex min-h-11 w-full items-center justify-center rounded-lg text-sm"
           >
             Book Details
           </Link>

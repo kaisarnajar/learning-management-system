@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { Section } from "@/components/site/Section";
+import { PageHero } from "@/components/shared/PageHero";
 import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
 import { JsonLd } from "@/components/site/JsonLd";
 import { BRAND_CONFIG } from "@/config/brand";
@@ -89,43 +89,56 @@ export default async function BlogDetailPage({ params }: PageProps) {
   ]);
 
   return (
-    <Section>
-      <JsonLd data={[blogPostingSchema, breadcrumbSchema]} />
-      <Link href="/blog" className="text-sm font-medium text-gold hover:underline">
-        ← All blog posts
-      </Link>
+    <>
+      <PageHero
+        title={<span dir="auto">{post.title}</span>}
+        description={<span dir="auto">{post.excerpt}</span>}
+      />
 
-      <article className="mx-auto mt-6 max-w-3xl">
-        <h1 className="font-serif text-2xl font-bold text-foreground sm:text-3xl" dir="auto">{post.title}</h1>
-        <p className="mt-2 text-sm text-muted">
-          {formatBlogDate(new Date(post.publishedAt))} ·{" "}
-          {post.authorTeacherId ? (
-            <Link href={`/teachers/${post.authorTeacherId}`} className="font-medium text-gold hover:underline" rel="author">
-              {post.author}
-            </Link>
-          ) : (
-            post.author
-          )}
-        </p>
+      <div className="bg-background py-10 sm:py-12">
+        <div className="page-shell">
+          <JsonLd data={[blogPostingSchema, breadcrumbSchema]} />
+          <Link
+            href="/blog"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary transition-colors hover:text-gold"
+          >
+            ← All blog posts
+          </Link>
 
-        {post.coverImage && (
-          <figure className="mt-6 overflow-hidden rounded-xl border border-border bg-background">
-            <Image
-              src={post.coverImage.src}
-              alt={post.coverImage.alt}
-              width={post.coverImage.width}
-              height={post.coverImage.height}
-              className="h-auto w-full object-contain"
-              sizes="(max-width: 768px) 100vw, 768px"
-              priority
-            />
-          </figure>
-        )}
+          <article className="surface-card mx-auto mt-5 max-w-3xl p-6 sm:p-10">
+            <p className="text-sm text-muted">
+              {formatBlogDate(new Date(post.publishedAt))} ·{" "}
+              {post.authorTeacherId ? (
+                <Link
+                  href={`/teachers/${post.authorTeacherId}`}
+                  className="font-medium text-gold hover:underline"
+                  rel="author"
+                >
+                  {post.author}
+                </Link>
+              ) : (
+                post.author
+              )}
+            </p>
 
-        <p className="mt-6 text-lg leading-relaxed text-muted" dir="auto">{post.excerpt}</p>
+            {post.coverImage && (
+              <figure className="mt-6 overflow-hidden rounded-2xl border border-border bg-background">
+                <Image
+                  src={post.coverImage.src}
+                  alt={post.coverImage.alt}
+                  width={post.coverImage.width}
+                  height={post.coverImage.height}
+                  className="h-auto w-full object-contain"
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  priority
+                />
+              </figure>
+            )}
 
-        <BlogMarkdown markdown={post.body} />
-      </article>
-    </Section>
+            <BlogMarkdown markdown={post.body} />
+          </article>
+        </div>
+      </div>
+    </>
   );
 }

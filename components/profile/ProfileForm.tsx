@@ -159,7 +159,7 @@ export function ProfileForm({
   }
 
   return (
-    <form action={formAction} encType="multipart/form-data" className="card-elevated w-full space-y-8 p-6 sm:p-8">
+    <form action={formAction} encType="multipart/form-data" className="surface-card w-full space-y-8 p-6 sm:p-8">
       <div>
         <h2 className="font-serif text-xl font-semibold text-foreground">Registration details</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -194,7 +194,7 @@ export function ProfileForm({
               accept="image/jpeg,image/png,image/webp,image/gif"
               onChange={handleImageChange}
               disabled={values.gender !== "MALE"}
-              className={`text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20 cursor-pointer ${
+              className={`text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-solid/10 file:text-primary hover:file:bg-primary-solid/20 cursor-pointer ${
                 values.gender !== "MALE" ? "opacity-50 cursor-not-allowed" : ""
               }`}
             />
@@ -481,7 +481,7 @@ export function ProfileForm({
         <SubmitButton
           type="submit"
           disabled={!isValid || pending}
-          className="min-h-11 rounded-full bg-primary px-8 py-2.5 text-sm font-semibold text-white hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60"
+          className="min-h-11 rounded-full bg-primary-solid px-8 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Saving…" : "Save profile"}
         </SubmitButton>

@@ -34,7 +34,7 @@ export default async function AdminFatwaDetailPage({
         ← Back to Fatwa Q&A
       </Link>
 
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">
         {question.approvalStatus === "PENDING"
           ? "Review pending answer"
           : question.answer

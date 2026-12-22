@@ -33,7 +33,7 @@ type PastOrder = {
 
 function PastOrderCard({ order }: { order: PastOrder }) {
   return (
-    <div className="flex flex-col h-full rounded-xl border border-border bg-surface p-4 shadow-sm hover:shadow-md transition-shadow">
+    <div className="surface-card flex h-full flex-col p-4 transition-shadow hover:shadow-md">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm text-muted">
@@ -145,14 +145,14 @@ export function CartPageClient({
       <CartStaleNotice />
 
       <div>
-        <h2 className="font-serif text-lg font-semibold text-foreground">My Cart</h2>
+        <h2 className="font-serif text-2xl font-semibold text-foreground">My Cart</h2>
         <p className="mt-1 text-sm text-muted">
           Select the books you want to buy, then proceed to checkout.
         </p>
       </div>
 
       {totalCount === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-surface py-16 text-center">
+        <div className="surface-card flex flex-col items-center justify-center border-dashed py-16 text-center">
           <svg className="h-12 w-12 text-muted/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
           </svg>
@@ -160,7 +160,7 @@ export function CartPageClient({
           <p className="mt-1 text-sm text-muted">Browse our bookstore to add books.</p>
           <Link
             href="/bookstore"
-            className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-light transition-colors"
+            className="mt-4 inline-flex rounded-full bg-primary-solid px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-solid-hover transition-colors"
           >
             Browse Bookstore
           </Link>
@@ -169,10 +169,10 @@ export function CartPageClient({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex gap-2">
-              <button type="button" onClick={selectAll} className="min-h-11 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60 transition-colors">
+              <button type="button" onClick={selectAll} className="min-h-11 rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60 transition-colors">
                 Select all
               </button>
-              <button type="button" onClick={deselectAll} className="min-h-11 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-light disabled:opacity-60 transition-colors">
+              <button type="button" onClick={deselectAll} className="min-h-11 rounded-full bg-primary-solid px-4 py-3 text-sm font-semibold text-white hover:bg-primary-solid-hover disabled:opacity-60 transition-colors">
                 Deselect all
               </button>
             </div>
@@ -180,7 +180,7 @@ export function CartPageClient({
           </div>
 
           {/* Cart items */}
-          <div className="rounded-xl border border-border bg-surface divide-y divide-border">
+          <div className="surface-card divide-y divide-border">
             {items.map((item) => {
               const isSelected = selected.has(item.bookId);
               return (
@@ -217,7 +217,7 @@ export function CartPageClient({
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.bookId, item.quantity - 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-border text-foreground hover:bg-accent-muted/50"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-accent-muted/50"
                       aria-label="Decrease quantity"
                     >
                       −
@@ -226,7 +226,7 @@ export function CartPageClient({
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.bookId, item.quantity + 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-border text-foreground hover:bg-accent-muted/50"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-accent-muted/50"
                       aria-label="Increase quantity"
                     >
                       +
@@ -234,7 +234,7 @@ export function CartPageClient({
                     <button
                       type="button"
                       onClick={() => removeItem(item.bookId)}
-                      className="ml-2 text-muted hover:text-destructive-text transition-colors"
+                      className="ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-destructive-bg hover:text-destructive-text"
                       aria-label={`Remove ${item.title}`}
                     >
                       <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
@@ -248,7 +248,7 @@ export function CartPageClient({
           </div>
 
           {/* Summary */}
-          <div className="rounded-xl border border-border bg-surface p-4">
+          <div className="surface-card p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <p className="text-sm text-muted">
                 {selectedItems.length} item{selectedItems.length !== 1 ? "s" : ""} selected
@@ -274,7 +274,7 @@ export function CartPageClient({
                 aria-disabled={selectedItems.length === 0}
                 className={`mt-4 flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-semibold text-white transition-colors ${
                   selectedItems.length > 0
-                    ? "bg-primary hover:bg-primary-light"
+                    ? "bg-primary-solid hover:bg-primary-solid-hover"
                     : "cursor-not-allowed bg-border"
                 }`}
               >
@@ -288,7 +288,7 @@ export function CartPageClient({
       {/* Past orders */}
       {orders.length > 0 && (
         <section>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">Order History</h3>
+          <h3 className="section-kicker">Order History</h3>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {orders.map((order) => (
               <PastOrderCard key={order.id} order={order} />

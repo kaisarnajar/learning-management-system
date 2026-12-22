@@ -43,7 +43,7 @@ export default async function AdminReceiptsPage({
       </div>
 
       <section className="mt-6">
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="overflow-x-auto surface-card">
           <AdminReceiptsTable
             receipts={result.items}
             emptyMessage={

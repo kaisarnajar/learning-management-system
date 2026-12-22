@@ -136,7 +136,7 @@ export function GoogleAnalytics({ nonce }: { nonce?: string }) {
               <button
                 type="button"
                 onClick={() => choose("granted")}
-                className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+                className="rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-solid-hover"
               >
                 Accept
               </button>

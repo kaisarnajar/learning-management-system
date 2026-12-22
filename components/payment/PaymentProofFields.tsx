@@ -100,7 +100,7 @@ export function PaymentProofFields({
           type="file"
           accept="image/jpeg,image/png,image/webp,image/gif"
           onChange={(e) => onScreenshotChange(e.target.files?.[0] ?? null)}
-          className="mt-2 w-full text-sm text-muted file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white"
+          className="mt-2 w-full text-sm text-muted file:mr-3 file:rounded-md file:border-0 file:bg-primary-solid file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white"
         />
       </div>
     </>

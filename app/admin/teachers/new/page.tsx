@@ -16,7 +16,7 @@ export default async function NewTeacherPage({
       <Link href="/admin/teachers" className="text-sm text-primary hover:underline">
         ← Back to teachers
       </Link>
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">Add teacher</h1>
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">Add teacher</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted">
         Link an existing site account by email. The teacher must register first; you assign specialization and
         public profile details.

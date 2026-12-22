@@ -75,7 +75,7 @@ export function AnswerFatwaForm({ question, featuredCount, action, rejectAction 
           type="submit"
           name="submit_action"
           value="approve"
-          className="min-h-11 rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light"
+          className="min-h-11 rounded-md bg-primary-solid px-5 py-2 text-sm font-semibold text-white hover:bg-primary-solid-hover"
         >
           {isPending ? "Approve & Publish" : isAnswered ? "Update answer" : "Publish answer"}
         </SubmitButton>

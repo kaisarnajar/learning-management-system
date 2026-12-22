@@ -52,7 +52,7 @@ export default async function CourseStudentsPage({
 
       <div className="mt-4">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="font-serif text-2xl font-bold text-primary">Students</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Students</h1>
           <CourseStatusBadge status={course.status} />
         </div>
         <p className="mt-1 text-sm text-muted">
@@ -71,7 +71,7 @@ export default async function CourseStudentsPage({
         />
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+      <div className="mt-4 overflow-x-auto surface-card">
         {totalCount === 0 ? (
           <p className="px-4 py-8 text-center text-sm text-muted">
             {q

@@ -26,11 +26,11 @@ export default async function EditStudentPage({
       </Link>
       
       <div className="mt-6 border-b border-border pb-4">
-        <h1 className="font-serif text-2xl font-bold text-primary">Edit Student</h1>
+        <h1 className="font-serif text-2xl font-semibold text-foreground">Edit Student</h1>
         <p className="mt-1 text-sm text-muted">Update student profile details.</p>
       </div>
 
-      <div className="mt-6 rounded-lg border border-border bg-surface p-6 shadow-sm">
+      <div className="mt-6 surface-card p-6 shadow-sm">
         <StudentForm
           student={student}
           action={updateStudentUserForm.bind(null, id)}

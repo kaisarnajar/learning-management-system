@@ -21,7 +21,7 @@ export default async function NewLibraryPage({
       <Link href="/admin/library" className="text-sm text-primary hover:underline">
         ← Back to library
       </Link>
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">Add library item</h1>
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">Add library item</h1>
       {readFlash(params) && (
         <p className="mt-4 rounded-md bg-destructive-bg px-4 py-3 text-sm text-destructive-text">{readFlash(params)}</p>
       )}

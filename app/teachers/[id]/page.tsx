@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/site/PageHeader";
-import { Section } from "@/components/site/Section";
+import { PageHero } from "@/components/shared/PageHero";
 import { MarkdownText } from "@/components/shared/MarkdownText";
 import { Pagination } from "@/components/shared/Pagination";
 import { getPublicCoursesByTeacherIdPaginated } from "@/services/courses";
@@ -57,77 +56,101 @@ export default async function TeacherPage({ params, searchParams }: TeacherPageP
   const courseTotalCount = coursesPaginated.totalCount;
   const page = clampPage(requestedPage, courseTotalCount, pageSize);
 
-  return (
-    <Section>
-      <JsonLd
-        data={[
-          getTeacherSchema(teacher),
-          getBreadcrumbSchema([
-            { name: "Home", url: "/" },
-            { name: "Teachers", url: "/teachers" },
-            { name: teacher.name, url: `/teachers/${teacher.id}` },
-          ]),
-        ]}
-      />
-      <Link href="/teachers" className="text-sm font-medium text-gold hover:underline">
-        ← All teachers
-      </Link>
-      <div className="mx-auto mt-6 max-w-2xl">
-        <div className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:gap-6 sm:text-left">
-          {teacher.imageUrl ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={teacher.imageUrl}
-              alt={teacher.name}
-              className="h-24 w-24 shrink-0 rounded-xl object-cover ring-2 ring-gold/30"
-            />
-          ) : (
-            <span
-              className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-teal-800 text-2xl font-bold text-white"
-              aria-hidden
-            >
-              {teacher.initials}
-            </span>
-          )}
-          <div className="mt-4 sm:mt-0">
-            <PageHeader title={teacher.name} description={teacher.specialization} />
+return (
+    <>
+      <PageHero title={teacher.name} description={teacher.specialization} />
+
+      <div className="bg-background py-10 sm:py-12">
+        <div className="page-shell">
+          <JsonLd
+            data={[
+              getTeacherSchema(teacher),
+              getBreadcrumbSchema([
+                { name: "Home", url: "/" },
+                { name: "Teachers", url: "/teachers" },
+                { name: teacher.name, url: `/teachers/${teacher.id}` },
+              ]),
+            ]}
+          />
+          <Link
+            href="/teachers"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary transition-colors hover:text-gold"
+          >
+            ← All teachers
+          </Link>
+
+          <div className="mt-5 grid items-start gap-8 lg:grid-cols-[320px_minmax(0,1fr)]">
+            <aside className="surface-card p-6 text-center lg:sticky lg:top-24">
+              <div className="flex justify-center">
+                {teacher.imageUrl ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={teacher.imageUrl}
+                    alt={teacher.name}
+                    className="h-32 w-32 rounded-full object-cover ring-2 ring-gold/40 ring-offset-2 ring-offset-surface"
+                  />
+                ) : (
+                  <span
+                    className="flex h-32 w-32 items-center justify-center rounded-full bg-primary-solid text-4xl font-bold text-white ring-2 ring-gold/40 ring-offset-2 ring-offset-surface"
+                    aria-hidden
+                  >
+                    {teacher.initials}
+                  </span>
+                )}
+              </div>
+              <p className="section-kicker mt-5">Instructor</p>
+              <p className="mt-2 font-serif text-xl font-semibold text-foreground">
+                {teacher.specialization}
+              </p>
+            </aside>
+
+            <div className="min-w-0 space-y-6">
+              <section className="surface-card p-6 sm:p-8">
+                <p className="section-kicker">About the teacher</p>
+                <MarkdownText content={teacher.bio} className="mt-4" />
+              </section>
+
+              {courseTotalCount > 0 && (
+                <section className="surface-card p-6 sm:p-8">
+                  <p className="section-kicker">Classes</p>
+                  <h2 className="mt-2 font-serif text-2xl font-semibold text-foreground">
+                    Courses taught
+                  </h2>
+                  <ul className="mt-5 divide-y divide-border">
+                    {courses.map((course) => (
+                      <li
+                        key={course.id}
+                        className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <div>
+                          <p className="font-serif text-lg font-semibold text-foreground">
+                            {course.title}
+                          </p>
+                          <p className="mt-0.5 text-sm text-muted">{course.category}</p>
+                        </div>
+                        <Link
+                          href={`/courses/${course.id}`}
+                          className="btn-gold-solid inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-6 text-sm"
+                        >
+                          View course
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Pagination
+                    basePath={`/teachers/${id}`}
+                    params={queryParams}
+                    page={page}
+                    totalCount={courseTotalCount}
+                    pageSize={pageSize}
+                  />
+                </section>
+              )}
+            </div>
           </div>
         </div>
-        <MarkdownText content={teacher.bio} className="mt-8" />
-
-        {courseTotalCount > 0 && (
-          <section className="mt-10">
-            <h2 className="font-serif text-lg font-semibold text-foreground">Courses</h2>
-            <ul className="mt-4 divide-y divide-border rounded-lg border border-border bg-surface">
-              {courses.map((course) => (
-                <li
-                  key={course.id}
-                  className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div>
-                    <p className="font-medium text-foreground">{course.title}</p>
-                    <p className="mt-0.5 text-sm text-muted">{course.category}</p>
-                  </div>
-                  <Link
-                    href={`/courses/${course.id}`}
-                    className="btn-gold-solid inline-flex shrink-0 justify-center px-6 py-2.5 text-sm"
-                  >
-                    View course
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <Pagination
-              basePath={`/teachers/${id}`}
-              params={queryParams}
-              page={page}
-              totalCount={courseTotalCount}
-              pageSize={pageSize}
-            />
-          </section>
-        )}
       </div>
-    </Section>
+    </>
   );
 }

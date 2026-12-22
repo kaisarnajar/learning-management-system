@@ -28,7 +28,7 @@ export default async function AdminStudentsPage({
   return (
     <div>
       <div>
-        <h1 className="font-serif text-2xl font-bold text-primary">Students</h1>
+        <h1 className="font-serif text-2xl font-semibold text-foreground">Students</h1>
         <p className="mt-1 text-sm text-muted">
           Registered student accounts and their course enrollments. You can remove individual enrollments
           on a student&apos;s profile or delete the entire account.

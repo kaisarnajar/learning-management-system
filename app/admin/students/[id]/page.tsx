@@ -72,13 +72,13 @@ export default async function AdminStudentDetailPage({
                 unoptimized
               />
             ) : (
-              <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-primary text-2xl font-bold text-white shadow-sm">
+              <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-primary-solid text-2xl font-bold text-white shadow-sm">
                 {getInitialsFromName(student.name ?? "Student")}
               </div>
             )}
           </div>
           <div>
-            <h1 className="font-serif text-2xl font-bold text-primary">Student profile</h1>
+            <h1 className="font-serif text-2xl font-semibold text-foreground">Student profile</h1>
             <p className="mt-1 text-sm text-muted">{student.email}</p>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default async function AdminStudentDetailPage({
         {profileComplete ? (
           <Link
             href={`/admin/students/${id}/id-card`}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-light"
+            className="inline-flex items-center gap-2 rounded-md bg-primary-solid px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-solid-hover"
           >
             <ExternalLink className="h-4 w-4" />
             View ID Card
@@ -166,7 +166,7 @@ export default async function AdminStudentDetailPage({
         <h2 className="font-serif text-lg font-semibold text-foreground">Payment history</h2>
         <p className="mt-1 text-sm text-muted">Payments appear on the student&apos;s profile.</p>
 
-        <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="mt-4 overflow-x-auto surface-card">
           {paymentTotalCount === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted">No payments recorded yet.</p>
           ) : (
@@ -221,7 +221,7 @@ export default async function AdminStudentDetailPage({
           Remove a student from a single course without deleting their account.
         </p>
 
-        <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="mt-4 overflow-x-auto surface-card">
           {student.enrollments.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted">Not enrolled in any courses.</p>
           ) : (

@@ -52,7 +52,7 @@ export default async function AdminCertificatesPage({
       </div>
 
       <section className="mt-6">
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="overflow-x-auto surface-card">
           <AdminCertificatesTable
             certificates={result.items}
             emptyMessage={

@@ -18,7 +18,7 @@ export default async function AdminShippingChargesPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary">Shipping Charges</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Shipping Charges</h1>
       <p className="mt-1 max-w-2xl text-sm text-muted">
         Configure shipping charges based on order weight. Slabs must be contiguous starting from 0 g. An order heavier than the highest slab pays the highest slab&apos;s charge; an order lighter than the lowest slab (for example books without a recorded weight) pays the lowest slab&apos;s charge.
       </p>
@@ -27,7 +27,7 @@ export default async function AdminShippingChargesPage() {
         {/* Left Side: Slabs List */}
         <div>
           <h2 className="text-sm font-bold uppercase tracking-wide text-foreground">Current Slabs</h2>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+          <div className="mt-4 overflow-x-auto surface-card">
             {slabs.length === 0 ? (
               <p className="px-4 py-8 text-center text-sm text-muted">
                 No shipping slabs configured yet.
@@ -67,7 +67,7 @@ export default async function AdminShippingChargesPage() {
         {/* Right Side: Add New Slab Form */}
         <div>
           <h2 className="text-sm font-bold uppercase tracking-wide text-foreground">Add New Slab</h2>
-          <div className="mt-4 rounded-lg border border-border bg-surface p-4 sm:p-6">
+          <div className="mt-4 surface-card p-4 sm:p-6">
             <ShippingSlabForm />
           </div>
         </div>

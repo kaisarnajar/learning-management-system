@@ -51,7 +51,7 @@ export default async function AdminContactInquiriesPage({
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Contact inquiries</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Contact inquiries</h1>
           <p className="mt-1 text-sm text-muted">{totalCount} messages</p>
         </div>
         <TabPills
@@ -89,7 +89,7 @@ export default async function AdminContactInquiriesPage({
         />
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+      <div className="mt-4 overflow-x-auto surface-card">
         {totalCount === 0 ? (
           <p className="px-4 py-8 text-center text-sm text-muted">
             {q ? "No contact messages match your search." : "No contact messages yet."}

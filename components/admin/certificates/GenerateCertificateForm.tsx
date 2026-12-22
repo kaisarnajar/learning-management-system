@@ -67,7 +67,7 @@ export function GenerateCertificateForm({ courses, selectedCourseId, enrollments
   };
 
   return (
-    <form onSubmit={handleSubmit} className="card-elevated space-y-5 p-5 sm:p-6 bg-surface border border-border rounded-xl">
+    <form onSubmit={handleSubmit} className="surface-card space-y-5 p-5 sm:p-6 surface-card rounded-xl">
       {error && (
         <div className="rounded-md bg-destructive-bg px-4 py-3 text-sm text-destructive-text" role="alert">
           {error}

@@ -35,7 +35,7 @@ export default async function AdminLibraryPage({
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Library</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Library</h1>
         </div>
         <Link
           href="/admin/library/new"

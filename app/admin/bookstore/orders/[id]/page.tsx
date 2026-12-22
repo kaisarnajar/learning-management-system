@@ -41,7 +41,7 @@ export default async function AdminBookOrderDetailPage({
       </Link>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <h1 className="font-serif text-2xl font-bold text-primary">
+        <h1 className="font-serif text-2xl font-semibold text-foreground">
           Order {order.id.slice(-8).toUpperCase()}
         </h1>
         <span
@@ -58,7 +58,7 @@ export default async function AdminBookOrderDetailPage({
       <p className="mt-1 text-sm text-muted">Placed {dateTimeFormat.format(order.createdAt)}</p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section className="card-elevated p-5" aria-labelledby="order-customer">
+        <section className="surface-card p-5" aria-labelledby="order-customer">
           <h2 id="order-customer" className="font-serif text-lg font-semibold text-foreground">
             Customer &amp; delivery
           </h2>
@@ -91,7 +91,7 @@ export default async function AdminBookOrderDetailPage({
           </dl>
         </section>
 
-        <section className="card-elevated p-5" aria-labelledby="order-payment">
+        <section className="surface-card p-5" aria-labelledby="order-payment">
           <h2 id="order-payment" className="font-serif text-lg font-semibold text-foreground">
             Payment &amp; shipment
           </h2>
@@ -134,7 +134,7 @@ export default async function AdminBookOrderDetailPage({
         <h2 id="order-items" className="font-serif text-lg font-semibold text-foreground">
           Items
         </h2>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="mt-3 overflow-x-auto surface-card">
           <table className="w-full min-w-ui-640 text-left text-sm">
             <thead className="border-b border-border bg-background/50 text-muted">
               <tr>

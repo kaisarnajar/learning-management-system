@@ -69,7 +69,7 @@ export default async function AdminCouponsPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-primary">Fee Waivers & Coupons</h1>
+        <h1 className="font-serif text-2xl font-semibold text-foreground">Fee Waivers & Coupons</h1>
         <p className="mt-1 text-sm text-muted">Manage default discount coupons and special student waiver requests.</p>
       </div>
 

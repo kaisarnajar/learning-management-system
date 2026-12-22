@@ -33,7 +33,7 @@ export default async function AdminCoursesPage({
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Courses</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Courses</h1>
         </div>
         <Link
           href="/admin/courses/new"

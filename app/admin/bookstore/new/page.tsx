@@ -27,7 +27,7 @@ export default async function AdminBookstoreNewPage() {
         Back to Bookstore
       </Link>
 
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">Add New Book</h1>
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">Add New Book</h1>
       <p className="mt-1 text-sm text-muted">
         Fill in the book details. The book will appear in the bookstore once published.
       </p>

@@ -63,7 +63,7 @@ export default async function AdminBookstoreFinancePage({
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary">Finance</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Finance</h1>
       <p className="mt-1 text-sm text-muted">
         Track Book Store performance, inventory costs, and revenue.
       </p>
@@ -118,7 +118,7 @@ export default async function AdminBookstoreFinancePage({
               />
             </div>
 
-            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+            <div className="overflow-x-auto surface-card">
               <BookstoreSalesTable records={salesData!.items} />
             </div>
 
@@ -152,7 +152,7 @@ export default async function AdminBookstoreFinancePage({
               />
             </div>
 
-            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+            <div className="overflow-x-auto surface-card">
               <BookstoreOrdersTable records={ordersData!.items} />
             </div>
 

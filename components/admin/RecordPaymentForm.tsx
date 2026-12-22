@@ -27,7 +27,7 @@ export function RecordPaymentForm({ courses }: RecordPaymentFormProps) {
   const canSubmit = !lookupError && (email.trim().length === 0 || Boolean(linkedName));
 
   return (
-    <form action={formAction} className="card-elevated space-y-4 p-5 sm:p-6">
+    <form action={formAction} className="surface-card space-y-4 p-5 sm:p-6">
       {state.error && (
         <p className="rounded-md bg-destructive-bg px-4 py-3 text-sm text-destructive-text" role="alert">
           {state.error}

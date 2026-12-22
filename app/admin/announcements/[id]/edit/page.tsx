@@ -32,7 +32,7 @@ export default async function EditSiteAnnouncementPage({
       <Link href="/admin/announcements" className="text-sm text-primary hover:underline">
         ← Back to announcements
       </Link>
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">Edit announcement</h1>
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">Edit announcement</h1>
       <div className="mt-8">
         <SiteAnnouncementForm
           action={action}

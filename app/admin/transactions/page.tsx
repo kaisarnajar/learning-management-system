@@ -37,7 +37,7 @@ export default async function AdminTransactionsPage({
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary">Record Transactions</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Record Transactions</h1>
       <p className="mt-1 text-sm text-muted">
         Manually log payments received from students or operational expenses.
       </p>

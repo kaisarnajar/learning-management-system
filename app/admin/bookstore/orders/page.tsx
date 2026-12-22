@@ -75,7 +75,7 @@ export default async function AdminBookOrdersPage({
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">
+          <h1 className="font-serif text-2xl font-semibold text-foreground">
             Book Orders
           </h1>
           <p className="mt-1 text-sm text-muted">
@@ -147,7 +147,7 @@ export default async function AdminBookOrdersPage({
 
       {status === "pending" && (
         <section id="pending-orders" className="mt-6">
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+          <div className="overflow-x-auto surface-card">
             <BookOrdersTable
               orders={pendingResult.items}
               emptyMessage={
@@ -169,7 +169,7 @@ export default async function AdminBookOrdersPage({
 
       {status === "approved" && (
         <section id="approved-orders" className="mt-6">
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+          <div className="overflow-x-auto surface-card">
             <BookOrdersTable
               orders={approvedResult.items}
               emptyMessage={
@@ -191,7 +191,7 @@ export default async function AdminBookOrdersPage({
 
       {status === "completed" && (
         <section id="completed-orders" className="mt-6">
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+          <div className="overflow-x-auto surface-card">
             <BookOrdersTable
               orders={completedResult.items}
               emptyMessage={

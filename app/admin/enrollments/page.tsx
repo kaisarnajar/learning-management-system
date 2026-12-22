@@ -112,7 +112,7 @@ async function AdminEnrollmentsList({ params, q }: { params: PageParams; q?: str
             <p className="text-sm text-muted">
               Courses with no enrollment fee. Approve to grant access immediately.
             </p>
-            <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+            <div className="mt-4 overflow-x-auto surface-card">
               <EnrollmentRequestsTable
                 enrollments={activeResult.items}
                 courseTitleById={titleById}
@@ -139,7 +139,7 @@ async function AdminEnrollmentsList({ params, q }: { params: PageParams; q?: str
                 Go to enrollment fee approvals
               </Link>
             </div>
-            <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+            <div className="mt-4 overflow-x-auto surface-card">
               <EnrollmentRequestsTable
                 enrollments={activeResult.items}
                 courseTitleById={titleById}
@@ -195,7 +195,7 @@ export default async function AdminEnrollmentsPage({
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-bold text-primary">Course enrollments</h1>
+      <h1 className="font-serif text-2xl font-semibold text-foreground">Course enrollments</h1>
       <p className="mt-1 text-sm text-muted">
         Approve free enrollment requests here. Paid courses are activated after you verify the
         enrollment fee under Payments.

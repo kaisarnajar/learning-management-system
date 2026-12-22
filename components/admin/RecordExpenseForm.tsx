@@ -26,7 +26,7 @@ export function RecordExpenseForm({ teachers }: RecordExpenseFormProps) {
   const showTeacherField = category === EXPENSE_CATEGORY_TEACHER_SALARY;
 
   return (
-    <form action={formAction} className="card-elevated space-y-4 p-5 sm:p-6">
+    <form action={formAction} className="surface-card space-y-4 p-5 sm:p-6">
       {state.error && (
         <p className="rounded-md bg-destructive-bg px-4 py-3 text-sm text-destructive-text" role="alert">
           {state.error}

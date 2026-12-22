@@ -28,7 +28,7 @@ export default async function EditDailyInspirationPage({
       <Link href="/admin/daily-inspiration" className="text-sm text-primary hover:underline">
         ← Back to verse &amp; hadith
       </Link>
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">Edit verse or hadith</h1>
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">Edit verse or hadith</h1>
 
       <ActionToast trigger={query.saved === "1"} paramName="saved" message="Changes saved." variant="info" />
 

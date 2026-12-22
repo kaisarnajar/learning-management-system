@@ -56,7 +56,7 @@ export default async function AdminTeacherDetailPage({
             )}
           </div>
           <div>
-            <h1 className="font-serif text-2xl font-bold text-primary">Teacher profile</h1>
+            <h1 className="font-serif text-2xl font-semibold text-foreground">Teacher profile</h1>
             <p className="mt-1 text-sm text-muted">{teacher.email ?? "No login email linked"}</p>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default async function AdminTeacherDetailPage({
         <h2 className="font-serif text-lg font-semibold text-foreground">Courses teaching</h2>
         <p className="mt-1 text-sm text-muted">Courses assigned to this teacher in the admin panel.</p>
 
-        <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="mt-4 overflow-x-auto surface-card">
           {courses.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted">Not assigned to any courses yet.</p>
           ) : (

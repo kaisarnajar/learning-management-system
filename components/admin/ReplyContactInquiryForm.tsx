@@ -36,7 +36,7 @@ export function ReplyContactInquiryForm({ inquiry, action }: ReplyContactInquiry
           rows={10}
           defaultValue={inquiry.reply ?? ""}
           placeholder="Write your reply here. This will be emailed to the visitor."
-          className="mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+          className="field-input mt-1"
         />
         <p className="mt-1 text-xs text-muted">
           Minimum 10 characters. The visitor will receive this reply by email.

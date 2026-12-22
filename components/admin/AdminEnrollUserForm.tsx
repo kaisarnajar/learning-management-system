@@ -25,7 +25,7 @@ export function AdminEnrollUserForm({ courses }: AdminEnrollUserFormProps) {
   const canSubmit = !lookupError && (email.trim().length === 0 || Boolean(linkedName));
 
   return (
-    <form action={formAction} className="card-elevated space-y-4 p-5 sm:p-6">
+    <form action={formAction} className="surface-card space-y-4 p-5 sm:p-6">
       <div>
         <h2 className="font-serif text-lg font-semibold text-primary">Enroll a student manually</h2>
         <p className="mt-1 text-sm text-muted">

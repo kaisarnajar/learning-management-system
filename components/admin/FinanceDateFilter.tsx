@@ -63,7 +63,7 @@ export function FinanceDateFilter({ filters, basePath = "/admin/finance" }: Fina
       <form
         method="get"
         action={basePath}
-        className="flex flex-wrap items-end gap-3 rounded-lg border border-border bg-surface p-4"
+        className="flex flex-wrap items-end gap-3 surface-card p-4"
       >
         <input type="hidden" name="preset" value="custom" />
         {hiddenFilterFields(filters, ["preset", "from", "to"]).map((field) => (

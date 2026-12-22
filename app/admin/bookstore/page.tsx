@@ -51,7 +51,7 @@ async function AdminBookstoreList({ params, q }: { params: PageParams; q?: strin
         />
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-surface">
+      <div className="mt-4 overflow-x-auto surface-card">
         {totalCount === 0 ? (
           <p className="px-4 py-8 text-center text-sm text-muted">
             {q ? "No books match your search." : "No books yet."}
@@ -157,7 +157,7 @@ export default async function AdminBookstorePage({
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Bookstore</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">Bookstore</h1>
         </div>
         <Link
           href="/admin/bookstore/new"

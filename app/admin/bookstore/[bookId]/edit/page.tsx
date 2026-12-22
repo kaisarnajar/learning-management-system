@@ -42,7 +42,7 @@ export default async function AdminBookEditPage({
         Back to Bookstore
       </Link>
 
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">Edit Book</h1>
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">Edit Book</h1>
       <p className="mt-1 max-w-lg text-sm text-muted">
         Update details for <strong>{book.title}</strong>.
       </p>

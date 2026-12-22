@@ -34,7 +34,7 @@ export default async function EditLibraryPage({
       <Link href={`/admin/library/${id}`} className="text-sm text-primary hover:underline">
         ← Back to item
       </Link>
-      <h1 className="mt-4 font-serif text-2xl font-bold text-primary">Edit library item</h1>
+      <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">Edit library item</h1>
 
       <ActionToast trigger={query.saved === "1"} paramName="saved" message="Changes saved." variant="info" />
       <ActionToast trigger={query.created === "1"} paramName="created" message="Item created." variant="info" />

@@ -39,11 +39,11 @@ function CouponSectionTable({
       </div>
 
       {coupons.length === 0 ? (
-        <div className="rounded-lg border border-border bg-surface px-4 py-6 text-center text-sm text-muted">
+        <div className="surface-card px-4 py-6 text-center text-sm text-muted">
           {emptyMessage}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <div className="overflow-x-auto surface-card">
           <table className="w-full min-w-[850px] text-left text-sm">
             <thead className="border-b border-border bg-background/50 text-muted">
               <tr>

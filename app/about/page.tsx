@@ -311,7 +311,6 @@ export default async function AboutPage() {
               <h3 className="mt-3 font-serif text-2xl font-semibold text-foreground">
                 Talib Ul Islam
               </h3>
-              <p className="mt-1 text-sm text-muted">{BRAND_CONFIG.organizationName}</p>
             </article>
 
             {showDeveloperCredits ? (
@@ -326,12 +325,11 @@ export default async function AboutPage() {
                   />
                 </div>
                 <span className="mt-5 rounded-full bg-accent-muted px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold">
-                  Chief Technology Officer (CTO)
+                  Chief Technology Officer
                 </span>
                 <h3 className="mt-3 font-serif text-2xl font-semibold text-foreground">
                   {CREDITS_CONFIG.developer.name}
                 </h3>
-                <p className="mt-1 text-sm text-muted">{BRAND_CONFIG.organizationName}</p>
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                   <a
                     href={CREDITS_CONFIG.developer.linkedIn}

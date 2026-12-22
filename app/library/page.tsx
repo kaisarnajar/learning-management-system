@@ -65,23 +65,22 @@ export default async function LibraryPage({
       <PageHero title="Digital Library" description="A curated collection of Islamic books and materials for students. Open any title to read or download its PDF." />
 
       {/* Main Content Area */}
-      <section className="bg-surface py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
+      <section className="bg-background py-12 sm:py-16">
+        <div className="page-shell">
           {/* Search Form */}
-          <div className="motion-safe:animate-fade-up mx-auto mb-10 max-w-2xl">
-            <div className="card-elevated rounded-xl bg-surface p-4 shadow-md sm:p-5">
+          <div className="motion-safe:animate-fade-up mx-auto mb-8 max-w-2xl">
+            <div className="surface-card p-4 sm:p-5">
               <ListSearchForm action="/library" query={q} placeholder="Search books and materials..." />
             </div>
           </div>
 
-          <div className="motion-safe:animate-fade-up mb-12">
+          <div className="motion-safe:animate-fade-up mb-10">
             <LibraryCategoryFilter activeCategory={category} />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {totalCount === 0 ? (
-              <p className="col-span-full py-12 text-center text-muted motion-safe:animate-fade-up">
+              <p className="surface-card col-span-full px-6 py-12 text-center text-muted motion-safe:animate-fade-up">
                 {category
                   ? `No materials in “${category}” yet.`
                   : "No library items available yet."}

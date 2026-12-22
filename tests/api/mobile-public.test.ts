@@ -5,7 +5,7 @@ import { GET as home } from "@/app/api/v1/home/route";
 import { POST as contact } from "@/app/api/v1/contact/route";
 import { GET as blogById } from "@/app/api/v1/blog/[id]/route";
 import { BLOG_POSTS } from "@/content/blog";
-import { getBlogPost, getFeaturedHomepageBlogPosts } from "@/services/blogs";
+import { getBlogPost, getBlogPostByPreviousSlug, getFeaturedHomepageBlogPosts } from "@/services/blogs";
 import { GET as fatwaById } from "@/app/api/v1/fatwa/[id]/route";
 import { GET as fatwaList } from "@/app/api/v1/fatwa/route";
 import { GET as libraryById } from "@/app/api/v1/library/[id]/route";
@@ -129,7 +129,7 @@ describe.skipIf(SKIP_WITHOUT_DB)("mobile API: public content", () => {
   });
 
   describe("blog posts (content/blog)", () => {
-    const treaty = getBlogPost("the-treaty-of-hudaybiyyah-bayaat-rizwan-maqam-of-syedina-uthman-may-allah-be-ple")!;
+    const treaty = getBlogPost("treaty-of-hudaybiyyah")!;
 
     it("opens a post by its old database id or its slug, with the body as sanitised HTML", async () => {
       for (const id of [treaty.legacyId!, treaty.slug]) {
@@ -153,9 +153,12 @@ describe.skipIf(SKIP_WITHOUT_DB)("mobile API: public content", () => {
       }
     });
 
-    it("opens a post whose slug has Arabic text, percent-encoded or not", async () => {
-      const post = BLOG_POSTS.find((p) => p.slug.includes("ﷺ"))!;
-      for (const id of [post.slug, encodeURIComponent(post.slug)]) {
+    it("opens a post by an old Arabic slug, percent-encoded or not", async () => {
+      const previousSlug = BLOG_POSTS
+        .flatMap((post) => post.previousSlugs ?? [])
+        .find((slug) => slug.includes("ﷺ"))!;
+      const post = getBlogPostByPreviousSlug(previousSlug)!;
+      for (const id of [previousSlug, encodeURIComponent(previousSlug)]) {
         const response = await blogById(apiRequest("/x"), routeParams({ id }));
         expect(response.status).toBe(200);
         expect((await jsonOf(response)).post.slug).toBe(post.slug);

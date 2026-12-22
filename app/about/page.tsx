@@ -97,6 +97,7 @@ const values = [
 export default async function AboutPage() {
   const social = await getSocialLinksSettings();
   const whatsappDisplay = formatWhatsAppForDisplay(social.whatsappNumber);
+  const showDeveloperCredits = shouldShowDeveloperCredits();
 
   return (
     <>
@@ -279,50 +280,93 @@ export default async function AboutPage() {
       </section>
 
       {/* Leadership & Contributors */}
-      <section className="bg-surface py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center motion-safe:animate-fade-up">
-            <SplitSectionTitle muted="Our" accent="Foundation" />
-            <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-muted">
+      <section className="border-y border-border bg-surface-muted py-16 sm:py-20">
+        <div className="page-shell">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="section-kicker">Leadership</p>
+            <SplitSectionTitle muted="Our" accent="Foundation" className="mt-3" />
+            <p className="mt-4 text-base leading-relaxed text-muted">
               Established under the supervision of distinguished scholars.
             </p>
-            <div className="mt-8 flex justify-center">
-              <div className="card-elevated inline-flex flex-col sm:flex-row items-center gap-4 sm:gap-5 px-6 sm:px-8 py-4 sm:py-5 rounded-2xl border border-gold/25 shadow-md bg-surface text-center sm:text-left transition-all hover:border-gold/40 max-w-md w-full sm:w-auto">
-                <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-gold/40 shadow-md bg-accent-muted/20">
+          </div>
+
+          <div
+            className={`mx-auto mt-10 grid gap-6 ${
+              showDeveloperCredits ? "max-w-4xl md:grid-cols-2" : "max-w-xl"
+            }`}
+          >
+            <article className="surface-card flex h-full flex-col items-center p-7 text-center sm:p-8">
+              <div className="relative h-24 w-24 overflow-hidden rounded-full bg-accent-muted shadow-md ring-2 ring-gold/40">
+                <Image
+                  src="/team/talib-ul-islam.jpg"
+                  alt="Talib Ul Islam"
+                  fill
+                  sizes="96px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <span className="mt-5 rounded-full bg-accent-muted px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                Founder
+              </span>
+              <h3 className="mt-3 font-serif text-2xl font-semibold text-foreground">
+                Talib Ul Islam
+              </h3>
+              <p className="mt-1 text-sm text-muted">{BRAND_CONFIG.organizationName}</p>
+            </article>
+
+            {showDeveloperCredits ? (
+              <article className="surface-card flex h-full flex-col items-center p-7 text-center sm:p-8">
+                <div className="relative h-24 w-24 overflow-hidden rounded-full bg-accent-muted shadow-md ring-2 ring-gold/40">
                   <Image
-                    src="/team/talib-ul-islam.jpg"
-                    alt="Talib Ul Islam"
+                    src="/team/kaisar-ahmad-najar.jpg"
+                    alt={CREDITS_CONFIG.developer.name}
                     fill
-                    sizes="(max-width: 640px) 64px, 80px"
+                    sizes="96px"
                     className="object-cover object-top"
                   />
                 </div>
-                <div>
-                  <span className="inline-block text-xs uppercase tracking-wider font-semibold text-gold bg-gold/10 px-2.5 py-0.5 rounded-full mb-1">
-                    Founder
-                  </span>
-                  <h3 className={`${sourceSerif.className} text-xl sm:text-2xl font-bold text-primary`}>
-                    Talib Ul Islam
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted mt-0.5">
-                    {BRAND_CONFIG.organizationName}
-                  </p>
+                <span className="mt-5 rounded-full bg-accent-muted px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                  Chief Technology Officer (CTO)
+                </span>
+                <h3 className="mt-3 font-serif text-2xl font-semibold text-foreground">
+                  {CREDITS_CONFIG.developer.name}
+                </h3>
+                <p className="mt-1 text-sm text-muted">{BRAND_CONFIG.organizationName}</p>
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={CREDITS_CONFIG.developer.linkedIn}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-sm font-semibold text-primary transition-colors hover:border-gold/40 hover:bg-accent-muted"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href={`mailto:${CREDITS_CONFIG.developer.email}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-sm font-semibold text-primary transition-colors hover:border-gold/40 hover:bg-accent-muted"
+                  >
+                    Email
+                  </a>
                 </div>
-              </div>
-            </div>
+              </article>
+            ) : null}
           </div>
 
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="card-elevated p-6 sm:p-8 motion-safe:animate-fade-up" style={{ animationDelay: '150ms', animationFillMode: 'both' }}>
-              <h3 className={`${sourceSerif.className} text-xl font-semibold text-primary mb-2`}>Guidance & Supervision</h3>
-              <p className="text-sm text-muted mb-6">Our scholarly guidance shapes the vision and direction of the organization:</p>
-              <div className="space-y-3.5">
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="surface-card p-6 sm:p-8">
+              <h3 className="font-serif text-xl font-semibold text-foreground">
+                Guidance &amp; Supervision
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Our scholarly guidance shapes the vision and direction of the organization:
+              </p>
+              <div className="mt-6 space-y-3">
                 {supervisors.map((scholar) => (
                   <div
                     key={scholar.name}
-                    className="flex items-center gap-3.5 p-2.5 sm:p-3 rounded-xl transition-all duration-200 hover:bg-gold/5 border border-transparent hover:border-gold/20"
+                    className="flex items-center gap-3.5 rounded-xl border border-transparent p-2.5 transition-colors hover:border-gold/20 hover:bg-accent-muted/50 sm:p-3"
                   >
-                    <div className="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-full ring-2 ring-gold/35 shadow-sm bg-accent-muted/20">
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-accent-muted ring-2 ring-gold/30 sm:h-16 sm:w-16">
                       <Image
                         src={scholar.image}
                         alt={scholar.name}
@@ -332,10 +376,10 @@ export default async function AboutPage() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="font-bold text-foreground text-sm sm:text-base leading-snug">
+                      <h4 className="text-sm font-semibold leading-snug text-foreground sm:text-base">
                         {scholar.name}
                       </h4>
-                      <p className="text-xs sm:text-sm text-muted mt-0.5 leading-snug">
+                      <p className="mt-0.5 text-xs leading-snug text-muted sm:text-sm">
                         {scholar.role}
                       </p>
                     </div>
@@ -344,63 +388,33 @@ export default async function AboutPage() {
               </div>
             </div>
 
-            <div className="card-elevated p-8 motion-safe:animate-fade-up" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
-              <h3 className={`${sourceSerif.className} text-xl font-semibold text-primary mb-4`}>Executive Committee</h3>
-              <p className="text-sm text-muted mb-4">The growth of {BRAND_CONFIG.organizationName} is supported by dedicated individuals and volunteers:</p>
-              <ul className="grid grid-cols-2 gap-2 text-sm text-muted">
-                <li>• Rayees Ah Magray</li>
-                <li>• Huzaif-ul-Riyaz</li>
-                <li>• Moazim Riyaz</li>
-                <li>• Hafiz Abdul Basit</li>
-                <li>• Mufti Shakeel Ah Qasmi</li>
-                <li>• Mufti Adil Ahmad Jamie</li>
-                <li>• Mufti Asif Ah Qasmi</li>
-                <li>• Many other well-wishers</li>
+            <div className="surface-card p-6 sm:p-8">
+              <h3 className="font-serif text-xl font-semibold text-foreground">
+                Executive Committee
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                The growth of {BRAND_CONFIG.organizationName} is supported by dedicated individuals
+                and volunteers:
+              </p>
+              <ul className="mt-6 grid grid-cols-1 gap-3 text-sm text-muted sm:grid-cols-2">
+                {[
+                  "Rayees Ah Magray",
+                  "Huzaif-ul-Riyaz",
+                  "Moazim Riyaz",
+                  "Hafiz Abdul Basit",
+                  "Mufti Shakeel Ah Qasmi",
+                  "Mufti Adil Ahmad Jamie",
+                  "Mufti Asif Ah Qasmi",
+                  "Many other well-wishers",
+                ].map((member) => (
+                  <li key={member} className="flex items-start gap-2">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
+                    {member}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
-
-          {shouldShowDeveloperCredits() && (
-          <div className="mt-16 flex justify-center motion-safe:animate-fade-up" style={{ animationDelay: '450ms', animationFillMode: 'both' }}>
-            <div className="card-elevated flex flex-col sm:flex-row items-center gap-4 sm:gap-5 px-6 sm:px-8 py-5 rounded-2xl border border-gold/25 shadow-lg bg-surface max-w-md w-full text-center sm:text-left transition-all hover:border-gold/40">
-              <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-gold/40 shadow-md bg-accent-muted/20">
-                <Image
-                  src="/team/kaisar-ahmad-najar.jpg"
-                  alt={CREDITS_CONFIG.developer.name}
-                  fill
-                  sizes="(max-width: 640px) 64px, 80px"
-                  className="object-cover object-top"
-                />
-              </div>
-              <div className="min-w-0">
-                <span className="inline-block text-xs uppercase tracking-wider font-semibold text-gold bg-gold/10 px-2.5 py-0.5 rounded-full mb-1">
-                  Chief Technology Officer (CTO)
-                </span>
-                <h4 className={`${sourceSerif.className} text-lg sm:text-xl font-bold text-primary`}>
-                  {CREDITS_CONFIG.developer.name}
-                </h4>
-                <div className="flex items-center justify-center sm:justify-start gap-3 mt-2 text-xs text-muted">
-                  <a
-                    href={CREDITS_CONFIG.developer.linkedIn}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-gold transition-colors font-medium inline-flex items-center gap-1"
-                  >
-                    LinkedIn
-                  </a>
-                  <span className="opacity-40">•</span>
-                  <a
-                    href={`mailto:${CREDITS_CONFIG.developer.email}`}
-                    className="hover:text-gold transition-colors font-medium"
-                  >
-                    Email
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          )}
-
         </div>
       </section>
 

@@ -14,7 +14,9 @@ export async function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg shadow-black/20 transition-transform hover:scale-105 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] sm:bottom-6 sm:right-6"
+      data-testid="whatsapp-help"
+      style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
+      className="fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-whatsapp text-white shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:right-6"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

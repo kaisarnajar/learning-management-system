@@ -15,6 +15,8 @@ describe("seed modules outside Next.js", () => {
       "./prisma/seed-demo-content.ts",
       "./prisma/seed-demo-bulk.ts",
       "./prisma/seed-demo-notifications.ts",
+      "./prisma/seed-demo-volume.ts",
+      "./prisma/seed-demo-volume-extras.ts",
     ];
     const script = `Promise.all(${JSON.stringify(modules)}.map((m) => import(m))).then(() => console.log("ok"))`;
     const out = execFileSync(path.join(root, "node_modules/.bin/tsx"), ["-e", script], { cwd: root, encoding: "utf8" });

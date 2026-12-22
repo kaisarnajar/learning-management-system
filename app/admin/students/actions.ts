@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { isAdminEmail } from "@/services/admin";
 import { isDeveloperEmail } from "@/services/developer";
-import { recordAudit } from "@/services/audit";
 import { revalidatePublicContent } from "@/services/public-cache";
 import { requireAdmin } from "@/services/auth-actions";
 import { searchStudentOptions } from "@/services/students";
@@ -32,7 +31,7 @@ function revalidateStudentPaths(courseIds: string[] = []) {
  * admin, developer or teacher accounts.
  */
 export async function deleteStudentUser(id: string): Promise<{ error?: string; success?: string }> {
-  const session = await requireAdmin();
+  await requireAdmin();
 
   const user = await withDbErrorHandling(() => prisma.user.findUnique({ where: { id } }), "Database operation failed");
   if (!user || user.deletedAt) {
@@ -90,20 +89,13 @@ export async function deleteStudentUser(id: string): Promise<{ error?: string; s
       where: { id },
       data: { deletedAt: new Date(), email: anonymisedEmail, password: null, image: null },
     });
-    await recordAudit(tx, session, {
-      action: "soft_delete",
-      entity: "User",
-      entityId: id,
-      before: { email: user.email, name: user.name, registrationNumber: user.registrationNumber },
-      after: { email: anonymisedEmail, deletedAt: new Date().toISOString() },
-    });
   }), "Database operation failed");
 
   revalidateStudentPaths(courseIds);
   // Their featured review leaves the cached homepage now.
   revalidatePublicContent();
 
-  return { success: "Student account removed. Records are kept for auditing." };
+  return { success: "Student account removed. Academic and payment records are kept." };
 }
 
 export async function deleteStudentUserForm(id: string) {

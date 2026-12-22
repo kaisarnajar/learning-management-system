@@ -1,7 +1,6 @@
 import type { Session } from "next-auth";
 import { after } from "next/server";
 
-import { recordAudit } from "@/services/audit";
 import { CouponAlreadyUsedError, releaseCouponTx, spendReservedCouponTx } from "@/services/coupons";
 import { getCourseById } from "@/services/courses";
 import { sendPaymentDeclinedEmail } from "@/services/email";
@@ -305,39 +304,23 @@ export async function voidFeePayment(
       if (submission.paymentRecordId) {
         await voidPaymentRecordTx(tx, actor, submission.paymentRecordId, normalizedReason);
       }
-      await softDeleteSubmissionTx(tx, actor, submissionId, normalizedReason);
+      await softDeleteSubmissionTx(tx, submissionId);
 
       if (paymentTypeOf(submission) === "ENROLLMENT") {
         const enrollment = await tx.enrollment.findUnique({
           where: { userId_courseId: { userId: submission.userId, courseId: submission.courseId } },
           select: { id: true, status: true, statusEnum: true, rollNumber: true },
         });
-        const reopened = enrollment
-          ? await tx.enrollment.updateMany({
-              where: { id: enrollment.id, statusEnum: { in: ["ACTIVE", "COMPLETED"] } },
-              data: enrollmentStatusData("AWAITING_ENROLLMENT_FEE"),
-            })
-          : { count: 0 };
-        if (enrollment && reopened.count > 0) {
-          await recordAudit(tx, actor, {
-            action: "update",
-            entity: "Enrollment",
-            entityId: enrollment.id,
-            reason: normalizedReason,
-            before: { status: enrollmentStatusOf(enrollment), rollNumber: enrollment.rollNumber },
-            after: { status: "AWAITING_ENROLLMENT_FEE", rollNumber: enrollment.rollNumber },
+        if (enrollment) {
+          await tx.enrollment.updateMany({
+            where: { id: enrollment.id, statusEnum: { in: ["ACTIVE", "COMPLETED"] } },
+            data: enrollmentStatusData("AWAITING_ENROLLMENT_FEE"),
           });
         }
       }
 
-      if (submission.couponId && (await releaseCouponTx(tx, submission.userId, submission.couponId))) {
-        await recordAudit(tx, actor, {
-          action: "restore",
-          entity: "Coupon",
-          entityId: submission.couponId,
-          reason: normalizedReason,
-          after: { userId: submission.userId, releasedBySubmission: submissionId },
-        });
+      if (submission.couponId) {
+        await releaseCouponTx(tx, submission.userId, submission.couponId);
       }
     });
   } catch (error) {

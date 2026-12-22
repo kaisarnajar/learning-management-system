@@ -1,6 +1,5 @@
 import type { Prisma } from "@prisma/client";
 import type { Session } from "next-auth";
-import { recordAudit } from "@/services/audit";
 
 /**
  * Voiding keeps a financial record in the database (for audit and invoice
@@ -25,28 +24,9 @@ export async function voidPaymentRecordTx(
     where: { id: recordId },
     data: { voidedAt: new Date(), voidReason: reason, voidedById: session.user.id },
   });
-  await recordAudit(tx, session, {
-    action: "void",
-    entity: "PaymentRecord",
-    entityId: recordId,
-    reason,
-    before: {
-      amountInrPaise: record.amountInrPaise,
-      paymentType: record.paymentType,
-      paidAt: record.paidAt,
-      invoiceNumber: record.invoiceNumber,
-      description: record.description,
-    },
-    after: { voidedAt: new Date().toISOString() },
-  });
 }
 
-export async function softDeleteSubmissionTx(
-  tx: Tx,
-  session: Session,
-  submissionId: string,
-  reason: string,
-): Promise<void> {
+export async function softDeleteSubmissionTx(tx: Tx, submissionId: string): Promise<void> {
   const submission = await tx.coursePaymentSubmission.findUnique({ where: { id: submissionId } });
   if (!submission) throw new VoidError("Payment submission not found.");
   if (submission.deletedAt) throw new VoidError("This submission is already removed.");
@@ -54,18 +34,6 @@ export async function softDeleteSubmissionTx(
   await tx.coursePaymentSubmission.update({
     where: { id: submissionId },
     data: { deletedAt: new Date() },
-  });
-  await recordAudit(tx, session, {
-    action: "soft_delete",
-    entity: "CoursePaymentSubmission",
-    entityId: submissionId,
-    reason,
-    before: {
-      status: submission.status,
-      amountInrPaise: submission.amountInrPaise,
-      label: submission.label,
-      paymentRecordId: submission.paymentRecordId,
-    },
   });
 }
 

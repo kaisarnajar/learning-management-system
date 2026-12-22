@@ -36,7 +36,7 @@ export async function DELETE(request: NextRequest, { params }: Params) {
     request,
     ADMIN_ROLES,
     "api/v1/admin/coupons/[id] DELETE",
-    (ctx) => removeCoupon(ctx.session, id),
+    () => removeCoupon(id),
     (result) => {
       revalidateCouponPaths();
       return { result: { success: couponRemovedMessage(result.deactivated) } };

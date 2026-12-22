@@ -10,7 +10,6 @@ import { getCourseById } from "@/services/courses";
 import { allocateDocumentNumber } from "@/services/document-numbers";
 import { deleteStoredCertificatePdf, getCertificatePdf, storeCertificatePdf } from "@/services/documents";
 import { certificateTypeData, enrollmentStatusOf } from "@/services/status-compat";
-import { recordAudit } from "@/services/audit";
 import type { CertificateType, EnrollmentStatus } from "@prisma/client";
 
 /** Completion needs a completed enrollment; appreciation an active or completed one. */
@@ -80,8 +79,7 @@ export async function generateCertificate(enrollmentId: string, certificateType:
   let certificateNumber: string;
   try {
     certificateNumber = await prisma.$transaction(async (tx) => {
-      const reused = enrollment.certificateNumber;
-      const number = reused ?? (await allocateDocumentNumber(tx, "certificate"));
+      const number = enrollment.certificateNumber ?? (await allocateDocumentNumber(tx, "certificate"));
       const updated = await tx.enrollment.updateMany({
         where: {
           id: enrollmentId,
@@ -97,14 +95,6 @@ export async function generateCertificate(enrollmentId: string, certificateType:
       });
       if (updated.count === 0) {
         throw new Error("ALREADY_GENERATED");
-      }
-      if (reused) {
-        await recordAudit(tx, session, {
-          action: "generate",
-          entity: "Certificate",
-          entityId: enrollmentId,
-          after: { certificateNumber: number, reissued: true, certificateType, certificateGrade: certificateType === "COMPLETION" ? certificateGrade : null },
-        });
       }
       return number;
     });
@@ -161,19 +151,6 @@ export async function deleteCertificate(enrollmentId: string) {
         certificateEmailSentAt: null,
         certificatePdfKey: null,
       },
-    });
-    await recordAudit(tx, session, {
-      action: "delete",
-      entity: "Certificate",
-      entityId: enrollmentId,
-      before: {
-        certificateNumber: enrollment.certificateNumber,
-        certificateGeneratedAt: enrollment.certificateGeneratedAt,
-        certificateType: enrollment.certificateType,
-        certificateGrade: enrollment.certificateGrade,
-        certificateEmailSentAt: enrollment.certificateEmailSentAt,
-      },
-      after: { certificateNumber: enrollment.certificateNumber, certificateGeneratedAt: null },
     });
   });
   await deleteStoredCertificatePdf(enrollment);

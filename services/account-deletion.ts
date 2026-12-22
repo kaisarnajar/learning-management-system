@@ -1,7 +1,5 @@
 import { compare } from "bcryptjs";
-import type { Session } from "next-auth";
 import { prisma } from "@/utils/prisma";
-import { recordAudit } from "@/services/audit";
 import { revalidatePublicContent } from "@/services/public-cache";
 import { deleteOwnedProfileImage } from "@/services/uploads";
 import { resolveUserRole } from "@/services/teacher-auth";
@@ -77,7 +75,6 @@ export async function deleteOwnAccount(
 
   const anonymisedEmail = `deleted+${user.id}@invalid.local`;
   const now = new Date();
-  const actor = { user: { id: user.id, email: user.email }, expires: now.toISOString() } as Session;
 
   await prisma.$transaction(async (tx) => {
     await tx.session.deleteMany({ where: { userId } });
@@ -116,17 +113,7 @@ export async function deleteOwnAccount(
       },
     });
 
-    await recordAudit(tx, actor, {
-      action: "soft_delete",
-      entity: "User",
-      entityId: userId,
-      reason: "Deleted by the account holder",
-      // The address is kept in the audit trail only, so the academy can answer
-      // a question about an old receipt; it is no longer usable to sign in.
-      before: { email: user.email, registrationNumber: user.registrationNumber },
-      after: { email: anonymisedEmail, deletedAt: now.toISOString() },
     });
-  });
 
   // The web session ends on its next request on this instance, not after the shared re-read expires.
   forgetRecentClaims(userId);

@@ -15,7 +15,7 @@ export async function DELETE(request: NextRequest, { params }: Params) {
     request,
     ADMIN_ROLES,
     "api/v1/admin/coupons/requests/[id] DELETE",
-    (ctx) => removeWaiverRequest(ctx.session, id),
+    () => removeWaiverRequest(id),
     () => {
       revalidateWaiverDeletionPaths();
       return { result: { success: WAIVER_REQUEST_DELETED_MESSAGE } };

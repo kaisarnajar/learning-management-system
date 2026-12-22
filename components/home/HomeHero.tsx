@@ -1,78 +1,138 @@
 import Link from "next/link";
 import { indoPakArabic } from "@/utils/fonts/indo-pak-arabic";
-import { sourceSerif } from "@/utils/fonts/source-serif-4";
 import { BRAND_CONFIG } from "@/config/brand";
+
+const assurances = [
+  "Live online classes",
+  "Female teachers available",
+  "Children and adults",
+];
+
+function CheckIcon() {
+  return (
+    <svg className="h-4 w-4 shrink-0 text-gold-light" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+      <path
+        fillRule="evenodd"
+        d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.25 7.25a1 1 0 0 1-1.4 0L3.3 9.2a1 1 0 1 1 1.4-1.4l3.55 3.54L15.3 5.3a1 1 0 0 1 1.4 0Z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}
 
 export function HomeHero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#003527] via-teal-900 to-[#002117] text-white">
-      {/* Background Overlay to match the deeper blue/emerald tone */}
-      <div className="absolute inset-0 bg-brand-primary-dark/40 mix-blend-multiply pointer-events-none" />
-      
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-12 px-4 py-16 sm:px-6 lg:py-24 md:flex-row md:items-center md:justify-between md:gap-16">
-        
-        {/* Left Side Content */}
-        <div className="min-w-0 max-w-2xl shrink-0">
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#073d2d] via-[#0a4936] to-[#042a1f] text-white">
+      <div className="pattern-islamic pointer-events-none absolute inset-0 -z-20 opacity-[0.08]" aria-hidden />
+      <div
+        className="pointer-events-none absolute -right-24 top-1/2 -z-10 h-[32rem] w-[32rem] -translate-y-1/2 rounded-full bg-gold-bright/10 blur-[110px]"
+        aria-hidden
+      />
 
-          <h1 className={`${sourceSerif.className} text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl`}>
-            Online Quran Classes <br className="hidden sm:block" />
-            <span className="text-[#95d3ba]">with Qualified</span> <br className="hidden sm:block" />
-            Teachers
+      <div className="page-shell grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-24 xl:gap-20">
+        <div className="min-w-0 max-w-2xl">
+          <p className="section-kicker !text-gold-light">Authentic Islamic education</p>
+          <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
+            Online Quran classes with <span className="text-gold-light">qualified teachers</span>
           </h1>
-          
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
-            {BRAND_CONFIG.name} teaches Quran reading, Tajweed, Hifz, Arabic and Islamic studies in live online classes on Google Meet. Qualified teachers, including female teachers, guide kids and adults step by step, from Kashmir to students around the world.
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+            {BRAND_CONFIG.name} teaches Quran reading, Tajweed, Hifz, Arabic and Islamic studies in
+            live online classes on Google Meet. Qualified teachers, including female teachers, guide
+            children and adults step by step.
           </p>
-          
-          <div className="mt-10">
-            <Link 
-              href="/courses" 
-              className="inline-flex items-center justify-center rounded bg-brand-gold-alt px-8 py-3.5 text-sm font-semibold text-brand-gold-dark-text transition-colors hover:bg-brand-gold-light"
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link
+              href="/courses"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold-bright px-7 text-sm font-semibold text-[#073d2d] shadow-lg shadow-black/10 transition-colors hover:bg-gold-light"
             >
-              Explore Courses
-              <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              Explore courses
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </Link>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 text-sm font-semibold text-white transition-colors hover:border-white/45 hover:bg-white/10"
+            >
+              Speak to an advisor
+            </Link>
           </div>
+
+          <ul className="mt-8 flex flex-col gap-3 text-sm text-white/75 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3">
+            {assurances.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <CheckIcon />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Right Side Glass Card */}
-        <div className="relative w-full max-w-md shrink-0 motion-safe:animate-float">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 shadow-2xl shadow-[#95d3ba]/20 backdrop-blur-md">
-            {/* Inner subtle glow */}
-            <div className="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
-            
-            <div className="mb-6 text-center">
+        <div className="relative min-w-0">
+          <div
+            className="pointer-events-none absolute -inset-3 -z-10 rounded-t-[7rem] rounded-b-[2rem] border border-gold-bright/20"
+            aria-hidden
+          />
+          <div className="overflow-hidden rounded-[1.75rem] border border-gold-bright/45 bg-[#fffdf8] text-foreground shadow-[0_30px_70px_-28px_rgba(0,0,0,0.55)]">
+            <div className="h-1.5 bg-gradient-to-r from-gold-bright/30 via-gold-bright to-gold-bright/30" aria-hidden />
+            <div className="p-6 sm:p-8">
+              <div className="text-center">
+                <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-accent-muted text-gold">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.7}
+                      d="M12 6.25c-2.3-1.7-5.3-1.8-8-.5v13.5c2.7-1.3 5.7-1.2 8 .5m0-13.5c2.3-1.7 5.3-1.8 8-.5v13.5c-2.7-1.3-5.7-1.2-8 .5m0-13.5v13.5"
+                    />
+                  </svg>
+                </span>
+                <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">
+                  Seek knowledge
+                </p>
+              </div>
+
               <p
                 lang="ar"
                 dir="rtl"
-                className={`${indoPakArabic.className} indo-pak-arabic text-2xl leading-relaxed text-white md:text-3xl`}
+                className={`${indoPakArabic.className} indo-pak-arabic mt-6 text-center text-[1.75rem] leading-[2] text-[#073d2d] sm:text-[2rem]`}
               >
                 خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
               </p>
-              <p className="mt-3 text-xs font-medium uppercase tracking-widest text-white/70">
-                (The best among you are those who learn the Quran and teach it)
-              </p>
-            </div>
-            
-            <div className="mb-6 h-[2px] w-12 bg-brand-gold-alt"></div>
-            
-            <h3 className={`${sourceSerif.className} mb-6 text-2xl font-semibold text-white`}>
-              Start Your Journey Today
-            </h3>
-            
-            <div className="mb-6 h-[1px] w-full bg-white/10"></div>
-            
-            <div className="flex items-center gap-2">
-              <svg className="h-5 w-5 text-brand-gold-alt" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-              <span className="text-sm font-medium text-brand-gold-alt">Connecting Hearts with the Quran</span>
+
+              <div className="my-5 flex items-center justify-center gap-3" aria-hidden>
+                <span className="h-px w-12 bg-gold/35" />
+                <span className="h-2 w-2 rotate-45 bg-gold" />
+                <span className="h-px w-12 bg-gold/35" />
+              </div>
+
+              <blockquote className="text-center">
+                <p className="font-serif text-lg leading-relaxed text-foreground sm:text-xl">
+                  &ldquo;The best among you are those who learn the Quran and teach it.&rdquo;
+                </p>
+                <footer className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                  Sahih al-Bukhari · 5027
+                </footer>
+              </blockquote>
+
+              <div className="mt-7 rounded-2xl bg-[#073d2d] p-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-5">
+                <div>
+                  <h2 className="font-serif text-lg font-semibold">Start your journey today</h2>
+                  <p className="mt-1 text-xs leading-relaxed text-white/70">
+                    Find the right course for your level and routine.
+                  </p>
+                </div>
+                <Link
+                  href="/courses"
+                  className="mt-4 inline-flex min-h-10 shrink-0 items-center justify-center rounded-full bg-gold-bright px-5 text-sm font-semibold text-[#073d2d] transition-colors hover:bg-gold-light sm:mt-0"
+                >
+                  View courses
+                </Link>
+              </div>
             </div>
           </div>
         </div>
-        
       </div>
     </section>
   );

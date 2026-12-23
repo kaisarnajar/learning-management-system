@@ -7,6 +7,9 @@ import { resolveUserRole } from "@/services/teacher-auth";
 import { enrollmentStatusData } from "@/services/status-compat";
 import { forgetRecentClaims } from "@/services/auth-jwt";
 import { RATE_LIMITS, RATE_LIMIT_MESSAGE, rateLimit } from "@/services/rate-limit";
+import { ACCOUNT_DELETION_CONFIRMATION } from "@/utils/account-deletion";
+
+export { ACCOUNT_DELETION_CONFIRMATION };
 
 /**
  * A student deleting their own account (required by Google Play for apps that
@@ -22,11 +25,18 @@ import { RATE_LIMITS, RATE_LIMIT_MESSAGE, rateLimit } from "@/services/rate-limi
  * are withdrawn.
  */
 
-export const ACCOUNT_DELETION_CONFIRMATION = "DELETE";
-
 export type AccountDeletionResult =
   | { ok: true }
   | { ok: false; error: string; status: 400 | 403 | 404 | 409 | 429 };
+
+/** Which confirmation the delete form should ask for; null when the account is already gone. */
+export async function getAccountDeletionContext(userId: string): Promise<{ hasPassword: boolean } | null> {
+  const user = await prisma.user.findFirst({
+    where: { id: userId, deletedAt: null },
+    select: { password: true },
+  });
+  return user ? { hasPassword: Boolean(user.password) } : null;
+}
 
 export async function deleteOwnAccount(
   userId: string,

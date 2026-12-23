@@ -306,7 +306,7 @@ export default async function AboutPage() {
                 />
               </div>
               <span className="mt-5 rounded-full bg-accent-muted px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold">
-                Founder
+                Founder &amp; Executive Director
               </span>
               <h3 className="mt-3 font-serif text-2xl font-semibold text-foreground">
                 Talib Ul Islam

@@ -27,6 +27,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
   const callbackUrl = safeInternalPath(searchParams.get("callbackUrl"));
   const registered = searchParams.get("registered") === "1";
   const passwordReset = searchParams.get("reset") === "1";
+  const accountDeleted = searchParams.get("deleted") === "1";
   const teacherProfileError = searchParams.get("error") === "teacher-profile";
   const unverifiedLinkError = searchParams.get("error") === "unverified-link";
 
@@ -109,6 +110,12 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
       {registered && (
         <p className="mt-4 rounded-xl bg-info-bg px-4 py-3 text-center text-sm text-info-text">
           Account created. Please sign in.
+        </p>
+      )}
+
+      {accountDeleted && (
+        <p className="mt-4 rounded-xl bg-success-bg px-4 py-3 text-center text-sm text-success-text" role="status">
+          Your account has been deleted. You can register again with the same e-mail address.
         </p>
       )}
 

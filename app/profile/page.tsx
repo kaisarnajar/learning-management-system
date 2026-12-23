@@ -108,6 +108,21 @@ export default async function ProfilePage({
           registrationNumber={user.registrationNumber}
         />
       </div>
+
+      {session.user.role === "USER" && (
+        <section className="surface-card border border-destructive-text/20 p-6">
+          <h2 className="font-serif text-xl font-semibold text-foreground">Delete account</h2>
+          <p className="mt-2 text-sm text-muted">
+            Permanently delete your account and personal details. Receipts and fee history are kept anonymised.
+          </p>
+          <Link
+            href="/profile/delete-account"
+            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full border border-destructive-text/20 bg-destructive-bg px-5 py-2.5 text-sm font-semibold text-destructive-text transition-colors hover:bg-destructive-bg/80"
+          >
+            Delete your account
+          </Link>
+        </section>
+      )}
     </div>
   );
 }

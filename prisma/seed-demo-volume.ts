@@ -24,19 +24,19 @@ export type DemoVolumeConfig = {
   perType: number;
 };
 
-function envCount(name: string, fallback: number, max = 5_000) {
-  const raw = Number(process.env[name]);
-  if (!Number.isFinite(raw) || raw < 0) return fallback;
-  return Math.min(Math.floor(raw), max);
+function envCount(raw: string | undefined, fallback: number, max = 5_000) {
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0) return fallback;
+  return Math.min(Math.floor(value), max);
 }
 
 export function getDemoVolumeConfig(): DemoVolumeConfig {
   return {
-    students: envCount("SEED_VOLUME_STUDENTS", 1_000),
-    teachers: envCount("SEED_VOLUME_TEACHERS", 50),
-    courses: envCount("SEED_VOLUME_COURSES", 100),
-    paymentMonths: envCount("SEED_VOLUME_PAYMENT_MONTHS", 6, 24),
-    perType: envCount("SEED_VOLUME_PER_TYPE", 250, 1_000),
+    students: envCount(process.env.SEED_VOLUME_STUDENTS, 1_000),
+    teachers: envCount(process.env.SEED_VOLUME_TEACHERS, 50),
+    courses: envCount(process.env.SEED_VOLUME_COURSES, 100),
+    paymentMonths: envCount(process.env.SEED_VOLUME_PAYMENT_MONTHS, 6, 24),
+    perType: envCount(process.env.SEED_VOLUME_PER_TYPE, 250, 1_000),
   };
 }
 

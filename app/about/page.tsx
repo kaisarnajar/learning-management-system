@@ -34,6 +34,16 @@ const supervisors = [
   },
 ];
 
+const committeeMembers: { name: string; initials: string; image?: string }[] = [
+  { name: "Rayees Ah Magray", initials: "RM", image: "/team/rayees-ah-magray.jpg" },
+  { name: "Huzaif-ul-Riyaz", initials: "HR" },
+  { name: "Moazim Riyaz", initials: "MR" },
+  { name: "Hafiz Abdul Basit", initials: "AB" },
+  { name: "Mufti Shakeel Ah Qasmi", initials: "SQ" },
+  { name: "Mufti Adil Ahmad Jamie", initials: "AJ" },
+  { name: "Mufti Asif Ah Qasmi", initials: "AQ" },
+];
+
 const baseUrl = BRAND_CONFIG.websiteUrl.replace(/\/$/, "");
 
 export const metadata: Metadata = {
@@ -395,23 +405,34 @@ export default async function AboutPage() {
                 The growth of {BRAND_CONFIG.organizationName} is supported by dedicated individuals
                 and volunteers:
               </p>
-              <ul className="mt-6 grid grid-cols-1 gap-3 text-sm text-muted sm:grid-cols-2">
-                {[
-                  "Rayees Ah Magray",
-                  "Huzaif-ul-Riyaz",
-                  "Moazim Riyaz",
-                  "Hafiz Abdul Basit",
-                  "Mufti Shakeel Ah Qasmi",
-                  "Mufti Adil Ahmad Jamie",
-                  "Mufti Asif Ah Qasmi",
-                  "Many other well-wishers",
-                ].map((member) => (
-                  <li key={member} className="flex items-start gap-2">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
-                    {member}
+              <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {committeeMembers.map((member) => (
+                  <li
+                    key={member.name}
+                    className="flex items-center gap-3.5 rounded-xl border border-transparent p-2.5 transition-colors hover:border-gold/20 hover:bg-accent-muted/50 sm:p-3"
+                  >
+                    <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent-muted ring-2 ring-gold/30 sm:h-16 sm:w-16">
+                      {member.image ? (
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          fill
+                          sizes="(max-width: 640px) 56px, 64px"
+                          className="object-cover object-top"
+                        />
+                      ) : (
+                        <span className="font-serif text-lg font-semibold text-gold" aria-hidden>
+                          {member.initials}
+                        </span>
+                      )}
+                    </div>
+                    <h4 className="min-w-0 flex-1 text-sm font-semibold leading-snug text-foreground sm:text-base">
+                      {member.name}
+                    </h4>
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-sm text-muted">And many other well-wishers.</p>
             </div>
           </div>
         </div>
